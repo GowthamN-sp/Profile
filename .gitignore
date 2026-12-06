@@ -1,0 +1,15 @@
+.env
+.env.local
+.env.*.local
+.env.*
+!.env.example
+node_modules/
+dist/
+.vercel/
+*.log
+artifacts/qa/
+artifacts/*.py
+artifacts/live-check.mjs
+artifacts/build-check.mjs
+artifacts/*-audit.mjs
+artifacts/live-stream-check.mjs

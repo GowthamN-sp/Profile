@@ -1,0 +1,674 @@
+{
+  "identity": {
+    "name": "Gowtham N.",
+    "initials": "GN",
+    "role": "Python Backend & AI Full Stack Developer",
+    "location": "Bengaluru, Karnataka, India",
+    "brand": "GOWTHAM N.",
+    "tagline": "Python backend & AI full stack development",
+    "intro": "Python Backend and Full Stack Developer with professional experience since June 2026 building RESTful APIs with FastAPI and Django, React interfaces and PostgreSQL-backed customer operations workflows. I build integrations and AI applications using retrieval-augmented generation, vector embeddings and semantic search.",
+    "availability": "Open to software engineering opportunities",
+    "resumeUrl": "/assets/documents/Gowtham-N.pdf",
+    "publicEmail": "gowthamnvngowda@gmail.com",
+    "portrait": "",
+    "links": {
+      "GitHub": "https://github.com/GowthamN-sp",
+      "LinkedIn": "https://www.linkedin.com/in/gowtham--n/",
+      "LeetCode": "https://leetcode.com/u/gowtham_n_10/"
+    },
+    "phone": "+91 9036903971",
+    "phoneUri": "+919036903971"
+  },
+  "education": [
+    {
+      "id": "be",
+      "level": "Bachelor of Engineering",
+      "field": "Computer Science & Engineering",
+      "institution": "SDM Institute of Technology, Ujire",
+      "period": "2022 – 2026",
+      "score": "8.67",
+      "unit": "CGPA / 10",
+      "description": "A foundation in computer science, programming and problem solving.",
+      "topics": ["Data structures", "Algorithms", "Software engineering", "Databases"],
+      "certificate": ""
+    },
+    {
+      "id": "puc",
+      "level": "Pre-University",
+      "field": "PCMB",
+      "institution": "",
+      "period": "Before engineering",
+      "score": "85%",
+      "unit": "Aggregate",
+      "description": "Studied physics, chemistry, mathematics and biology before choosing computer science.",
+      "topics": ["Physics", "Chemistry", "Mathematics", "Biology"],
+      "certificate": ""
+    },
+    {
+      "id": "sslc",
+      "level": "Secondary education",
+      "field": "SSLC",
+      "institution": "",
+      "period": "School years",
+      "score": "82%",
+      "unit": "Aggregate",
+      "description": "Built the early foundation for learning and academic growth.",
+      "topics": [],
+      "certificate": ""
+    },
+    {
+      "id": "training",
+      "level": "Professional training",
+      "field": "Python Full Stack Development",
+      "institution": "QSpiders · Rajajinagar, Bengaluru",
+      "period": "Feb – May 2026",
+      "score": "Python",
+      "unit": "Full stack",
+      "description": "Practical training in Python and full-stack software development.",
+      "topics": ["Python", "Web development", "SQL"],
+      "certificate": ""
+    }
+  ],
+  "career": [
+    {
+      "company": "Brightpath Technology & Services Pvt Ltd",
+      "role": "AI Full Stack Developer",
+      "period": "Jun 2026 – Present",
+      "website": "https://bpai.in/",
+      "description": "Building React frontend features and Python RESTful API workflows for an AI-powered customer operations platform.",
+      "contributions": [
+        "Built React frontend features and Python RESTful API workflows connecting user-facing functionality with backend services.",
+        "Developed Chatwoot CRM contact synchronization through third-party APIs, working with PostgreSQL and Docker.",
+        "Implemented email conversation threading to associate inbound and outbound messages with the correct customer discussions."
+      ],
+      "stack": ["Python", "FastAPI", "React", "PostgreSQL", "Redis", "Docker", "RAG"]
+    }
+  ],
+  "skills": [
+    {
+      "name": "Python",
+      "group": "Backend",
+      "description": "Backend services, scripting and application logic.",
+      "projects": ["devpilot", "codelens", "savora", "visioncontrol"]
+    },
+    {
+      "name": "FastAPI",
+      "group": "Backend",
+      "description": "REST APIs and asynchronous service design.",
+      "projects": ["devpilot", "codelens", "chatu"]
+    },
+    {
+      "name": "Django",
+      "group": "Backend",
+      "description": "Full-stack application backend.",
+      "projects": ["savora"]
+    },
+    {
+      "name": "React",
+      "group": "Frontend",
+      "description": "Interactive web interfaces and application state.",
+      "projects": ["devpilot", "codelens", "savora", "chatu"]
+    },
+    {
+      "name": "PostgreSQL",
+      "group": "Data",
+      "description": "Relational data models and persistence.",
+      "projects": ["devpilot", "chatu"]
+    },
+    {
+      "name": "Redis",
+      "group": "Data",
+      "description": "Caching and service coordination experience.",
+      "projects": []
+    },
+    {
+      "name": "Docker",
+      "group": "Infrastructure",
+      "description": "Containerized local development and service isolation.",
+      "projects": ["devpilot"]
+    },
+    {
+      "name": "Generative AI",
+      "group": "AI",
+      "description": "LLM integration and intelligent application features.",
+      "projects": ["codelens"]
+    },
+    {
+      "name": "RAG",
+      "group": "AI",
+      "description": "Retrieval-augmented generation with grounded context.",
+      "projects": ["codelens"]
+    },
+    {
+      "name": "WebSockets",
+      "group": "Backend",
+      "description": "Real-time messaging architecture.",
+      "projects": ["chatu"]
+    },
+    {
+      "name": "ChromaDB",
+      "group": "Data",
+      "description": "Vector storage supporting document semantic retrieval.",
+      "projects": ["codelens"]
+    },
+    {
+      "name": "Sentence Transformers",
+      "group": "AI",
+      "description": "Document embeddings used by the retrieval pipeline.",
+      "projects": ["codelens"]
+    },
+    {
+      "name": "Ollama",
+      "group": "AI",
+      "description": "Local language model inference for grounded answers.",
+      "projects": ["codelens"]
+    },
+    {
+      "name": "MySQL",
+      "group": "Data",
+      "description": "Relational storage for food ordering workflows.",
+      "projects": ["savora"]
+    },
+    {
+      "name": "Groq API",
+      "group": "AI",
+      "description": "Voice-command intent interpretation with a rule-based fallback.",
+      "projects": ["savora"]
+    },
+    {
+      "name": "Computer Vision",
+      "group": "AI",
+      "description": "Local hand and face tracking for desktop interaction.",
+      "projects": ["visioncontrol"]
+    },
+    {
+      "name": "OpenCV",
+      "group": "Computer Vision",
+      "description": "Webcam capture, frame conversion and preview overlays.",
+      "projects": ["visioncontrol"]
+    },
+    {
+      "name": "MediaPipe",
+      "group": "Computer Vision",
+      "description": "Hand and face landmark detection with local Tasks models.",
+      "projects": ["visioncontrol"]
+    },
+    {
+      "name": "PySide6",
+      "group": "Desktop",
+      "description": "Qt workspaces, camera-worker signals and interactive drawing UI.",
+      "projects": ["visioncontrol"]
+    },
+    {
+      "name": "NumPy",
+      "group": "Data",
+      "description": "Numerical image/frame processing in the computer vision application.",
+      "projects": ["visioncontrol"]
+    },
+    {
+      "name": "PyAutoGUI",
+      "group": "Desktop",
+      "description": "Guarded Windows mouse and scroll dispatch with input cancellation.",
+      "projects": ["visioncontrol"]
+    }
+  ],
+  "projects": [
+    {
+      "id": "devpilot",
+      "name": "DevPilot",
+      "category": "Developer infrastructure",
+      "tagline": "Monitoring & release intelligence",
+      "description": "An application monitoring platform for developers, built to track service health, investigate incidents and support release awareness.",
+      "problem": "Application failures are difficult to diagnose without a centralized view of service health.",
+      "solution": "Periodic health checks, incident records, response metrics and notification workflows.",
+      "stack": ["FastAPI", "React", "PostgreSQL", "Docker", "Python"],
+      "repo": "https://github.com/GowthamN-sp/DevPilot",
+      "demo": "https://devpilot-demo-tau.vercel.app/",
+      "status": "Live Demo Available",
+      "features": [
+        "Service monitoring",
+        "Incident management",
+        "Notification outbox",
+        "Security checks"
+      ],
+      "architecture": [
+        {
+          "name": "React UI",
+          "detail": "Dashboard and incident management"
+        },
+        {
+          "name": "FastAPI",
+          "detail": "REST endpoints and authorization"
+        },
+        {
+          "name": "PostgreSQL",
+          "detail": "Service records and history"
+        },
+        {
+          "name": "Monitor",
+          "detail": "Periodic health checks"
+        },
+        {
+          "name": "Notifications",
+          "detail": "Outbox and delivery worker"
+        }
+      ],
+      "challenge": "Protecting monitoring requests from unsafe destinations and avoiding duplicate incidents.",
+      "image": {
+        "src": "/assets/projects/devpilot/overview.webp",
+        "alt": "DevPilot overview with service health, response times and simulated incidents",
+        "caption": "DevPilot dashboard showing service health, response times and sample incidents.",
+        "width": 1600,
+        "height": 782,
+        "sources": [
+          {
+            "src": "/assets/projects/devpilot/overview-640.webp",
+            "width": 640
+          },
+          {
+            "src": "/assets/projects/devpilot/overview-960.webp",
+            "width": 960
+          },
+          {
+            "src": "/assets/projects/devpilot/overview.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "highlighted": true
+    },
+    {
+      "id": "codelens",
+      "name": "CodeLens-AI",
+      "category": "Artificial intelligence",
+      "tagline": "Local-first engineering knowledge assistant",
+      "description": "A local-first RAG document question-answering application using React, FastAPI, Ollama, ChromaDB and Sentence Transformers, returning grounded answers with source evidence.",
+      "problem": "Finding relevant information in documents and code can be time consuming.",
+      "solution": "Retrieve relevant context and use it to ground generated answers.",
+      "stack": ["Python", "FastAPI", "React", "ChromaDB", "Sentence Transformers", "Ollama", "RAG"],
+      "repo": "https://github.com/GowthamN-sp/CodeLens-AI",
+      "demo": "https://code-lens-ai-murex.vercel.app/",
+      "status": "Live Demo Available",
+      "features": [
+        "PDF/TXT ingestion and text chunking",
+        "Vector embeddings and semantic search",
+        "Streamed LLM responses with source evidence",
+        "Document upload, deletion and re-indexing",
+        "RAG evaluation of retrieved-source matches and response latency"
+      ],
+      "architecture": [
+        {
+          "name": "React UI",
+          "detail": "Questions and results"
+        },
+        {
+          "name": "FastAPI",
+          "detail": "Request processing"
+        },
+        {
+          "name": "Retrieval",
+          "detail": "Select relevant context"
+        },
+        {
+          "name": "Ollama",
+          "detail": "Run the local language model and stream grounded responses"
+        },
+        {
+          "name": "ChromaDB",
+          "detail": "Vector database storing document embeddings for semantic retrieval"
+        }
+      ],
+      "challenge": "Making retrieval and response generation reliable when dependencies fail.",
+      "image": {
+        "src": "/assets/projects/codelens/overview.webp",
+        "alt": "CodeLens AI knowledge chat with document scope and grounded question suggestions",
+        "caption": "CodeLens AI knowledge chat with document scope and grounded question suggestions.",
+        "width": 1600,
+        "height": 773,
+        "sources": [
+          {
+            "src": "/assets/projects/codelens/overview-640.webp",
+            "width": 640
+          },
+          {
+            "src": "/assets/projects/codelens/overview-960.webp",
+            "width": 960
+          },
+          {
+            "src": "/assets/projects/codelens/overview.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "highlighted": true
+    },
+    {
+      "id": "savora",
+      "name": "Savora",
+      "category": "Full stack",
+      "tagline": "Voice-powered food booking",
+      "description": "A food ordering application with React, Django REST APIs and MySQL, supporting voice-driven menu navigation, cart actions and Razorpay test-mode payments.",
+      "problem": "Food ordering involves multiple navigation and checkout steps.",
+      "solution": "Combine a familiar ordering experience with voice commands and search.",
+      "stack": ["Django", "React", "Python", "MySQL", "Razorpay", "Groq API"],
+      "repo": "https://github.com/GowthamN-sp/Food-Booking-with-Voice-Assistant",
+      "demo": "https://savora-food-nine.vercel.app/",
+      "status": "Live Demo Available",
+      "features": [
+        "Authentication, menu search, cart and orders",
+        "Browser speech recognition and Groq intent interpretation",
+        "Rule-based voice fallback",
+        "Razorpay test-mode order creation and webhooks",
+        "Server-side payment signature verification"
+      ],
+      "architecture": [
+        {
+          "name": "React UI",
+          "detail": "Menu, cart and voice interaction"
+        },
+        {
+          "name": "Django",
+          "detail": "Ordering and authentication"
+        },
+        {
+          "name": "MySQL",
+          "detail": "Persist users, menus, carts and order workflows"
+        },
+        {
+          "name": "Razorpay",
+          "detail": "Test-mode payment orders, webhooks and server-side signature verification"
+        }
+      ],
+      "challenge": "Coordinating frontend, backend and payment flow across deployment environments.",
+      "image": {
+        "src": "/assets/projects/savora/overview.webp",
+        "alt": "Savora food ordering homepage with Echo voice assistant",
+        "caption": "Savora food ordering homepage with Echo voice assistant.",
+        "width": 1600,
+        "height": 774,
+        "sources": [
+          {
+            "src": "/assets/projects/savora/overview-640.webp",
+            "width": 640
+          },
+          {
+            "src": "/assets/projects/savora/overview-960.webp",
+            "width": 960
+          },
+          {
+            "src": "/assets/projects/savora/overview.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "highlighted": true
+    },
+    {
+      "id": "visioncontrol",
+      "name": "VisionControl AI",
+      "category": "Computer Vision & Human–Computer Interaction",
+      "tagline": "Touchless desktop control and virtual drawing.",
+      "description": "A webcam-powered Windows desktop application for touchless interaction and virtual drawing through hand and face tracking. OpenCV and MediaPipe process frames locally, while a PySide6 interface provides separate Gesture Controls and Air Canvas workspaces.",
+      "problem": "Traditional desktop interaction depends on physical input devices. This project explores natural hand movements and facial gestures as alternative input.",
+      "solution": "Webcam landmark detection, gesture classification, coordinate mapping and guarded OS dispatch support desktop control; an isolated drawing engine turns fingertip motion into editable strokes.",
+      "stack": [
+        "Python",
+        "OpenCV",
+        "MediaPipe",
+        "PySide6",
+        "NumPy",
+        "PyAutoGUI",
+        "Pillow",
+        "pytest"
+      ],
+      "repo": "https://github.com/GowthamN-sp/VisionControl",
+      "demo": "",
+      "status": "Desktop Application",
+      "highlighted": true,
+      "features": [
+        "Local hand and face landmark tracking",
+        "Gesture cursor movement, pinch clicks and drag/drop",
+        "Two-finger scrolling and blink pause/resume",
+        "Air Canvas handwriting and drawing",
+        "Independent pen and eraser widths and adjustable colors",
+        "Stroke undo/redo and confirmed, reversible clear",
+        "Fullscreen canvas and opaque/transparent PNG export",
+        "Reach calibration and configurable sensitivity",
+        "Validated local settings persistence",
+        "Tracking and OS dispatch diagnostics",
+        "Isolated desktop/drawing modes with explicit input enablement",
+        "Drag release, Escape/stop disarming and PyAutoGUI corner failsafe",
+        "Offline operation after initial model download"
+      ],
+      "architecture": [
+        {
+          "name": "Webcam capture",
+          "detail": "One OpenCV VideoCapture reads webcam frames owned by the shared camera worker."
+        },
+        {
+          "name": "OpenCV frame processing",
+          "detail": "Mirrors frames when configured and converts BGR to RGB before landmark detection."
+        },
+        {
+          "name": "MediaPipe detectors",
+          "detail": "One hand/face Tasks detector pair produces landmarks from timestamped frames."
+        },
+        {
+          "name": "Shared Qt camera worker",
+          "detail": "Owns capture and detectors, bounds queued video, timestamps frames and releases resources on stop/error."
+        },
+        {
+          "name": "Gesture recognition engine",
+          "detail": "Interprets exclusive move, pinch and scroll modes, blink holds and elapsed-time gesture transitions."
+        },
+        {
+          "name": "Mode routing and safety",
+          "detail": "Serializes mode changes with OS dispatch, rejects old-generation frames, resets baselines and releases active drags."
+        },
+        {
+          "name": "PyAutoGUI desktop input",
+          "detail": "Performs mapped mouse movement, click/drag and integer wheel input only when desktop mode is explicitly armed."
+        },
+        {
+          "name": "Air Canvas drawing engine",
+          "detail": "Stores normalized strokes, smooths by elapsed time, lifts the pen after tracking gaps and supports reversible history."
+        },
+        {
+          "name": "PySide6 interface",
+          "detail": "Dashboard, Gesture Controls, Air Canvas and Settings share one camera session; canvas events use Qt coordinates."
+        },
+        {
+          "name": "Settings and PNG export",
+          "detail": "Validated JSON persists sensitivity and calibration. Background PNG export writes opaque paper/grid or transparent ink without UI overlays."
+        }
+      ],
+      "architectureEdges": [
+        ["PySide6 interface", "Shared Qt camera worker"],
+        ["Shared Qt camera worker", "Webcam capture"],
+        ["Webcam capture", "OpenCV frame processing"],
+        ["OpenCV frame processing", "MediaPipe detectors"],
+        ["MediaPipe detectors", "Mode routing and safety"],
+        ["Mode routing and safety", "Gesture recognition engine"],
+        ["Gesture recognition engine", "Mode routing and safety"],
+        ["Mode routing and safety", "PyAutoGUI desktop input"],
+        ["Shared Qt camera worker", "PySide6 interface"],
+        ["PySide6 interface", "Air Canvas drawing engine"],
+        ["Air Canvas drawing engine", "Settings and PNG export"]
+      ],
+      "challenge": "Pinch hysteresis and release latches prevent repeated actions during transitions. Elapsed-time smoothing and retained fractional wheel travel support varying frame rates. Exclusive modes, generation checks and drag release isolate drawing from OS input. Tracking gaps end strokes; a bounded Qt worker queue manages camera delivery. Stroke-level history makes undo, redo and confirmed clear reversible.",
+      "limitations": [
+        "Requires a Windows desktop and a webcam.",
+        "Gesture accuracy depends on lighting, hardware and tracking conditions.",
+        "Initial model download requires internet access; video processing then stays local.",
+        "Screen mapping targets the primary display.",
+        "Gaze assistance uses coarse horizontal zones.",
+        "Two-hand clear is experimental and disabled by default."
+      ],
+      "sources": [
+        "https://github.com/GowthamN-sp/VisionControl/blob/main/README.md",
+        "https://github.com/GowthamN-sp/VisionControl/blob/main/requirements.txt",
+        "https://github.com/GowthamN-sp/VisionControl/blob/main/visioncontrol/core/routing.py",
+        "https://github.com/GowthamN-sp/VisionControl/blob/main/visioncontrol/core/worker.py",
+        "https://github.com/GowthamN-sp/VisionControl/blob/main/visioncontrol/gestures/engine.py",
+        "https://github.com/GowthamN-sp/VisionControl/blob/main/visioncontrol/canvas/engine.py"
+      ]
+    },
+    {
+      "id": "chatu",
+      "name": "ChatU",
+      "category": "Real-time systems",
+      "tagline": "Real-time messaging application",
+      "description": "A WhatsApp-inspired chat application project exploring real-time messaging and presence.",
+      "problem": "Messaging applications need reliable and responsive communication.",
+      "solution": "A React interface backed by FastAPI and WebSocket communication.",
+      "stack": ["React", "FastAPI", "WebSockets", "PostgreSQL"],
+      "repo": "https://github.com/GowthamN-sp/ChatU",
+      "demo": "",
+      "status": "In Development",
+      "features": [
+        "Real-time messaging design",
+        "Presence and typing design",
+        "Conversation management"
+      ],
+      "architecture": [
+        {
+          "name": "React UI",
+          "detail": "Chat interface"
+        },
+        {
+          "name": "FastAPI",
+          "detail": "REST and WebSocket endpoints"
+        },
+        {
+          "name": "PostgreSQL",
+          "detail": "Persistent conversation data"
+        }
+      ],
+      "challenge": "Handling real-time connections and message state.",
+      "highlighted": false
+    }
+  ],
+  "proof": [
+    {
+      "value": "8.67",
+      "label": "Engineering CGPA",
+      "note": "Academic result"
+    },
+    {
+      "value": "AI",
+      "label": "Applied AI",
+      "note": "Document retrieval, grounded answers and voice interactions."
+    },
+    {
+      "value": "CV",
+      "label": "Computer Vision",
+      "note": "Local tracking, gesture control and virtual drawing."
+    }
+  ],
+  "journal": [
+    {
+      "id": "ssrf",
+      "title": "Designing safer health checks",
+      "topic": "Security",
+      "project": "devpilot",
+      "problem": "Monitoring arbitrary URLs creates server-side request risks.",
+      "approach": "Validate destination addresses and restrict unsafe network targets.",
+      "lesson": "Security belongs in the request execution path, not only in the user interface."
+    },
+    {
+      "id": "notifications",
+      "title": "Making notifications reliable",
+      "topic": "Backend engineering",
+      "project": "devpilot",
+      "problem": "External email delivery can fail after an incident is recorded.",
+      "approach": "Use a transactional outbox and a separate delivery worker.",
+      "lesson": "Persist intended work before attempting external side effects."
+    },
+    {
+      "id": "retrieval",
+      "title": "Grounding AI responses",
+      "topic": "AI engineering",
+      "project": "codelens",
+      "problem": "A language model may answer beyond supplied information.",
+      "approach": "Retrieve relevant context before generation and evaluate failures.",
+      "lesson": "A useful AI system needs reliable retrieval and clear limits."
+    },
+    {
+      "id": "gesture-reliability",
+      "title": "Making gesture input predictable",
+      "topic": "Computer Vision",
+      "project": "visioncontrol",
+      "problem": "Brief pose transitions, frame-rate changes and tracking loss can trigger unwanted desktop actions or join unrelated drawing strokes.",
+      "approach": "Use exclusive gesture modes, pinch hysteresis, elapsed-time filtering, fractional wheel accumulation and generation-aware routing. End strokes on tracking gaps and release drags when switching modes.",
+      "lesson": "Reliable interaction starts with explicit modes, predictable transitions and safe input cancellation."
+    }
+  ],
+  "life": {
+    "published": false,
+    "title": "Beyond the code",
+    "intro": "A separate chapter for the person behind the profession.",
+    "interests": [],
+    "milestones": [],
+    "memories": []
+  },
+  "assistant": {
+    "name": "Ask Me AI",
+    "suggestions": [
+      "Tell me about your education",
+      "What are your best projects?",
+      "What is your work experience?",
+      "How can I contact you?"
+    ],
+    "unknown": "I don’t have that information in the portfolio. You can explore Education, Career or Projects, or contact Gowtham."
+  },
+  "integrations": {
+    "githubUsername": "GowthamN-sp",
+    "leetcodeUsername": "gowtham_n_10",
+    "devpilotEnabled": false
+  },
+  "revisions": [
+    {
+      "label": "2026",
+      "title": "The foundation",
+      "description": "Engineering graduation and the beginning of a professional software development journey."
+    }
+  ],
+  "navigation": [
+    {
+      "path": "",
+      "label": "Home"
+    },
+    {
+      "path": "education",
+      "label": "Education"
+    },
+    {
+      "path": "career",
+      "label": "Career"
+    },
+    {
+      "path": "projects",
+      "label": "Projects"
+    },
+    {
+      "path": "skills",
+      "label": "Skills"
+    },
+    {
+      "path": "playground",
+      "label": "Playground"
+    },
+    {
+      "path": "journal",
+      "label": "Journal"
+    },
+    {
+      "path": "ask",
+      "label": "Ask Me"
+    },
+    {
+      "path": "contact",
+      "label": "Contact"
+    }
+  ]
+}
