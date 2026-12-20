@@ -28,9 +28,9 @@
   gap: 12px;
   min-height: 56px;
   padding: 0 24px;
-  background: var(--gold);
-  color: #171713;
-  border: 1px solid #d3bc8f;
+  background: var(--accent);
+  color: #101015;
+  border: 1px solid #c5bbff;
   border-radius: 99px;
   font: 600 0.875rem var(--sans);
   box-shadow: var(--shadow-float);
@@ -40,7 +40,7 @@
     background var(--duration-fast);
 }
 .chat-launcher:hover {
-  background: #dfc89d;
+  background: #c5bbff;
   transform: translateY(-2px);
 }
 .chat-launcher:active {
@@ -61,9 +61,9 @@
   max-height: calc(100dvh - 120px);
   display: flex;
   flex-direction: column;
-  border: 1px solid #444139;
+  border: 1px solid #424153;
   border-radius: var(--radius-panel);
-  background: #181918;
+  background: #16161c;
   color: var(--ink);
   overflow: hidden;
   box-shadow: var(--shadow-float);
@@ -75,18 +75,18 @@
   gap: 12px;
   align-items: center;
   padding: 18px 14px 18px 20px;
-  background: #1d1e1c;
+  background: #16161c;
   border-bottom: 1px solid var(--line);
   flex-shrink: 0;
 }
 .chat-monogram {
   width: 40px;
   height: 40px;
-  border: 1px solid #655a44;
+  border: 1px solid #424153;
   display: grid;
   place-items: center;
   border-radius: 12px;
-  color: var(--gold);
+  color: var(--accent);
   flex-shrink: 0;
 }
 .chat-heading {
@@ -102,11 +102,11 @@
   font-size: 0.75rem;
   line-height: 1.5;
   margin: 2px 0;
-  color: #c0beb5;
+  color: #b8b8c8;
 }
 .chat-heading > span {
   font-size: 0.6875rem;
-  color: var(--gold);
+  color: var(--accent);
   display: block;
   line-height: 1.5;
   margin-top: 4px;
@@ -124,7 +124,7 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: #bdbbb2;
+  color: #b8b8c8;
   border-radius: 6px;
   flex-shrink: 0;
 }
@@ -141,7 +141,7 @@
 }
 .chat-clear {
   padding: 12px 18px;
-  background: #302c22;
+  background: #22222c;
   border-bottom: 1px solid var(--line);
   flex-shrink: 0;
 }
@@ -164,7 +164,7 @@
   margin: 0;
   padding: 24px 20px;
   scrollbar-width: thin;
-  scrollbar-color: #595347 transparent;
+  scrollbar-color: #424153 transparent;
   overflow-anchor: none;
 }
 .chat-welcome {
@@ -175,8 +175,8 @@
   height: 48px;
   display: grid;
   place-items: center;
-  color: var(--gold);
-  border: 1px solid #5d5341;
+  color: var(--accent);
+  border: 1px solid #424153;
   border-radius: 50%;
   margin-bottom: 24px;
 }
@@ -204,37 +204,37 @@
   margin: 22px 0;
 }
 .chat-suggestions button {
-  background: #21221f;
-  border: 1px solid #3e3e36;
+  background: #22222c;
+  border: 1px solid #424153;
   border-radius: 8px;
   padding: 12px 14px;
   min-height: 44px;
-  color: #d9d6cb;
+  color: #ececf3;
   text-align: left;
   font-size: 0.8125rem;
   line-height: 1.5;
 }
 .chat-suggestions button:hover {
-  border-color: var(--gold);
-  background: #29271f;
+  border-color: var(--accent);
+  background: #22222c;
 }
 .chat-welcome .welcome-footnote {
   font-size: 0.75rem;
-  color: #9f9e94;
+  color: #b8b8c8;
 }
 #chat-log .message {
   padding: 14px;
   margin: 0 0 18px;
   border-radius: 12px;
-  background: #232420;
-  border: 1px solid #3b3d34;
+  background: #22222c;
+  border: 1px solid #424153;
   white-space: normal;
   overflow-wrap: anywhere;
 }
 #chat-log .message.user {
   margin-left: 28px;
-  background: #383225;
-  border-color: #514932;
+  background: #22222c;
+  border-color: #424153;
   border-bottom-right-radius: 3px;
 }
 #chat-log .message.assistant {
@@ -247,7 +247,7 @@
   gap: 8px;
   font-size: 0.6875rem;
   line-height: 1.4;
-  color: #bdb6a4;
+  color: #b8b8c8;
   margin-bottom: 10px;
 }
 .message-meta > span {
@@ -258,7 +258,7 @@
   line-height: 1.75;
 }
 .message-content p {
-  color: #e0ddd3;
+  color: #ececf3;
   margin: 0 0 10px;
 }
 .message.user .message-content p {
@@ -276,7 +276,7 @@
 }
 .message-content pre {
   padding: 12px;
-  background: #111310;
+  background: #101015;
   border: 1px solid var(--line);
   border-radius: 6px;
   overflow: auto;
@@ -286,7 +286,7 @@
 }
 .message-content code {
   font-family: ui-monospace, Consolas, monospace;
-  color: #dfc89d;
+  color: #c5bbff;
 }
 .message-actions {
   display: flex;
@@ -299,7 +299,7 @@
 }
 .chat-related {
   font-size: 0.75rem;
-  color: var(--gold);
+  color: var(--accent);
   margin-left: auto;
   padding: 12px 0;
   line-height: 1.5;
@@ -308,7 +308,7 @@
   display: block;
   font-size: 0.6875rem;
   line-height: 1.5;
-  color: #b0ac9e;
+  color: #b8b8c8;
   margin-top: 2px;
 }
 .chat-thinking {
@@ -316,7 +316,7 @@
   gap: 10px;
   align-items: center;
   font-size: 0.8125rem;
-  color: var(--gold);
+  color: var(--accent);
   padding: 6px 0 16px;
 }
 .chat-thinking svg {
@@ -326,13 +326,13 @@
   border-top: 1px solid var(--line);
   padding: 8px 16px 14px;
   flex-shrink: 0;
-  background: #1a1b18;
+  background: #16161c;
 }
 .chat-notice {
   font-size: 0.75rem;
   line-height: 1.5;
   margin: 0 0 8px;
-  color: #d3bf98;
+  color: #c5bbff;
   max-height: 4.5em;
   overflow: auto;
 }
@@ -340,13 +340,13 @@
   display: none;
 }
 .chat-composer {
-  border: 1px solid #525044;
+  border: 1px solid #424153;
   border-radius: 12px;
-  background: #121410;
+  background: #101015;
   padding: 10px 8px 6px;
 }
 .chat-composer:focus-within {
-  border-color: var(--gold);
+  border-color: var(--accent);
 }
 .chat-composer textarea {
   display: block;
@@ -364,7 +364,7 @@
   scrollbar-width: thin;
 }
 .chat-composer textarea:focus-visible {
-  outline: 1px solid var(--gold);
+  outline: 1px solid var(--accent);
   outline-offset: 1px;
 }
 .composer-tools {
@@ -374,27 +374,27 @@
 }
 #chat-count {
   font-size: 0.6875rem;
-  color: #a4a397;
+  color: #b8b8c8;
   margin-left: auto;
   margin-right: 4px;
 }
 .chat-send {
   display: grid;
   place-items: center;
-  background: var(--gold);
-  color: #171713;
+  background: var(--accent);
+  color: #101015;
   border: 0;
   border-radius: 9px;
   min-width: 44px;
   height: 44px;
 }
 .chat-send:hover:not(:disabled) {
-  background: #dfc89d;
+  background: #c5bbff;
 }
 .chat-privacy {
   font-size: 0.75rem;
   line-height: 1.5;
-  color: #b6b4a9;
+  color: #b8b8c8;
   padding: 9px 2px 0;
 }
 .chat-modal-open {
@@ -442,7 +442,7 @@
     border: 0;
     border-radius: 0;
     padding-top: env(safe-area-inset-top);
-    background: #181918;
+    background: #16161c;
   }
   .chat-panel[aria-modal='true'] ~ * {
     display: none;
@@ -584,7 +584,7 @@
   padding-left: 22px;
 }
 .message-content a {
-  color: var(--gold);
+  color: var(--accent);
   text-decoration: underline;
   overflow-wrap: anywhere;
 }
@@ -599,14 +599,14 @@
 .chat-table-row dt {
   font-weight: 600;
   font-size: 12px;
-  color: var(--gold);
+  color: var(--accent);
 }
 .chat-table-row dd {
   margin: 0 0 8px;
 }
 .message[data-streaming] .message-content::after {
   content: '▍';
-  color: var(--gold);
+  color: var(--accent);
   animation: thinking 1s ease-in-out infinite;
 }
 .typing-dots {
@@ -617,7 +617,7 @@
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: var(--gold);
+  background: var(--accent);
   animation: thinking 1s ease-in-out infinite;
 }
 .typing-dots i:nth-child(2) {
@@ -649,5 +649,74 @@
   .typing-dots i,
   .message[data-streaming] .message-content::after {
     animation: none;
+  }
+}
+
+#assistant-widget {
+  --accent: #bcb3ff;
+  --ink: var(--text);
+  --sans: Inter, Arial, sans-serif;
+  --serif: var(--sans);
+  --duration-fast: 0.2s;
+  --duration-normal: 0.3s;
+  --radius-panel: 20px;
+  --shadow-float: 0 20px 62px #0009;
+}
+.chat-launcher,
+.chat-launcher:hover {
+  min-height: 46px;
+  padding: 0 18px;
+  font-weight: 400;
+  gap: 9px;
+  color: #eeeefa;
+  background: linear-gradient(145deg, #272539, #16151e);
+  border-color: #8176d677;
+  box-shadow:
+    0 5px 18px #0007,
+    0 0 26px #7869fa22,
+    inset 0 1px 1px #fff2;
+}
+.chat-launcher svg {
+  color: #c5bcff;
+  width: 18px;
+  height: 18px;
+}
+.chat-launcher:hover {
+  box-shadow: 0 0 24px #7869fa44;
+}
+.chat-header {
+  position: static;
+}
+.chat-heading h2 {
+  font-size: 1.15rem;
+}
+.chat-welcome h3 {
+  font-size: 1.45rem;
+}
+.chat-panel .btn {
+  padding: 7px 10px;
+  background: #252431;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 0.85rem;
+}
+.chat-welcome .welcome-symbol {
+  display: none;
+}
+.chat-panel .chat-privacy,
+.chat-panel .message-meta {
+  font-size: 0.75rem;
+}
+.chat-panel .chat-related {
+  color: var(--accent);
+}
+.chat-composer button:disabled {
+  opacity: 0.5;
+}
+@media (max-width: 600px) {
+  .chat-launcher {
+    width: 48px;
+    height: 48px;
+    padding: 0;
   }
 }

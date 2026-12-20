@@ -75,8 +75,8 @@ export function createChat(profile) {
       <header class="chat-header">
         <div class="chat-monogram">${icon('sparkle')}</div>
         <div class="chat-heading">
-          <h2 id="chat-title">Ask Gowtham.</h2>
-          <p id="chat-description">Personal portfolio assistant</p>
+          <h2 id="chat-title">Ask Me AI</h2>
+          <p id="chat-description">Gowtham’s portfolio assistant</p>
           <span id="chat-availability" class="sr-only"
             >Profile answers · AI checked on request</span
           >
@@ -181,7 +181,11 @@ export function createChat(profile) {
     $('chat-send').disabled = busy || !input.value.trim();
   }
   function suggestions() {
-    const route = location.hash.split('/')[1];
+    const route = location.hash
+      .slice(1)
+      .replace(/^\//, '')
+      .split('/')[0]
+      .replace('experience', 'career');
     const custom = {
       education: 'What is your education?',
       career: 'What is your work experience?',
@@ -198,7 +202,7 @@ export function createChat(profile) {
     log.innerHTML = html`${
       messages.length
         ? ''
-        : `<div class="chat-welcome"><div class="welcome-symbol">${icon('sparkle')}</div><div class="kicker">A conversation, a little context.</div><h3>Meet the mind<br>behind the work.</h3><p>I’m Gowtham’s portfolio assistant. Explore the education, decisions and projects behind his journey.</p><div class="chat-suggestions">${suggestions()
+        : `<div class="chat-welcome"><div class="welcome-symbol">${icon('sparkle')}</div><h3>Ask about Gowtham</h3><p>Explore his projects, technical skills and work at Brightpath.</p><div class="chat-suggestions">${suggestions()
             .map(
               (q) =>
                 html`<button type="button" data-chat="suggest" data-question="${e(q)}">
@@ -243,8 +247,6 @@ export function createChat(profile) {
       document.body.style.top = '';
       window.scrollTo({ top: scrollY, behavior: 'instant' });
       locked = false;
-      let activeRequest,
-        renderFrame = 0;
     }
     syncViewport();
   }

@@ -1,3 +1,4 @@
+import { githubActivity, leetcodeActivity } from './activity.mjs';
 import { streamAnswer } from './ask-stream.mjs';
 import { createVisibleContentFilter } from '../public/js/utils/visible-content.js';
 import { publicEndpointJson } from './public-endpoint.mjs';
@@ -38,16 +39,25 @@ const fetchJson = async (url, opts = {}, ms = 9000) => {
   if (body.length > 1000000) throw Error('Response too large');
   return JSON.parse(body);
 };
+const inFlight = new Map();
 async function cached(key, fn) {
-  const x = cache.get(key);
-  if (x && Date.now() - x.time < 300000) return x.value;
-  try {
-    const value = await fn();
-    cache.set(key, { time: Date.now(), value });
-    return value;
-  } catch {
-    return fail('Public data temporarily unavailable. Try the profile link.');
-  }
+  const current = cache.get(key);
+  if (current && Date.now() - current.time < current.ttl) return current.value;
+  if (inFlight.has(key)) return inFlight.get(key);
+  const request = Promise.resolve()
+    .then(fn)
+    .then((value) => {
+      cache.set(key, { time: Date.now(), value, ttl: 300000 });
+      return value;
+    })
+    .catch(() => {
+      const value = fail('Public data temporarily unavailable. Try the profile link.');
+      cache.set(key, { time: Date.now(), value, ttl: 60000 });
+      return value;
+    })
+    .finally(() => inFlight.delete(key));
+  inFlight.set(key, request);
+  return request;
 }
 export function validateHistory(value) {
   if (value === undefined) return [];
@@ -189,54 +199,15 @@ export async function ask(body, key = 'local') {
 }
 export async function stats(kind) {
   const d = await profile();
-  const fetchedAt = () => new Date().toISOString();
   if (kind === 'github') {
     const username = d.integrations.githubUsername;
     if (!/^[A-Za-z0-9-]{1,39}$/.test(username)) return fail('GitHub username not configured.');
-    return cached('github:' + username, async () => {
-      const r = await fetchJson('https://api.github.com/users/' + encodeURIComponent(username), {
-        headers: { 'User-Agent': 'Gowtham-Portfolio', Accept: 'application/vnd.github+json' },
-      });
-      return {
-        available: true,
-        fetchedAt: fetchedAt(),
-        metrics: [
-          { label: 'Public repositories', value: r.public_repos },
-          { label: 'Followers', value: r.followers },
-          { label: 'Public gists', value: r.public_gists },
-        ].filter((x) => Number.isFinite(x.value)),
-      };
-    });
+    return cached('github:' + username, () => githubActivity(username, fetchJson));
   }
   if (kind === 'leetcode') {
     const username = d.integrations.leetcodeUsername;
     if (!/^[\w-]{1,50}$/.test(username)) return fail('LeetCode username not configured.');
-    return cached('leetcode:' + username, async () => {
-      const r = await fetchJson('https://leetcode.com/graphql', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'User-Agent': 'Gowtham-Portfolio' },
-        body: JSON.stringify({
-          query:
-            'query Profile($username: String!) { matchedUser(username: $username) { submitStatsGlobal { acSubmissionNum { difficulty count } } } }',
-          variables: { username },
-        }),
-      });
-      const counts = r?.data?.matchedUser?.submitStatsGlobal?.acSubmissionNum;
-      if (!Array.isArray(counts)) throw Error('No stats');
-      return {
-        available: true,
-        fetchedAt: fetchedAt(),
-        metrics: counts
-          .filter(
-            (c) =>
-              ['All', 'Easy', 'Medium', 'Hard'].includes(c.difficulty) && Number.isFinite(c.count),
-          )
-          .map((c) => ({
-            label: c.difficulty === 'All' ? 'Total solved' : c.difficulty,
-            value: c.count,
-          })),
-      };
-    });
+    return cached('leetcode:' + username, () => leetcodeActivity(username, fetchJson));
   }
   return fail('Unknown statistics provider.');
 }

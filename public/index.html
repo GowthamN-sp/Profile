@@ -4,31 +4,319 @@
     <meta charset="utf-8" />
     <meta
       name="viewport"
-      content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"
     />
-    <meta name="theme-color" content="#101110" />
+    <meta name="theme-color" content="#09090b" />
+    <title>Gowtham N. — AI Full Stack Developer</title>
     <meta
       name="description"
-      content="Gowtham N. — Python Backend & AI Full Stack Developer. Academic qualifications, professional experience and selected engineering projects."
+      content="Gowtham N. is an AI full stack developer in Bengaluru. Explore his Python APIs, React apps and AI projects."
     />
-    <title>Gowtham N. — Python Backend & AI Full Stack Developer</title>
+    <link rel="stylesheet" href="/styles/main.css" />
+    <link
+      rel="preload"
+      href="/assets/fonts/400Regular.woff"
+      as="font"
+      type="font/woff"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/styles/previews.css" />
+    <link rel="stylesheet" href="/styles/chat.css" />
+    <link rel="stylesheet" href="/styles/premium.css" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="/styles/tokens.css" />
-    <link rel="stylesheet" href="/styles/main.css" />
-    <link rel="stylesheet" href="/styles/layout.css" />
-    <link rel="stylesheet" href="/styles/chat.css" />
-    <link rel="stylesheet" href="/styles/components/refinements.css" />
-    <script type="module" src="/js/app.js"></script>
   </head>
-  <body>
+  <body id="home">
+    <div class="ambient" aria-hidden="true">
+      <div class="ambient-light"></div>
+      <div class="ambient-light secondary"></div>
+      <div class="dot-grid"></div>
+      <div class="particles"></div>
+      <div class="cursor-light"></div>
+    </div>
+    <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="logo" viewBox="0 0 32 32">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M28.7 7.3A15 15 0 1 0 31 16v-2H16l-3.2 5H25a9.5 9.5 0 1 1-.8-8.1z"
+        />
+        <path fill="currentColor" stroke="none" d="M17.9 2.8 5.4 23.2l3.9 3L23.7 3.8z" />
+      </symbol>
+      <symbol id="github" viewBox="0 0 24 24">
+        <path
+          stroke="none"
+          fill="currentColor"
+          d="M12 .8A11.5 11.5 0 0 0 8.36 23.2c.57.11.78-.24.78-.55v-2.14c-3.19.69-3.87-1.35-3.87-1.35-.52-1.32-1.28-1.67-1.28-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.02 1.75 2.69 1.25 3.35.96.1-.74.4-1.24.73-1.53-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.16 1.17a11 11 0 0 1 5.76 0c2.19-1.48 3.15-1.17 3.15-1.17.63 1.58.24 2.75.12 3.04.73.8 1.18 1.83 1.18 3.08 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.05.78 2.13v3.12c0 .31.21.67.79.55A11.5 11.5 0 0 0 12 .8"
+        />
+      </symbol>
+      <symbol id="mail" viewBox="0 0 24 24">
+        <rect x="2" y="4.5" width="20" height="15" rx="3" />
+        <path d="m3 6 8 6a1.7 1.7 0 0 0 2 0l8-6" />
+      </symbol>
+      <symbol id="tiles" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="7" height="7" rx="1.6" />
+        <rect x="14" y="3" width="7" height="7" rx="1.6" />
+        <rect x="3" y="14" width="7" height="7" rx="1.6" />
+        <rect x="14" y="14" width="7" height="7" rx="1.6" />
+      </symbol>
+      <symbol id="list" viewBox="0 0 24 24">
+        <path d="M4 5h16M4 12h16M4 19h16" />
+      </symbol>
+      <symbol id="doc" viewBox="0 0 24 24">
+        <path
+          d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm0 0v6h6M8 12h8M8 16h5"
+        />
+      </symbol>
+      <symbol id="spark" viewBox="0 0 24 24">
+        <path d="M10 4Q11 13 19 14Q11 15 10 23Q9 15 1 14Q9 13 10 4Z" fill="currentColor" />
+        <path d="M19 1v7M15.5 4.5h7" />
+      </symbol>
+      <symbol id="x" viewBox="0 0 24 24">
+        <path d="m6 6 12 12M6 18 18 6" />
+      </symbol>
+      <symbol id="pin" viewBox="0 0 24 24">
+        <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z" />
+        <circle cx="12" cy="10" r="2.7" />
+      </symbol>
+      <symbol id="copy" viewBox="0 0 24 24">
+        <rect x="8" y="8" width="13" height="13" rx="3" />
+        <path d="M4 16c-1 0-2-1-2-2V5a3 3 0 0 1 3-3h9q2 0 2 2" />
+      </symbol>
+      <symbol id="linkedin" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M3 2h18q1 0 1 1v18q0 1-1 1H3q-1 0-1-1V3q0-1 1-1M5 9v10h3V9zm1.5-5a1.65 1.65 0 1 0 0 3.3 1.65 1.65 0 0 0 0-3.3M10 9v10h3v-5q0-2.5 1.9-2.5T16.5 14v5h3v-6c0-4.8-4.2-5.1-6.5-2.9V9Z"
+          fill-rule="evenodd"
+        />
+      </symbol>
+      <symbol id="leet" viewBox="0 0 24 24">
+        <path stroke-width="2.6" d="m16 2-11 11q-2 2 0 4l4 4q2 2 5 0l2-2M9 9q3-3 6-1l2 2M12 15h9" />
+      </symbol>
+      <symbol id="play" viewBox="0 0 24 24">
+        <path d="m6 4 13 8-13 8z" fill="currentColor" />
+      </symbol>
+      <symbol id="pause" viewBox="0 0 24 24">
+        <path d="M8 5v14M16 5v14" stroke-width="3.5" />
+      </symbol>
+    </svg>
     <a class="skip" href="#main">Skip to content</a>
-    <div id="app"><main class="loading">Loading Gowtham N.’s portfolio…</main></div>
-    <dialog id="palette" aria-label="Quick navigation"></dialog>
-    <dialog id="image-dialog" aria-label="Project screenshot preview"></dialog>
-    <div id="global-feedback" class="sr-only" role="status" aria-live="polite"></div>
+    <div id="app">
+      <header>
+        <div class="wrap bar">
+          <a class="brand" href="#home" aria-label="Gowtham N. Home"
+            ><svg><use href="#logo" /></svg>Gowtham N.</a
+          >
+          <nav id="nav" aria-label="Main navigation">
+            <a href="#about">About</a><a href="#experience">Experience</a
+            ><a href="#projects">Projects</a><a href="#engineering">Engineering</a
+            ><a href="#skills">Skills</a><a href="#activity">Activity</a
+            ><a href="#education">Education</a><a href="#contact">Contact</a>
+          </nav>
+          <div class="tools">
+            <button
+              class="icon command-trigger"
+              aria-label="Open navigation palette"
+              aria-keyshortcuts="Control+k Meta+k"
+              aria-haspopup="dialog"
+              title="Navigate · Ctrl+K"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="10.5" cy="10.5" r="6.5" />
+                <path d="m16 16 4 4" />
+              </svg>
+            </button>
+            <a class="button small" data-resume href="/assets/documents/Gowtham-N.pdf" download
+              ><svg><use href="#doc" /></svg>Resume</a
+            >
+            <button class="icon menu" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+              <svg><use href="#list" /></svg>
+            </button>
+          </div>
+        </div>
+        <div class="progress"></div>
+      </header>
+      <main id="main">
+        <section class="hero">
+          <div class="wrap stage">
+            <div class="intro">
+              <div class="status">
+                <i></i><span class="availability">Open to opportunities</span
+                ><span class="status-divider"></span><svg><use href="#pin" /></svg
+                ><span class="location">Bengaluru, India</span>
+              </div>
+              <h1>Gowtham N<span>.</span></h1>
+
+              <p class="role">Python Backend &amp; AI Full Stack Developer</p>
+              <p class="lead">
+                I build APIs, real-time applications, and AI tools that help teams find answers and
+                resolve customer issues.
+              </p>
+              <div class="actions">
+                <a class="button white" href="#projects"
+                  ><svg><use href="#tiles" /></svg>Explore projects</a
+                ><a class="button" download href="/assets/documents/Gowtham-N.pdf"
+                  ><svg><use href="#doc" /></svg>Download résumé</a
+                >
+              </div>
+              <a class="hero-contact" href="#contact"
+                >Contact me <span aria-hidden="true">↗</span></a
+              >
+              <div class="social">
+                <a href="https://github.com/GowthamN-sp" target="_blank" rel="noopener"
+                  ><svg><use href="#github" /></svg>GitHub</a
+                ><a href="https://www.linkedin.com/in/gowtham--n/" target="_blank" rel="noopener"
+                  ><svg><use href="#linkedin" /></svg>LinkedIn</a
+                ><a href="https://leetcode.com/u/gowtham_n_10/" target="_blank" rel="noopener"
+                  ><svg><use href="#leet" /></svg>LeetCode</a
+                >
+              </div>
+            </div>
+            <div class="art" role="region" aria-label="Featured project previews">
+              <div class="deck"></div>
+              <div class="controls">
+                <div class="dots"></div>
+                <button class="icon" id="auto" aria-label="Pause rotation">
+                  <svg><use href="#pause" /></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+        <div class="wrap">
+          <section id="about" class="part about-section" aria-labelledby="about-heading"></section>
+          <section id="projects" class="part">
+            <div class="heading">
+              <div>
+                <p class="eyebrow">03 / SELECTED WORK</p>
+                <h2>Ideas, engineered.</h2>
+                <p class="section-intro">
+                  A selection of things I’ve built. Explore the thinking behind them.
+                </p>
+              </div>
+              <div class="switch" role="group" aria-label="Project layout">
+                <button class="icon" aria-label="Grid view" aria-pressed="true" title="Grid view">
+                  <svg><use href="#tiles" /></svg></button
+                ><button class="icon" aria-label="List view" aria-pressed="false" title="List view">
+                  <svg><use href="#list" /></svg>
+                </button>
+              </div>
+            </div>
+            <p class="simulation-note">
+              Interactive previews are simulations, not live production data.
+            </p>
+            <div class="cards"><p class="sub">Loading projects…</p></div>
+            <div class="more">
+              <a href="https://github.com/GowthamN-sp" target="_blank" rel="noopener"
+                ><svg><use href="#github" /></svg>More projects on GitHub</a
+              >
+            </div>
+          </section>
+          <section class="part detail reveal" id="experience">
+            <div>
+              <p class="eyebrow">02 / IN PRACTICE</p>
+              <h2>Professional <br />experience.</h2>
+              <p class="section-intro">
+                Solving practical problems. <br />Shipping useful software.
+              </p>
+            </div>
+
+            <div class="work"></div>
+          </section>
+          <section class="part" id="engineering" aria-labelledby="engineering-heading"></section>
+          <section class="part reveal" id="skills">
+            <p class="eyebrow">05 / THE TOOLKIT</p>
+            <h2>Technical skills.</h2>
+            <p class="section-intro">
+              The right tools for the problem. Select a technology to see the context.
+            </p>
+            <div class="skills"></div>
+          </section>
+          <section class="part" id="activity" aria-labelledby="activity-heading"></section>
+          <section class="part detail reveal" id="education">
+            <div>
+              <p class="eyebrow">07 / THE FOUNDATION</p>
+              <h2>Education.</h2>
+            </div>
+            <div class="education-content"></div>
+          </section>
+          <section class="part contact reveal" id="contact">
+            <p class="eyebrow contact-eyebrow"></p>
+            <h2>Let’s build something together.</h2>
+            <p>Open to Python backend and AI full stack roles in Bengaluru or remote.</p>
+            <div class="actions">
+              <a class="button white" href="mailto:gowthamnvngowda@gmail.com"
+                ><svg><use href="#mail" /></svg>Email me</a
+              ><button class="button" id="copyEmail">
+                <svg><use href="#copy" /></svg><span aria-live="polite">Copy email</span>
+              </button>
+            </div>
+            <a class="address" href="mailto:gowthamnvngowda@gmail.com">gowthamnvngowda@gmail.com</a>
+
+            <a class="address phone" href="tel:+919036903971">+91 90369 03971</a>
+          </section>
+          <footer>
+            <a href="#home" class="brand"
+              ><svg><use href="#logo" /></svg>Gowtham N.</a
+            >
+            <div>
+              <a href="https://www.linkedin.com/in/gowtham--n/" target="_blank" rel="noopener"
+                >LinkedIn</a
+              ><a href="https://github.com/GowthamN-sp" target="_blank" rel="noopener">GitHub</a
+              ><a href="https://leetcode.com/u/gowtham_n_10/" target="_blank" rel="noopener"
+                >LeetCode</a
+              >
+            </div>
+            <a class="back-top" href="#home">Back to top ↑</a>
+          </footer>
+        </div>
+      </main>
+      <dialog id="project" aria-labelledby="title">
+        <div class="inside">
+          <div class="row">
+            <h2 id="title"></h2>
+            <button class="icon" aria-label="Close project" autofocus>
+              <svg><use href="#x" /></svg>
+            </button>
+          </div>
+
+          <div class="gallery"></div>
+          <div class="tabs"></div>
+          <div class="demo-controls"></div>
+          <p class="about"></p>
+          <h3>Engineering decision</h3>
+          <p class="decision"></p>
+          <div class="project-detail-content"></div>
+          <div class="tech"></div>
+          <div class="actions">
+            <a class="button white" href="#projects" target="_blank" rel="noopener" hidden
+              >Live demo</a
+            ><a class="button" href="#projects" target="_blank" rel="noopener"
+              ><svg><use href="#github" /></svg>Source code</a
+            >
+          </div>
+        </div>
+      </dialog>
+      <dialog id="command-palette" aria-labelledby="palette-title">
+        <div class="palette-heading">
+          <h2 id="palette-title">Go somewhere.</h2>
+          <button class="icon palette-close" aria-label="Close navigation palette">×</button>
+        </div>
+        <label class="sr-only" for="palette-search">Find a section or project</label
+        ><input
+          id="palette-search"
+          placeholder="Search sections or projects…"
+          autocomplete="off"
+          type="search"
+        />
+        <div class="palette-results"></div>
+        <p class="palette-hint">↑ ↓ to explore <span>Enter to open · Esc to close</span></p>
+      </dialog>
+    </div>
     <aside id="assistant-widget" aria-label="Portfolio assistant"></aside>
-    <noscript>This interactive portfolio requires JavaScript.</noscript>
+    <noscript>Enable JavaScript to explore project previews and chat.</noscript>
+    <script type="module" src="/js/app.js"></script>
   </body>
 </html>

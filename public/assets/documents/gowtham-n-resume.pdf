@@ -12,7 +12,7 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
 endobj
 5 0 obj
-<< /Length 3014 >>
+<< /Length 3370 >>
 stream
 BT /F2 25 Tf 0.12 0.13 0.12 rg 50 790 Td (Gowtham N.) Tj ET
 BT /F1 12 Tf 0.12 0.13 0.12 rg 50 756 Td (Python Backend & AI Full Stack Developer) Tj ET
@@ -32,18 +32,21 @@ BT /F1 10 Tf 0.12 0.13 0.12 rg 50 505 Td (Secondary education | School years | 8
 BT /F2 11 Tf 0.12 0.13 0.12 rg 50 486 Td (Python Full Stack Development) Tj ET
 BT /F1 10 Tf 0.12 0.13 0.12 rg 50 466 Td (QSpiders | Rajajinagar, Bengaluru | Feb - May 2026 | Python Full stack) Tj ET
 BT /F2 14 Tf 0.12 0.13 0.12 rg 50 437 Td (Professional experience) Tj ET
-BT /F2 11 Tf 0.12 0.13 0.12 rg 50 414 Td (AI Full Stack Developer | Brightpath Technology & Services Pvt Ltd) Tj ET
+BT /F2 11 Tf 0.12 0.13 0.12 rg 50 414 Td (AI Full Stack Developer | Brightpath Technology & Services Pvt. Ltd.) Tj ET
 BT /F1 10 Tf 0.12 0.13 0.12 rg 50 394 Td (Jun 2026 - Present) Tj ET
-BT /F1 10 Tf 0.12 0.13 0.12 rg 50 375 Td (- Built React frontend features and Python RESTful API workflows connecting user-facing) Tj ET
-BT /F1 10 Tf 0.12 0.13 0.12 rg 50 361 Td (functionality with backend services.) Tj ET
-BT /F1 10 Tf 0.12 0.13 0.12 rg 50 342 Td (- Developed Chatwoot CRM contact synchronization through third-party APIs, working with) Tj ET
-BT /F1 10 Tf 0.12 0.13 0.12 rg 50 328 Td (PostgreSQL and Docker.) Tj ET
-BT /F1 10 Tf 0.12 0.13 0.12 rg 50 309 Td (- Implemented email conversation threading to associate inbound and outbound messages with) Tj ET
-BT /F1 10 Tf 0.12 0.13 0.12 rg 50 295 Td (the correct customer discussions.) Tj ET
-BT /F2 14 Tf 0.12 0.13 0.12 rg 50 266 Td (Technical skills) Tj ET
-BT /F1 10 Tf 0.12 0.13 0.12 rg 50 243 Td (Python | FastAPI | Django | React | PostgreSQL | Redis | Docker | Generative AI | RAG |) Tj ET
-BT /F1 10 Tf 0.12 0.13 0.12 rg 50 229 Td (WebSockets | ChromaDB | Sentence Transformers | Ollama | MySQL | Groq API | Computer) Tj ET
-BT /F1 10 Tf 0.12 0.13 0.12 rg 50 215 Td (Vision | OpenCV | MediaPipe | PySide6 | NumPy | PyAutoGUI) Tj ET
+BT /F1 10 Tf 0.12 0.13 0.12 rg 50 375 Td (- Helped reduce LLM calls by 50-60% in Brightpaths workflow for rating support replies.) Tj ET
+BT /F1 10 Tf 0.12 0.13 0.12 rg 50 356 Td (- Built React frontend features and Python RESTful API workflows connecting user-facing) Tj ET
+BT /F1 10 Tf 0.12 0.13 0.12 rg 50 342 Td (functionality with backend services.) Tj ET
+BT /F1 10 Tf 0.12 0.13 0.12 rg 50 323 Td (- Developed Chatwoot CRM contact synchronization through third-party APIs, working with) Tj ET
+BT /F1 10 Tf 0.12 0.13 0.12 rg 50 309 Td (PostgreSQL and Docker.) Tj ET
+BT /F1 10 Tf 0.12 0.13 0.12 rg 50 290 Td (- Implemented email conversation threading to associate inbound and outbound messages with) Tj ET
+BT /F1 10 Tf 0.12 0.13 0.12 rg 50 276 Td (the correct customer discussions.) Tj ET
+BT /F2 14 Tf 0.12 0.13 0.12 rg 50 247 Td (Technical skills) Tj ET
+BT /F1 10 Tf 0.12 0.13 0.12 rg 50 224 Td (Python | FastAPI | Django | React | PostgreSQL | Redis | Docker | Generative AI | RAG |) Tj ET
+BT /F1 10 Tf 0.12 0.13 0.12 rg 50 210 Td (WebSockets | ChromaDB | Sentence Transformers | Ollama | MySQL | Groq API | Computer) Tj ET
+BT /F1 10 Tf 0.12 0.13 0.12 rg 50 196 Td (Vision | OpenCV | MediaPipe | PySide6 | NumPy | PyAutoGUI | REST APIs | JavaScript |) Tj ET
+BT /F1 10 Tf 0.12 0.13 0.12 rg 50 182 Td (TypeScript | HTML | CSS | Vite | Git | GitHub | GitHub Actions | Vercel | Postman | VS) Tj ET
+BT /F1 10 Tf 0.12 0.13 0.12 rg 50 168 Td (Code) Tj ET
 BT /F1 9 Tf 0.4 0.4 0.4 rg 50 28 Td (Page 1) Tj ET
 endstream
 endobj
@@ -51,32 +54,32 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
 endobj
 7 0 obj
-<< /Length 3071 >>
+<< /Length 2875 >>
 stream
 BT /F2 14 Tf 0.12 0.13 0.12 rg 50 780 Td (Selected projects) Tj ET
 BT /F2 11 Tf 0.12 0.13 0.12 rg 50 757 Td (DevPilot) Tj ET
-BT /F1 10 Tf 0.12 0.13 0.12 rg 50 737 Td (An application monitoring platform for developers, built to track service health,) Tj ET
-BT /F1 10 Tf 0.12 0.13 0.12 rg 50 723 Td (investigate incidents and support release awareness.) Tj ET
+BT /F1 10 Tf 0.12 0.13 0.12 rg 50 737 Td (DevPilot checks services at regular intervals and tracks response times, failures, and) Tj ET
+BT /F1 10 Tf 0.12 0.13 0.12 rg 50 723 Td (recovery. Developers can review incidents alongside release history.) Tj ET
 BT /F1 10 Tf 0.12 0.13 0.12 rg 50 704 Td (FastAPI | React | PostgreSQL | Docker | Python) Tj ET
 BT /F1 9 Tf 0.12 0.13 0.12 rg 50 685 Td (https://github.com/GowthamN-sp/DevPilot) Tj ET
 BT /F2 11 Tf 0.12 0.13 0.12 rg 50 667 Td (CodeLens-AI) Tj ET
-BT /F1 10 Tf 0.12 0.13 0.12 rg 50 647 Td (A local-first RAG document question-answering application using React, FastAPI, Ollama,) Tj ET
-BT /F1 10 Tf 0.12 0.13 0.12 rg 50 633 Td (ChromaDB and Sentence Transformers, returning grounded answers with source evidence.) Tj ET
+BT /F1 10 Tf 0.12 0.13 0.12 rg 50 647 Td (CodeLens-AI searches PDFs and text files, retrieves related passages, and streams answers) Tj ET
+BT /F1 10 Tf 0.12 0.13 0.12 rg 50 633 Td (with supporting evidence.) Tj ET
 BT /F1 10 Tf 0.12 0.13 0.12 rg 50 614 Td (Python | FastAPI | React | ChromaDB | Sentence Transformers | Ollama | RAG) Tj ET
 BT /F1 9 Tf 0.12 0.13 0.12 rg 50 595 Td (https://github.com/GowthamN-sp/CodeLens-AI) Tj ET
 BT /F2 11 Tf 0.12 0.13 0.12 rg 50 577 Td (Savora) Tj ET
-BT /F1 10 Tf 0.12 0.13 0.12 rg 50 557 Td (A food ordering application with React, Django REST APIs and MySQL, supporting) Tj ET
-BT /F1 10 Tf 0.12 0.13 0.12 rg 50 543 Td (voice-driven menu navigation, cart actions and Razorpay test-mode payments.) Tj ET
+BT /F1 10 Tf 0.12 0.13 0.12 rg 50 557 Td (Savora combines a React menu and a Django ordering service. Customers can search by voice,) Tj ET
+BT /F1 10 Tf 0.12 0.13 0.12 rg 50 543 Td (manage their cart, and review past orders.) Tj ET
 BT /F1 10 Tf 0.12 0.13 0.12 rg 50 524 Td (Django | React | Python | MySQL | Razorpay | Groq API) Tj ET
 BT /F1 9 Tf 0.12 0.13 0.12 rg 50 505 Td (https://github.com/GowthamN-sp/Food-Booking-with-Voice-Assistant) Tj ET
 BT /F2 11 Tf 0.12 0.13 0.12 rg 50 487 Td (VisionControl AI) Tj ET
-BT /F1 10 Tf 0.12 0.13 0.12 rg 50 467 Td (A webcam-powered Windows desktop application for touchless interaction and virtual drawing) Tj ET
-BT /F1 10 Tf 0.12 0.13 0.12 rg 50 453 Td (through hand and face tracking. OpenCV and MediaPipe process frames locally, while a) Tj ET
-BT /F1 10 Tf 0.12 0.13 0.12 rg 50 439 Td (PySide6 interface provides separate Gesture Controls and Air Canvas workspaces.) Tj ET
-BT /F1 10 Tf 0.12 0.13 0.12 rg 50 420 Td (Python | OpenCV | MediaPipe | PySide6 | NumPy | PyAutoGUI | Pillow | pytest) Tj ET
-BT /F1 9 Tf 0.12 0.13 0.12 rg 50 401 Td (https://github.com/GowthamN-sp/VisionControl) Tj ET
-BT /F2 11 Tf 0.12 0.13 0.12 rg 50 383 Td (ChatU) Tj ET
-BT /F1 10 Tf 0.12 0.13 0.12 rg 50 363 Td (A WhatsApp-inspired chat application project exploring real-time messaging and presence.) Tj ET
+BT /F1 10 Tf 0.12 0.13 0.12 rg 50 467 Td (VisionControl AI uses local webcam tracking to control a cursor, scroll pages, and draw on) Tj ET
+BT /F1 10 Tf 0.12 0.13 0.12 rg 50 453 Td (a virtual canvas.) Tj ET
+BT /F1 10 Tf 0.12 0.13 0.12 rg 50 434 Td (Python | OpenCV | MediaPipe | PySide6 | NumPy | PyAutoGUI | Pillow | pytest) Tj ET
+BT /F1 9 Tf 0.12 0.13 0.12 rg 50 415 Td (https://github.com/GowthamN-sp/VisionControl) Tj ET
+BT /F2 11 Tf 0.12 0.13 0.12 rg 50 397 Td (ChatU) Tj ET
+BT /F1 10 Tf 0.12 0.13 0.12 rg 50 377 Td (ChatU is a real-time chat project exploring private conversations, presence, and message) Tj ET
+BT /F1 10 Tf 0.12 0.13 0.12 rg 50 363 Td (status.) Tj ET
 BT /F1 10 Tf 0.12 0.13 0.12 rg 50 344 Td (React | FastAPI | WebSockets | PostgreSQL) Tj ET
 BT /F1 9 Tf 0.12 0.13 0.12 rg 50 325 Td (https://github.com/GowthamN-sp/ChatU) Tj ET
 BT /F2 14 Tf 0.12 0.13 0.12 rg 50 297 Td (Professional profiles) Tj ET
@@ -97,11 +100,11 @@ xref
 0000000121 00000 n 
 0000000191 00000 n 
 0000000266 00000 n 
-0000003332 00000 n 
-0000003468 00000 n 
-0000006591 00000 n 
+0000003688 00000 n 
+0000003824 00000 n 
+0000006751 00000 n 
 trailer
 << /Size 9 /Root 1 0 R >>
 startxref
-6727
+6887
 %%EOF
