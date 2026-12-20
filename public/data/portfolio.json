@@ -7,7 +7,7 @@
     "brand": "GOWTHAM N.",
     "tagline": "Python backend & AI full stack development",
     "intro": "Python Backend and Full Stack Developer with professional experience since June 2026 building RESTful APIs with FastAPI and Django, React interfaces and PostgreSQL-backed customer operations workflows. I build integrations and AI applications using retrieval-augmented generation, vector embeddings and semantic search.",
-    "availability": "Open to software engineering opportunities",
+    "availability": "Open to opportunities",
     "resumeUrl": "/assets/documents/Gowtham-N.pdf",
     "publicEmail": "gowthamnvngowda@gmail.com",
     "portrait": "",
@@ -17,7 +17,8 @@
       "LeetCode": "https://leetcode.com/u/gowtham_n_10/"
     },
     "phone": "+91 9036903971",
-    "phoneUri": "+919036903971"
+    "phoneUri": "+919036903971",
+    "summary": "I build APIs, real-time applications, and AI-powered tools that help teams solve practical problems."
   },
   "education": [
     {
@@ -30,7 +31,8 @@
       "unit": "CGPA / 10",
       "description": "A foundation in computer science, programming and problem solving.",
       "topics": ["Data structures", "Algorithms", "Software engineering", "Databases"],
-      "certificate": ""
+      "certificate": "",
+      "university": "Visvesvaraya Technological University"
     },
     {
       "id": "puc",
@@ -71,17 +73,68 @@
   ],
   "career": [
     {
-      "company": "Brightpath Technology & Services Pvt Ltd",
+      "company": "Brightpath Technology & Services Pvt. Ltd.",
       "role": "AI Full Stack Developer",
       "period": "Jun 2026 – Present",
       "website": "https://bpai.in/",
       "description": "Building React frontend features and Python RESTful API workflows for an AI-powered customer operations platform.",
       "contributions": [
+        "Helped reduce LLM calls by 50–60% in Brightpath’s workflow for rating support replies.",
         "Built React frontend features and Python RESTful API workflows connecting user-facing functionality with backend services.",
         "Developed Chatwoot CRM contact synchronization through third-party APIs, working with PostgreSQL and Docker.",
         "Implemented email conversation threading to associate inbound and outbound messages with the correct customer discussions."
       ],
-      "stack": ["Python", "FastAPI", "React", "PostgreSQL", "Redis", "Docker", "RAG"]
+      "stack": [
+        "Python",
+        "FastAPI",
+        "React",
+        "PostgreSQL",
+        "Redis",
+        "Docker",
+        "REST APIs",
+        "Generative AI",
+        "Chatwoot"
+      ],
+      "location": "Bengaluru, India",
+      "metric": {
+        "value": "50–60%",
+        "from": 50,
+        "to": 60,
+        "label": "Fewer LLM calls in Brightpath’s reply-rating workflow.",
+        "note": "Contributed to optimizing how customer support replies are rated."
+      },
+      "details": [
+        {
+          "title": "AI optimization",
+          "icon": "sparkle",
+          "text": "Helped reduce LLM calls by 50–60% in Brightpath’s workflow for rating support replies.",
+          "detail": "Contributed to reducing unnecessary model calls in the reply-rating workflow. The 50–60% figure refers specifically to that workflow."
+        },
+        {
+          "title": "Backend engineering",
+          "icon": "layers",
+          "text": "Built FastAPI endpoints and Python REST API workflows supporting customer operations.",
+          "detail": "Connected customer-facing functionality to Python backend services and data workflows."
+        },
+        {
+          "title": "Third-party integrations",
+          "icon": "layers",
+          "text": "Developed Chatwoot CRM contact synchronization and integrated external APIs.",
+          "detail": "Worked with third-party contact data, PostgreSQL and Docker as part of the customer operations platform."
+        },
+        {
+          "title": "Communication workflows",
+          "icon": "book",
+          "text": "Implemented email conversation threading to preserve customer discussion context.",
+          "detail": "Associated inbound and outbound messages with the correct customer conversations."
+        },
+        {
+          "title": "Frontend development",
+          "icon": "layers",
+          "text": "Developed React interfaces connected to backend services.",
+          "detail": "Built user-facing features that connect the interface with Python API workflows."
+        }
+      ]
     }
   ],
   "skills": [
@@ -210,6 +263,78 @@
       "group": "Desktop",
       "description": "Guarded Windows mouse and scroll dispatch with input cancellation.",
       "projects": ["visioncontrol"]
+    },
+    {
+      "name": "REST APIs",
+      "group": "Backend",
+      "description": "HTTP APIs and backend service workflows.",
+      "projects": ["devpilot", "codelens", "savora"]
+    },
+    {
+      "name": "JavaScript",
+      "group": "Frontend",
+      "description": "Interactive browser interfaces and native modules.",
+      "projects": []
+    },
+    {
+      "name": "TypeScript",
+      "group": "Frontend",
+      "description": "Typed frontend application development.",
+      "projects": []
+    },
+    {
+      "name": "HTML",
+      "group": "Frontend",
+      "description": "Semantic document structure and accessible interfaces.",
+      "projects": []
+    },
+    {
+      "name": "CSS",
+      "group": "Frontend",
+      "description": "Responsive layouts, design systems and restrained motion.",
+      "projects": []
+    },
+    {
+      "name": "Vite",
+      "group": "Frontend",
+      "description": "Frontend application tooling.",
+      "projects": []
+    },
+    {
+      "name": "Git",
+      "group": "Tools",
+      "description": "Version control and isolated feature branches.",
+      "projects": []
+    },
+    {
+      "name": "GitHub",
+      "group": "Tools",
+      "description": "Source repositories and project collaboration.",
+      "projects": []
+    },
+    {
+      "name": "GitHub Actions",
+      "group": "Infrastructure",
+      "description": "Automated repository checks.",
+      "projects": []
+    },
+    {
+      "name": "Vercel",
+      "group": "Infrastructure",
+      "description": "Frontend previews and serverless deployment.",
+      "projects": []
+    },
+    {
+      "name": "Postman",
+      "group": "Tools",
+      "description": "API requests and workflow validation.",
+      "projects": []
+    },
+    {
+      "name": "VS Code",
+      "group": "Tools",
+      "description": "Day-to-day development and debugging.",
+      "projects": []
     }
   ],
   "projects": [
@@ -218,7 +343,7 @@
       "name": "DevPilot",
       "category": "Developer infrastructure",
       "tagline": "Monitoring & release intelligence",
-      "description": "An application monitoring platform for developers, built to track service health, investigate incidents and support release awareness.",
+      "description": "DevPilot checks services at regular intervals and tracks response times, failures, and recovery. Developers can review incidents alongside release history.",
       "problem": "Application failures are difficult to diagnose without a centralized view of service health.",
       "solution": "Periodic health checks, incident records, response metrics and notification workflows.",
       "stack": ["FastAPI", "React", "PostgreSQL", "Docker", "Python"],
@@ -275,14 +400,21 @@
           }
         ]
       },
-      "highlighted": true
+      "highlighted": true,
+      "showcase": {
+        "short": "Track API performance, incidents, and releases in one dashboard.",
+        "category": "Service monitoring",
+        "decision": "A failed email must not erase an incident. The database records pending notifications with the incident, then a separate worker handles delivery.",
+        "icon": "M2 13h4l4-10 4 18 3-11 2 3h3",
+        "color": "#9584ff"
+      }
     },
     {
       "id": "codelens",
       "name": "CodeLens-AI",
       "category": "Artificial intelligence",
       "tagline": "Local-first engineering knowledge assistant",
-      "description": "A local-first RAG document question-answering application using React, FastAPI, Ollama, ChromaDB and Sentence Transformers, returning grounded answers with source evidence.",
+      "description": "CodeLens-AI searches PDFs and text files, retrieves related passages, and streams answers with supporting evidence.",
       "problem": "Finding relevant information in documents and code can be time consuming.",
       "solution": "Retrieve relevant context and use it to ground generated answers.",
       "stack": ["Python", "FastAPI", "React", "ChromaDB", "Sentence Transformers", "Ollama", "RAG"],
@@ -340,14 +472,21 @@
           }
         ]
       },
-      "highlighted": true
+      "highlighted": true,
+      "showcase": {
+        "short": "Ask questions about documents and see the passages behind each answer.",
+        "category": "AI document search",
+        "decision": "I separated retrieval from generation so I could check which passages matched a question before evaluating the response.",
+        "icon": "M7 6l-5 6 5 6M17 6l5 6-5 6M14 3l-4 18",
+        "color": "#64bdff"
+      }
     },
     {
       "id": "savora",
       "name": "Savora",
       "category": "Full stack",
       "tagline": "Voice-powered food booking",
-      "description": "A food ordering application with React, Django REST APIs and MySQL, supporting voice-driven menu navigation, cart actions and Razorpay test-mode payments.",
+      "description": "Savora combines a React menu and a Django ordering service. Customers can search by voice, manage their cart, and review past orders.",
       "problem": "Food ordering involves multiple navigation and checkout steps.",
       "solution": "Combine a familiar ordering experience with voice commands and search.",
       "stack": ["Django", "React", "Python", "MySQL", "Razorpay", "Groq API"],
@@ -401,14 +540,21 @@
           }
         ]
       },
-      "highlighted": true
+      "highlighted": true,
+      "showcase": {
+        "short": "Search for dishes by voice and check out with Razorpay.",
+        "category": "Voice ordering",
+        "decision": "A rules-based fallback handles common voice commands when AI interpretation is unavailable. The backend verifies payment signatures before updating order status.",
+        "icon": "M2 15h20M4 15a8 8 0 0 1 16 0M12 7V4M10.5 4h3M3 18l2 2h14l2-2",
+        "color": "#ff905f"
+      }
     },
     {
       "id": "visioncontrol",
       "name": "VisionControl AI",
       "category": "Computer Vision & Human–Computer Interaction",
       "tagline": "Touchless desktop control and virtual drawing.",
-      "description": "A webcam-powered Windows desktop application for touchless interaction and virtual drawing through hand and face tracking. OpenCV and MediaPipe process frames locally, while a PySide6 interface provides separate Gesture Controls and Air Canvas workspaces.",
+      "description": "VisionControl AI uses local webcam tracking to control a cursor, scroll pages, and draw on a virtual canvas.",
       "problem": "Traditional desktop interaction depends on physical input devices. This project explores natural hand movements and facial gestures as alternative input.",
       "solution": "Webcam landmark detection, gesture classification, coordinate mapping and guarded OS dispatch support desktop control; an isolated drawing engine turns fingertip motion into editable strokes.",
       "stack": [
@@ -511,14 +657,21 @@
         "https://github.com/GowthamN-sp/VisionControl/blob/main/visioncontrol/core/worker.py",
         "https://github.com/GowthamN-sp/VisionControl/blob/main/visioncontrol/gestures/engine.py",
         "https://github.com/GowthamN-sp/VisionControl/blob/main/visioncontrol/canvas/engine.py"
-      ]
+      ],
+      "showcase": {
+        "short": "Control the cursor and draw in the air with hand gestures.",
+        "category": "Computer vision",
+        "decision": "A short tracking gap can create unwanted lines. I end the current stroke when tracking drops and release drags when the user switches modes.",
+        "icon": "M3 8V4h5M16 4h5v4M21 16v4h-5M8 20H3v-4M8 12a4 4 0 1 0 8 0 4 4 0 1 0-8 0",
+        "color": "#50d7be"
+      }
     },
     {
       "id": "chatu",
       "name": "ChatU",
       "category": "Real-time systems",
       "tagline": "Real-time messaging application",
-      "description": "A WhatsApp-inspired chat application project exploring real-time messaging and presence.",
+      "description": "ChatU is a real-time chat project exploring private conversations, presence, and message status.",
       "problem": "Messaging applications need reliable and responsive communication.",
       "solution": "A React interface backed by FastAPI and WebSocket communication.",
       "stack": ["React", "FastAPI", "WebSockets", "PostgreSQL"],
@@ -545,7 +698,14 @@
         }
       ],
       "challenge": "Handling real-time connections and message state.",
-      "highlighted": false
+      "highlighted": false,
+      "showcase": {
+        "short": "Send messages with typing indicators and read receipts.",
+        "category": "Real-time messaging",
+        "decision": "FastAPI handles the WebSocket connection for live events. PostgreSQL stores conversation history so the interface can reload older messages.",
+        "icon": "M21 11a9 8 0 0 1-9 8l-3-.4L4 21l1-5a9 8 0 1 1 16-5M8 10h8M8 14h4",
+        "color": "#f58dce"
+      }
     }
   ],
   "proof": [
@@ -614,10 +774,12 @@
   "assistant": {
     "name": "Ask Me AI",
     "suggestions": [
-      "Tell me about your education",
-      "What are your best projects?",
-      "What is your work experience?",
-      "How can I contact you?"
+      "What are Gowtham's strongest technical skills?",
+      "Tell me about his professional experience.",
+      "Explain the DevPilot project.",
+      "How does CodeLens-AI work?",
+      "Why should we hire Gowtham?",
+      "How can I contact him?"
     ],
     "unknown": "I don’t have that information in the portfolio. You can explore Education, Career or Projects, or contact Gowtham."
   },
@@ -655,20 +817,118 @@
       "label": "Skills"
     },
     {
-      "path": "playground",
-      "label": "Playground"
-    },
-    {
-      "path": "journal",
-      "label": "Journal"
-    },
-    {
-      "path": "ask",
-      "label": "Ask Me"
-    },
-    {
       "path": "contact",
       "label": "Contact"
     }
-  ]
+  ],
+  "about": {
+    "eyebrow": "01 / THE DEVELOPER",
+    "heading": "About me.",
+    "intro": "I'm Gowtham, an AI Full Stack Developer based in Bengaluru, currently working at Brightpath Technology & Services.",
+    "paragraphs": [
+      "I specialize in building Python backend services, REST APIs, real-time applications and AI-powered products. My work combines backend engineering, modern frontend development and practical AI integrations.",
+      "I enjoy solving complex engineering problems, exploring new technologies and turning ideas into working applications."
+    ],
+    "principles": ["Practical AI", "Thoughtful engineering", "From idea to application"]
+  },
+  "highlights": [
+    {
+      "source": "projects",
+      "label": "Featured projects",
+      "note": "From backend services to applied AI."
+    },
+    {
+      "value": "50–60%",
+      "label": "Reduction in LLM calls",
+      "note": "My contribution to Brightpath’s reply-rating workflow.",
+      "from": 50,
+      "to": 60,
+      "suffix": "%"
+    },
+    {
+      "value": "8.67",
+      "label": "Engineering CGPA",
+      "note": "Computer Science & Engineering · out of 10.",
+      "number": 8.67,
+      "decimals": 2
+    },
+    {
+      "value": "2026",
+      "label": "Engineering graduate",
+      "note": "SDM Institute of Technology, Ujire."
+    }
+  ],
+  "engineering": [
+    {
+      "id": "llm-calls",
+      "title": "Reducing unnecessary LLM calls",
+      "topic": "AI OPTIMIZATION",
+      "project": "brightpath",
+      "problem": "Repeated model calls add cost to the support reply-rating workflow.",
+      "approach": "Focus optimization on the workflow that evaluates customer support replies.",
+      "implementation": "Contributed to the reply-rating workflow at Brightpath. Internal implementation details are not published.",
+      "outcome": "Helped reduce LLM calls by 50–60% in this workflow."
+    },
+    {
+      "id": "incident-notifications",
+      "title": "Reliable incident notifications",
+      "topic": "BACKEND SYSTEMS",
+      "project": "devpilot",
+      "problem": "Email delivery can fail after an incident is recorded.",
+      "approach": "Separate incident persistence from external delivery.",
+      "implementation": "A transactional outbox records pending notifications with the incident. A separate delivery worker sends them.",
+      "outcome": "An external delivery failure does not erase the recorded incident."
+    },
+    {
+      "id": "rag-quality",
+      "title": "Improving RAG retrieval quality",
+      "topic": "RETRIEVAL & AI",
+      "project": "codelens",
+      "problem": "Generated answers need relevant document evidence.",
+      "approach": "Evaluate retrieval separately from answer generation.",
+      "implementation": "Sentence Transformers embeddings and ChromaDB support semantic search. The RAG evaluation checks source matches and response latency.",
+      "outcome": "Retrieved passages can be examined before evaluating a grounded response."
+    },
+    {
+      "id": "payment-processing",
+      "title": "Reliable payment processing",
+      "topic": "FULL STACK",
+      "project": "savora",
+      "problem": "A client-side payment result alone cannot establish a trusted order status.",
+      "approach": "Keep payment verification in the backend.",
+      "implementation": "Django handles server-side Razorpay signature verification and payment webhooks in test mode.",
+      "outcome": "The backend verifies signatures before updating payment status; payments remain in test mode."
+    },
+    {
+      "id": "message-delivery",
+      "title": "Real-time message delivery",
+      "topic": "REAL-TIME SYSTEMS",
+      "project": "chatu",
+      "problem": "Conversations need immediate delivery and persistent history.",
+      "approach": "Use WebSockets for live events and a database for conversation history.",
+      "implementation": "The documented design connects React to FastAPI WebSockets with PostgreSQL-backed conversation persistence.",
+      "outcome": "ChatU explores live delivery, typing indicators and read receipts. The project remains in development."
+    },
+    {
+      "id": "gesture-reliability",
+      "title": "Gesture input reliability",
+      "topic": "COMPUTER VISION",
+      "project": "visioncontrol",
+      "problem": "Tracking gaps and gesture transitions can create accidental actions or joined drawing strokes.",
+      "approach": "Use explicit modes and predictable input cancellation.",
+      "implementation": "Pinch hysteresis, elapsed-time filtering and mode routing control gesture transitions. Tracking gaps end strokes and mode changes release drags.",
+      "outcome": "Drawing and desktop input remain isolated, with tracking-loss handling and reversible stroke history."
+    }
+  ],
+  "activity": {
+    "heading": "Developer activity.",
+    "description": "Building in public. Practicing with purpose.",
+    "githubNote": "Public GitHub events and repository languages. Event history is limited by GitHub; it is not the annual contributions calendar.",
+    "leetcodeNote": "Solved-problem counts and submission activity from the public profile. A current streak is shown only when the source supplies it."
+  },
+  "contact": {
+    "heading": "Let’s build something together.",
+    "description": "I'm open to opportunities in Python backend engineering, full stack development and AI-powered applications.",
+    "eyebrow": "HAVE SOMETHING IN MIND?"
+  }
 }

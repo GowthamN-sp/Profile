@@ -1,451 +1,382 @@
-import { html } from './utils/html.js';
-import { createDialogs } from './features/dialogs.js';
-import { escapeHtml as e, link, binarySteps, matchSkills, terminalCommand } from './core.js';
-import * as views from './views.js';
 import { createChat } from './chat.js';
-const root = document.querySelector('#app');
-let assistant, dialogs;
-let lastRoute;
-const palette = document.querySelector('#palette');
-let nav = [];
-let d,
-  mode = 'story',
-  incident = 0,
-  incidentOpen = false,
-  steps = [],
-  step = -1,
-  trailerTimer;
-try {
-  mode = localStorage.getItem('portfolio-mode') === 'recruiter' ? 'recruiter' : 'story';
-} catch {}
-const values = [2, 5, 8, 11, 14, 17, 21, 27, 32];
-function route() {
-  return location.hash.startsWith('#/') ? location.hash.slice(2) : '';
-}
-const $ = (id) => document.getElementById(id);
-function navHtml(active) {
-  return html`<header class="top">
-    <div class="shell nav">
-      <a class="brand" href="#/" aria-label="${e(d.identity.brand)} Home">${e(d.identity.brand)}</a>
-      <nav class="navlinks" id="navlinks" aria-label="Main navigation">
-        ${nav.map(([r, n]) => html`<a href="#/${r}" ${active === r ? 'class="active" aria-current="page"' : ''} ${r === 'life' ? 'data-personal="true"' : ''}>${n}</a>`).join('')}
-      </nav>
-      <div class="nav-actions">
-        <button
-          class="btn small"
-          data-action="mode"
-          aria-pressed="${mode === 'recruiter'}"
-          title="Toggle recruiter mode"
-        >
-          <span aria-hidden="true">◉</span
-          ><span class="mode-label">${mode === 'recruiter' ? 'Recruiter' : 'Story'}</span></button
-        ><button
-          class="btn small"
-          data-action="palette"
-          title="Quick navigation (Ctrl or Cmd + K)"
-          aria-label="⌘ K Quick navigation"
-        >
-          ⌘ K</button
-        ><button
-          class="btn small mobile"
-          data-action="menu"
-          aria-controls="navlinks"
-          aria-expanded="false"
-        >
-          Menu
-        </button>
-      </div>
-    </div>
-  </header>`;
-}
-function render() {
-  clearInterval(trailerTimer);
-  const segments = route().split('/');
-  const [page, id] = segments;
-  const active = page || '';
-  const f = {
-    education: views.education,
-    career: views.career,
-    projects: id ? (x) => views.project(x, id) : views.projects,
-    skills: views.skills,
-    playground: views.playground,
-    journal: views.journal,
-    ask: views.ask,
-    life: views.life,
-    contact: views.contact,
-    resume: views.resume,
-  }[page];
-  const invalidRoute = Boolean(
-    (page && !f) ||
-    segments.length > (page === 'projects' ? 2 : 1) ||
-    (page === 'projects' && id && !d.projects.some((project) => project.id === id)),
-  );
-  const content = invalidRoute ? views.missing() : page ? f(d) : views.home(d);
-  root.className = mode === 'recruiter' ? 'recruiter' : '';
-  root.innerHTML = html`${navHtml(active)}
-    <main id="main" class="fade" tabindex="-1">${content}</main>
-    <footer class="footer">
-      <div class="shell footer-inner">
-        <div>
-          <div class="kicker">${e(d.identity.brand)} · ${e(d.identity.tagline)}</div>
-          <h2>Let’s build something useful.</h2>
-          <p>${e(d.identity.name)} · ${e(d.identity.role)}</p>
-        </div>
-        <div class="footer-links">
-          ${Object.entries(d.identity.links)
-            .map(([n, u]) => link(u, n, ''))
-            .join('')}<a href="#/resume">Résumé ↗</a>
-        </div>
-      </div>
-    </footer>`;
-  const projectName = page === 'projects' && id ? d.projects.find((p) => p.id === id)?.name : '';
-  document.title = `${invalidRoute ? '404' : projectName || nav.find(([r]) => r === active)?.[1] || 'Portfolio'} — ${d.identity.name}`;
-  let robots = document.querySelector('meta[name="robots"]');
-  if (!robots) {
-    robots = document.createElement('meta');
-    robots.name = 'robots';
-    document.head.append(robots);
-  }
-  robots.content =
-    (page === 'life' && !d.life.published) || invalidRoute ? 'noindex, nofollow' : 'index, follow';
-  if (page === 'playground' && !invalidRoute) {
-    steps = [];
-    step = -1;
-    incident = 0;
-    incidentOpen = false;
-    drawBinary();
-  }
-  if (mode === 'recruiter') {
-    root.querySelectorAll('[data-personal]').forEach((x) => (x.hidden = true));
-  }
-  // The browser owns first-load position; scrolling here forces layout before first paint.
-  if (lastRoute !== undefined && lastRoute !== route())
-    window.scrollTo({ top: 0, behavior: 'instant' });
-  lastRoute = route();
-}
-function drawBinary() {
-  const s = steps[step];
-  $('binary-bars').innerHTML = values
-    .map(
-      (v, i) =>
-        html`<div
-          class="bar ${s?.mid === i ? (s.found ? 'found' : 'active') : ''}"
-          style="height:${(v / 32) * 100}%${s && (i < s.lo || i > s.hi) ? ';opacity:.24' : ''}"
-        >
-          ${v}
-        </div>`,
-    )
-    .join('');
-  $('binary-status').textContent = s
-    ? `Step ${step + 1}: ${s.message}`
-    : 'Click Start to initialize the algorithm.';
-}
-function resetBinary() {
-  const v = $('binary-target').valueAsNumber;
-  if (!Number.isFinite(v)) {
-    $('binary-status').textContent = 'Enter a numeric target.';
-    return false;
-  }
-  steps = binarySteps(values, v);
-  step = 0;
-  drawBinary();
-  return true;
-}
-function openPalette() {
-  dialogs.openPalette();
-}
-async function request(url, options = {}) {
-  const r = await fetch(url, { ...options, signal: AbortSignal.timeout(18000) });
-  if (!r.ok) throw new Error('Service unavailable (' + r.status + ')');
-  return r.json();
-}
-async function loadStats(kind) {
-  const el = $(kind);
-  if (!el) return;
-  el.textContent = 'Loading public data…';
-  try {
-    const x = await request('/api/stats?kind=' + kind);
-    if (!el.isConnected) return;
-    if (!x.available) {
-      el.textContent = x.message || 'Live statistics unavailable.';
-      return;
+import { escapeHtml, safeUrl } from './core.js';
+import { loadProfile, bindProfile } from './profile.js';
+import { renderSections, projectDetails } from './features/sections.js';
+import { renderSkills } from './features/skills.js';
+import { initMotion } from './features/motion.js';
+import { initActivity } from './features/activity.js';
+import { createPalette } from './features/palette.js';
+import { createPreviews } from './features/previews.js';
+import { bindDemoControls } from './features/demo-controls.js';
+const $ = (s) => document.querySelector(s),
+  $$ = (s) => [...document.querySelectorAll(s)];
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const modal = $('#project');
+const profile = await loadProfile();
+const assistant = createChat(profile);
+const projects = profile.projects.map((item) => ({
+  ...item,
+  ...item.showcase,
+  repo: safeUrl(item.repo),
+  demo: item.demo ? safeUrl(item.demo) : '',
+}));
+$('.cards').replaceChildren();
+bindProfile(profile);
+renderSections(profile);
+renderSkills(profile);
+initActivity(profile);
+const { windowUI, previewIndex, samples, logo, icon } = createPreviews(projects);
+const deck = $('.deck'),
+  dots = $('.dots');
+let current = 0,
+  paused = motion.matches,
+  clock,
+  hovering = false;
+const slideCount = Math.min(3, projects.length);
+projects.slice(0, slideCount).forEach((p, i) => {
+  const el = document.createElement('button');
+  el.className = 'slide';
+  el.setAttribute('aria-haspopup', 'dialog');
+  el.innerHTML = windowUI(i, 'deck', false);
+  el.firstElementChild.setAttribute('role', 'img');
+  el.onclick = () => (i === current ? openProject(i, el) : select(i));
+  el.onpointerenter = (e) => {
+    if (e.pointerType === 'mouse' && current !== i && !deck.locked) {
+      deck.locked = true;
+      select(i);
     }
-    el.innerHTML = html`<div class="grid two">
-        ${x.metrics
-          .map(
-            (m) =>
-              html`<div>
-                <div class="score" style="font-size:38px">${e(m.value)}</div>
-                <span class="subtle">${e(m.label)}</span>
-              </div>`,
-          )
-          .join('')}
-      </div>
-      <p class="subtle">Updated ${e(x.fetchedAt)}</p>`;
-  } catch {
-    el.textContent = 'Live data temporarily unavailable. Use the profile link.';
-  }
-}
-async function loadMonitor() {
-  const el = $('monitor');
-  el.textContent = 'Checking configured endpoint…';
-  try {
-    const x = await request('/api/status');
-    if (!x.available) {
-      el.textContent = x.message;
-      return;
-    }
-    el.innerHTML = html`<div class="grid two">
-        ${x.services
-          .map(
-            (s) =>
-              html`<div class="card">
-                <h3>${e(s.name)}</h3>
-                <p>${e(s.status)}</p>
-                ${s.latencyMs !== null ? `<p>${e(s.latencyMs)} ms</p>` : ''}
-              </div>`,
-          )
-          .join('')}
-      </div>
-      <p class="subtle">Fetched ${e(x.fetchedAt)}. Source: configured DevPilot endpoint.</p>`;
-  } catch {
-    el.textContent = 'Monitoring endpoint unavailable.';
-  }
-}
-function showTrailer(p) {
-  clearInterval(trailerTimer);
-  const el = $('trailer');
-  const frames = [
-    ['01 / The problem', p.problem],
-    ['02 / The approach', p.solution],
-    ['03 / The stack', p.stack.join(' · ')],
-    ['04 / The challenge', p.challenge],
-  ];
-  let i = 0;
-  function show() {
-    el.innerHTML = html`<div class="card fade" style="margin-top:24px;min-height:175px">
-      <div class="kicker">${e(frames[i][0])}</div>
-      <h2 style="font-size:36px;margin:16px 0">${e(frames[i][1])}</h2>
-      <div class="actions">
-        <button class="btn small" data-action="stop-trailer">Close story</button
-        ><span class="subtle">${i + 1} / ${frames.length}</span>
-      </div>
-    </div>`;
-  }
-  show();
-  trailerTimer = setInterval(() => {
-    if (i === frames.length - 1) {
-      clearInterval(trailerTimer);
-      return;
-    }
-    i++;
-    show();
-  }, 3500);
-}
-function match() {
-  const text = $('jd').value.trim();
-  const output = $('match-output');
-  if (!text) {
-    output.textContent = 'Enter a job description first.';
-    return;
-  }
-  const found = matchSkills(text, d);
-  output.innerHTML = html`<div class="notice">
-      ${found.length} documented skill keywords matched. This is not a hiring score or an assessment
-      of proficiency.
-    </div>
-    ${found.map((s) => html`<p><strong>${e(s.name)}</strong> — ${e(s.description)} ${s.projects.map((id) => html`<a href="#/projects/${e(id)}">${e(d.projects.find((p) => p.id === id)?.name || id)} ↗</a>`).join(' ')}</p>`).join('') || '<p>No exact skill keywords matched. Other requirements have not been verified.</p>'}`;
-}
-async function aiMatch() {
-  const text = $('jd').value.trim();
-  if (!text) {
-    $('match-output').textContent = 'Enter a job description first.';
-    return;
-  }
-  match();
-  const el = $('match-output');
-  el.insertAdjacentHTML('beforeend', '<p class="subtle">Requesting optional AI review…</p>');
-  try {
-    const r = await request('/api/ask', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ question: text.slice(0, 4000), task: 'match' }),
-    });
-    if (el.isConnected)
-      el.insertAdjacentHTML(
-        'beforeend',
-        `<div class="notice">${e(r.source)}<p style="white-space:pre-wrap">${e(r.answer)}</p></div>`,
-      );
-  } catch {
-    if (el.isConnected)
-      el.insertAdjacentHTML(
-        'beforeend',
-        '<p>AI review unavailable; use the documented keyword results above.</p>',
-      );
-  }
-}
-document.addEventListener('click', (ev) => {
-  const b = ev.target.closest('[data-action]');
-  if (!b || !d) return;
-  const a = b.dataset.action;
-  if (a === 'preview') {
-    dialogs.showImage(b.dataset.id);
-  } else if (a === 'close-image') {
-    document.querySelector('#image-dialog').close();
-  } else if (a === 'copy-contact') {
-    dialogs.copyContact(b.dataset.field);
-  } else if (a === 'mode') {
-    mode = mode === 'story' ? 'recruiter' : 'story';
-    try {
-      localStorage.setItem('portfolio-mode', mode);
-    } catch {}
-    render();
-  } else if (a === 'menu') {
-    const n = $('navlinks');
-    const open = n.classList.toggle('open');
-    b.setAttribute('aria-expanded', String(open));
-  } else if (a === 'palette') {
-    openPalette();
-  } else if (a === 'close-palette' || a === 'palette-link') {
-    palette.close();
-  } else if (a === 'chat') {
-    assistant.open();
-  } else if (a === 'suggest') {
-    assistant.ask(b.dataset.question);
-  } else if (a === 'project-filter') {
-    const category = b.dataset.category;
-    $('project-list').innerHTML = d.projects
-      .filter((project) => category === 'All' || project.category === category)
-      .map(views.projectCard)
-      .join('');
-    root
-      .querySelectorAll('[data-action="project-filter"]')
-      .forEach((button) => button.setAttribute('aria-pressed', String(button === b)));
-  } else if (a === 'skill') {
-    const i = Number(b.dataset.index);
-    $('skill-detail').innerHTML = views.skillDetail(d, i);
-    root
-      .querySelectorAll('[data-action="skill"]')
-      .forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-  } else if (a === 'arch') {
-    const p = d.projects.find((p) => p.id === b.dataset.id);
-    $('arch-detail').textContent = p.architecture[Number(b.dataset.index)].detail;
-    root
-      .querySelectorAll('[data-action="arch"]')
-      .forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-  } else if (a === 'binary-reset') {
-    resetBinary();
-  } else if (a === 'binary-next') {
-    if (step < 0) {
-      resetBinary();
-      return;
-    }
-    if (step < steps.length - 1) step++;
-    drawBinary();
-  } else if (a === 'api-demo') {
-    const code = Number($('api-scenario').value);
-    $('api-output').textContent = JSON.stringify(
-      {
-        simulation: true,
-        status: code,
-        body:
-          code === 200
-            ? { status: 'healthy' }
-            : code === 503
-              ? { error: 'Service unavailable' }
-              : { error: 'Unauthorized' },
-      },
-      null,
-      2,
-    );
-  } else if (a === 'rag-demo') {
-    const terms = $('rag-query')
-      .value.toLowerCase()
-      .split(/\W+/)
-      .filter((x) => x.length > 2);
-    const hits = d.projects
-      .map((p) => ({
-        p,
-        score: terms.filter((t) => JSON.stringify(p).toLowerCase().includes(t)).length,
-      }))
-      .filter((x) => x.score > 0)
-      .sort((a, b) => b.score - a.score);
-    $('rag-output').textContent = hits.length
-      ? hits.map((x) => `${x.p.name} [${x.score} matched terms]\n${x.p.description}`).join('\n\n')
-      : 'No matching project context.';
-  } else if (a.startsWith('incident-')) {
-    if (a === 'incident-fail') {
-      incident++;
-      if (incident >= 3) incidentOpen = true;
-    } else {
-      incident = 0;
-      incidentOpen = false;
-    }
-    $('incident-output').textContent =
-      `${incidentOpen ? 'Incident open' : incident ? 'Degraded' : 'Healthy'} · ${incident} consecutive failures${incidentOpen ? '\nAlert would be queued in a real system.' : ''}`;
-  } else if (a === 'github' || a === 'leetcode') {
-    loadStats(a);
-  } else if (a === 'monitor') {
-    loadMonitor();
-  } else if (a === 'trailer') {
-    showTrailer(d.projects.find((p) => p.id === b.dataset.id));
-  } else if (a === 'stop-trailer') {
-    clearInterval(trailerTimer);
-    $('trailer').innerHTML = '';
-  } else if (a === 'match') {
-    match();
-  } else if (a === 'ai-match') {
-    aiMatch();
-  } else if (a === 'print') {
-    window.print();
-  }
+  };
+  const dot = document.createElement('button');
+  dot.setAttribute('aria-label', 'Show ' + p.name);
+  dot.onclick = () => select(i);
+  deck.append(el);
+  dots.append(dot);
 });
-document.addEventListener('submit', (ev) => {
-  if (ev.target.id === 'terminal-form') {
-    ev.preventDefault();
-    const input = $('terminal-input');
-    const cmd = input.value.trim().slice(0, 100);
-    if (!cmd) return;
-    const out = $('terminal-output');
-    out.textContent =
-      cmd.toLowerCase() === 'clear'
-        ? ''
-        : (out.textContent + '\n$ ' + cmd + '\n' + terminalCommand(cmd, d)).slice(-10000);
-    out.scrollTop = out.scrollHeight;
-    input.value = '';
-  }
-});
-document.addEventListener('keydown', (ev) => {
+function schedule() {
+  clearInterval(clock);
   if (
-    (ev.ctrlKey || ev.metaKey) &&
-    !ev.altKey &&
-    !ev.shiftKey &&
-    ev.key.toLowerCase() === 'k' &&
-    d
-  ) {
-    ev.preventDefault();
-    assistant.close();
-    openPalette();
+    !paused &&
+    !hovering &&
+    !modal.open &&
+    !document.hidden &&
+    !$('.art').querySelector(':focus-visible') &&
+    scrollY < innerHeight
+  )
+    clock = setInterval(() => select((current + 1) % slideCount), 6000);
+}
+function select(i) {
+  current = i;
+  $$('.slide').forEach((el, j) => {
+    if (j === i && !el.querySelector('.screen').childElementCount) {
+      el.innerHTML = windowUI(j, 'deck');
+      el.firstElementChild.setAttribute('role', 'img');
+    }
+    el.dataset.layer = (j - i + slideCount) % slideCount;
+    el.firstElementChild.setAttribute(
+      'aria-label',
+      (j === i ? 'Open ' : 'Show ') + projects[j].name + ' simulated preview',
+    );
+    el.tabIndex = j === i ? 0 : -1;
+  });
+  $$('.dots button').forEach((d, j) => d.setAttribute('aria-pressed', String(j === i)));
+  schedule();
+}
+const carousel = $('.art');
+carousel.onpointerenter = (e) => {
+  if (e.pointerType === 'mouse') {
+    hovering = true;
+    schedule();
+  }
+};
+carousel.onpointerleave = () => {
+  hovering = false;
+  deck.locked = false;
+  schedule();
+  deck.removeAttribute('style');
+};
+carousel.onfocusin = schedule;
+carousel.onfocusout = () => requestAnimationFrame(schedule);
+carousel.onpointermove = (e) => {
+  if (motion.matches || e.pointerType !== 'mouse') return;
+  const r = carousel.getBoundingClientRect();
+  deck.style.setProperty('--tilt', ((e.clientX - r.left) / r.width - 0.5) * 7 + 'deg');
+  deck.style.setProperty('--roll', ((e.clientY - r.top) / r.height - 0.5) * -6 + 'deg');
+};
+function syncPause() {
+  $('#auto use').setAttribute('href', paused ? '#play' : '#pause');
+  $('#auto').setAttribute('aria-label', paused ? 'Play rotation' : 'Pause rotation');
+  schedule();
+}
+$('#auto').onclick = () => {
+  paused = !paused;
+  syncPause();
+  if (!paused) {
+    $('#auto').blur();
+    hovering = false;
+    schedule();
+  }
+};
+motion.onchange = () => {
+  paused = motion.matches;
+  syncPause();
+};
+document.addEventListener('visibilitychange', schedule);
+new IntersectionObserver(([entry]) =>
+  entry.isIntersecting ? schedule() : clearInterval(clock),
+).observe(deck);
+select(0);
+syncPause();
+function cover(p, i) {
+  const art = [
+    '<path d="M0 155H600M0 105H600M0 55H600" stroke-dasharray="3 7" opacity=".14"/><path class="art-trace" d="M0 150L45 135 77 145 110 100 145 117 190 82 220 93 260 45 290 68 330 54 360 92 400 70 430 100 460 53 500 75 535 36 570 48 600 22"/><path d="M35 190H240M35 202H170M365 185H560" opacity=".3"/>',
+    '<rect x="70" y="55" width="95" height="125" rx="8"/><path d="M88 85h55M88 100h55M88 115h42M88 130h50"/><path d="M165 115h70m-8-6 8 6-8 6" stroke-dasharray="4 5"/><rect x="240" y="70" width="285" height="102" rx="12"/><path d="M260 98h180M260 116h240M260 134h200M260 152h120"/>',
+    '<circle cx="175" cy="120" r="78"/><circle cx="175" cy="120" r="57"/><path d="M335 100v40m16-55v70m16-92v114m16-74v34m16-52v70m16-82v94m16-68v42m16-32v22" stroke-width="5"/>',
+    '<path d="M150 195l-20-58-35-35-17-24 14-15 43 35-16-59 18-6 25 54-1-69 20-1 12 69 12-60 19 4-3 62 24-39 17 11-30 66-12 60z"/><circle cx="161" cy="86" r="5"/><circle cx="193" cy="86" r="5"/><circle cx="217" cy="92" r="5"/><path d="M330 150q45-140 100-80t-5 80 100-40" stroke-dasharray="4 5"/>',
+    '<rect x="90" y="45" width="235" height="60" rx="15"/><path d="m110 105-12 18 35-18M112 67h170M112 83h110"/><rect x="270" y="130" width="235" height="60" rx="15"/><path d="m485 190 12 18-35-18M292 153h170M292 170h110"/>',
+  ][i];
+  return `<div class="cover"><svg class="project-art" viewBox="0 0 600 240" aria-hidden="true">${art}</svg><span>${logo(p)}${escapeHtml(p.name)}</span><small>${escapeHtml(p.tagline)}</small></div>`;
+}
+projects.forEach((p, i) => {
+  const article = document.createElement('article');
+  article.className = 'card reveal';
+  article.style.setProperty('--c', p.color);
+  article.style.setProperty('--tint', p.color + '21');
+  article.innerHTML = `<div class="visual" aria-hidden="true">${cover(p, i)}<div class="simulation"></div></div>
+ <div class="blurb"><div class="project-card-top"><span class="project-status">${escapeHtml(p.status)}</span><span class="project-number">0${i + 1}</span></div><h3><button aria-haspopup="dialog" aria-label="View ${escapeHtml(p.name)} details">${escapeHtml(p.name)}<b aria-hidden="true">+</b></button></h3><p>${escapeHtml(p.short)}</p>
+ <div class="lower"><div class="meta">${p.stack.slice(0, 3).map(escapeHtml).join(' &nbsp;·&nbsp; ')}</div>
+ <div class="quick">${p.demo ? '<a target="_blank" rel="noopener" href="' + escapeHtml(p.demo) + '">' + icon('play') + 'Live demo</a>' : ''}<a target="_blank" rel="noopener" href="${escapeHtml(p.repo)}">${icon('github')}GitHub</a></div></div><div class="card-cta"><span aria-hidden="true">View details ↗</span><button class="preview-toggle" aria-pressed="false" aria-label="Toggle ${escapeHtml(p.name)} simulated preview">Preview <span aria-hidden="true">▷</span></button></div></div>`;
+  article.querySelector('button').onclick = () => openProject(i, article);
+  const ensurePreview = () => {
+    const simulation = article.querySelector('.simulation');
+    if (!simulation.childElementCount) simulation.innerHTML = windowUI(i, 'card');
+  };
+  article.addEventListener('pointerenter', ensurePreview, { once: true });
+  article.addEventListener('focusin', ensurePreview, { once: true });
+  article.querySelector('.preview-toggle').onclick = (event) => {
+    ensurePreview();
+    const button = event.currentTarget;
+    const active = button.getAttribute('aria-pressed') !== 'true';
+    button.setAttribute('aria-pressed', String(active));
+    article.classList.toggle('previewing', active);
+  };
+  $('.cards').append(article);
+});
+$$('.switch button').forEach(
+  (el, i) =>
+    (el.onclick = () => {
+      $$('.switch button').forEach((b) => b.setAttribute('aria-pressed', String(b === el)));
+      $('.cards').classList.toggle('list', !!i);
+      if (!motion.matches)
+        $$('.card').forEach((card, j) =>
+          card.animate(
+            [
+              { opacity: 0, translate: '0 12px' },
+              { opacity: 1, translate: '0 0' },
+            ],
+            { duration: 300, delay: j * 35, fill: 'backwards' },
+          ),
+        );
+      refresh();
+    }),
+);
+let previousY = 0,
+  projectOrigin;
+function openProject(i, source) {
+  previousY = window.scrollY;
+  projectOrigin = source.querySelector?.('h3 button') || source;
+  const p = projects[i],
+    box = source.getBoundingClientRect();
+  $('#title').textContent = p.name;
+  $('.about').textContent = p.description;
+  $('.decision').textContent = p.decision;
+  $('.tech').textContent = p.stack.join(' · ');
+  $('.project-detail-content').innerHTML = projectDetails(p);
+  $('dialog .white').hidden = !p.demo;
+  if (p.demo) $('dialog .white').href = p.demo;
+  else $('dialog .white').href = '#projects';
+  $('dialog a:last-child').href = p.repo;
+  const gallery = $('.gallery');
+  const views = [['Animation', windowUI(i, 'modal')]];
+  if (p.image?.src)
+    views.push([
+      'Screenshot',
+      '<figure><img width="' +
+        p.image.width +
+        '" height="' +
+        p.image.height +
+        '" src="' +
+        escapeHtml(safeUrl(p.image.src)) +
+        '" srcset="' +
+        p.image.sources.map((x) => escapeHtml(safeUrl(x.src)) + ' ' + x.width + 'w').join(', ') +
+        '" sizes="(max-width: 740px) 88vw, 730px" alt="' +
+        escapeHtml(p.image.alt) +
+        '"><figcaption>' +
+        escapeHtml(p.image.caption) +
+        '</figcaption></figure>',
+    ]);
+  $('.tabs').replaceChildren();
+  views.forEach(([text, content], idx) => {
+    const control = document.createElement('button');
+    control.textContent = text;
+    control.onclick = () => {
+      gallery.classList.remove('demo-active');
+      gallery.innerHTML = content;
+      $('.demo-controls').replaceChildren();
+      if (!idx) bindDemoControls(p.id, gallery, $('.demo-controls'));
+      gallery.setAttribute(
+        'aria-label',
+        idx ? p.name + ' screenshot' : 'Illustrative preview. ' + samples[previewIndex(p)],
+      );
+      $$('.tabs button').forEach((btn) =>
+        btn.setAttribute('aria-pressed', String(btn === control)),
+      );
+    };
+    $('.tabs').append(control);
+  });
+  $('.tabs button').click();
+  if (!$('#chat-panel').hidden) assistant.close();
+  modal.showModal();
+  modal.scrollTop = 0;
+  schedule();
+  if (!motion.matches) {
+    const target = modal.getBoundingClientRect();
+    const from =
+      'translate(' +
+      (box.x + box.width / 2 - innerWidth / 2) +
+      'px,' +
+      (box.y + box.height / 2 - innerHeight / 2) +
+      'px) scale(' +
+      Math.min(0.83, box.width / target.width) +
+      ')';
+    modal.animate(
+      [
+        { opacity: 0.25, transform: from },
+        { opacity: 1, transform: 'none' },
+      ],
+      { duration: 420, easing: 'cubic-bezier(.2,.83,.22,1)' },
+    );
+  }
+}
+modal.onclick = (e) => {
+  if (e.target === modal) modal.close();
+};
+$('dialog button').onclick = () => modal.close();
+modal.onclose = () => {
+  if (modal.open) return;
+  window.scrollTo({ top: previousY, behavior: 'instant' });
+  $('.gallery').replaceChildren();
+  $('.demo-controls').replaceChildren();
+  projectOrigin?.focus({ preventScroll: true });
+  schedule();
+};
+createPalette(profile, openProject);
+const menu = $('.menu'),
+  nav = $('nav');
+function showMenu(open) {
+  menu.setAttribute('aria-expanded', String(open));
+  nav.classList.toggle('open', open);
+  $('.menu use').setAttribute('href', open ? '#x' : '#list');
+}
+menu.onclick = () => showMenu(!nav.classList.contains('open'));
+document.addEventListener('click', (e) => {
+  if (!menu.contains(e.target)) showMenu(false);
+});
+$$('.card,.button').forEach(
+  (el) =>
+    (el.onpointermove = (e) => {
+      if (motion.matches || e.pointerType !== 'mouse') return;
+      const rect = el.getBoundingClientRect();
+      el.style.setProperty('--x', e.clientX - rect.left + 'px');
+      el.style.setProperty('--y', e.clientY - rect.top + 'px');
+    }),
+);
+const links = $$('nav a'),
+  sections = links.map((a) => $(a.hash)),
+  progress = $('.progress');
+let queued = false;
+function refresh() {
+  const end = document.documentElement.scrollHeight - innerHeight;
+  progress.style.transform = 'scaleX(' + Math.min(1, scrollY / Math.max(end, 1)) + ')';
+  let current = sections.filter((s) => s.getBoundingClientRect().top <= innerHeight * 0.34).pop();
+  if (scrollY >= end - 4) current = sections.at(-1);
+  links.forEach((a, i) => {
+    if (sections[i] === current) a.setAttribute('aria-current', 'location');
+    else a.removeAttribute('aria-current');
+  });
+  $('#app > header').classList.toggle('compact', scrollY > 35);
+  queued = false;
+}
+for (const ev of ['resize', 'scroll', 'load'])
+  addEventListener(
+    ev,
+    () => {
+      if (!queued) requestAnimationFrame(refresh);
+      queued = true;
+    },
+    { passive: true },
+  );
+refresh();
+initMotion();
+let timer;
+$('#copyEmail').onclick = async () => {
+  const email = $('.address').textContent;
+  let copied = false;
+  try {
+    await navigator.clipboard.writeText(email);
+    copied = true;
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents($('.address'));
+    const sel = getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    try {
+      copied = document.execCommand('copy');
+    } catch {}
+    if (copied) sel.removeAllRanges();
+  }
+  $('#copyEmail span').textContent = copied ? 'Copied!' : 'Email selected';
+  clearTimeout(timer);
+  timer = setTimeout(() => ($('#copyEmail span').textContent = 'Copy email'), 2400);
+};
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && nav.classList.contains('open')) {
+    showMenu(false);
+    menu.focus();
   }
 });
-document.querySelector('.skip').addEventListener('click', (ev) => {
-  ev.preventDefault();
-  $('main')?.focus();
-  $('main')?.scrollIntoView();
-});
-window.addEventListener('hashchange', () => {
-  if (d) render();
-});
-try {
-  const r = await fetch('/data/portfolio.json');
-  if (!r.ok) throw Error('Content unavailable');
-  d = await r.json();
-  nav = d.navigation.map((n) => [n.path, n.label]);
-  render();
-  assistant = createChat(d);
-  dialogs = createDialogs(d, assistant);
-} catch (err) {
-  root.innerHTML =
-    '<main class="shell section"><h1>Unable to load portfolio.</h1><p>Please refresh the page or try again later.</p></main>';
-  console.error(err);
+function followProfileLink() {
+  const hash = location.hash;
+  if (!hash.startsWith('#/')) return;
+  const [, part, id] = hash.split('/');
+  const section =
+    {
+      career: 'experience',
+      resume: 'home',
+      ask: 'home',
+      journal: 'engineering',
+      playground: 'projects',
+    }[part] || part;
+  const destination = document.getElementById(section) || document.getElementById('home');
+  history.replaceState(null, '', '#' + destination.id);
+  if (part === 'resume') {
+    location.assign(safeUrl(profile.identity.resumeUrl));
+    return;
+  }
+  if (part === 'ask') {
+    assistant.open();
+    return;
+  }
+  destination.scrollIntoView({ behavior: 'instant' });
+  if (part === 'projects' && id) {
+    const index = projects.findIndex((item) => item.id === id);
+    if (index >= 0) openProject(index, $$('.card')[index]);
+  }
+}
+window.addEventListener('hashchange', followProfileLink);
+followProfileLink();
+
+if (location.hash && !location.hash.startsWith('#/')) {
+  document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
 }

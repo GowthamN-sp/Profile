@@ -1,4 +1,6 @@
-import { transform } from 'esbuild';
+import { build as bundle, transform } from 'esbuild';
+import { relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { resumePdf } from './resume.mjs';
 import { escapeHtml } from '../public/js/core.js';
 import { cp, rm, readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
@@ -13,8 +15,20 @@ await writeFile(
   resumePdf(d),
 );
 await rm(new URL('../dist', import.meta.url), { recursive: true, force: true });
-await cp(new URL('../public', import.meta.url), new URL('../dist', import.meta.url), {
+// Old page templates remain available to regression tests, outside the deployment.
+const developmentOnly = new Set([
+  'js/views.js',
+  'js/components/render.js',
+  'js/components/projects.js',
+  'js/features/dialogs.js',
+  'styles/layout.css',
+  'styles/tokens.css',
+  'styles/components',
+]);
+const publicRoot = fileURLToPath(new URL('../public', import.meta.url));
+await cp(publicRoot, new URL('../dist', import.meta.url), {
   recursive: true,
+  filter: (path) => !developmentOnly.has(relative(publicRoot, path).replaceAll('\\', '/')),
 });
 console.log('Built static frontend in dist/. Server functions remain in api/.');
 
@@ -85,3 +99,34 @@ async function minifyDirectory(directory) {
   }
 }
 await minifyDirectory(new URL('../dist/', import.meta.url));
+
+// Preserve native modules in source; deliver one tree-shaken entry in production.
+await bundle({
+  entryPoints: [fileURLToPath(new URL('../public/js/app.js', import.meta.url))],
+  outfile: fileURLToPath(new URL('../dist/js/app.js', import.meta.url)),
+  bundle: true,
+  format: 'esm',
+  minify: true,
+  target: 'es2022',
+  legalComments: 'none',
+});
+await bundle({
+  stdin: {
+    contents:
+      '@import "./main.css"; @import "./previews.css"; @import "./chat.css"; @import "./premium.css";',
+    resolveDir: fileURLToPath(new URL('../public/styles/', import.meta.url)),
+    loader: 'css',
+  },
+  outfile: fileURLToPath(new URL('../dist/styles/main.css', import.meta.url)),
+  bundle: true,
+  minify: true,
+  target: 'es2022',
+  external: ['/assets/*'],
+  legalComments: 'none',
+});
+const indexPath = new URL('../dist/index.html', import.meta.url);
+const bundledIndex = (await readFile(indexPath, 'utf8')).replace(
+  /\s*<link rel="stylesheet" href="\/styles\/(?:previews|chat|premium)\.css"\s*\/>/g,
+  '',
+);
+await writeFile(indexPath, bundledIndex);

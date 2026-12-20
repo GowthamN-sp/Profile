@@ -25,6 +25,7 @@ let lastRequest,
   delayNext = 0;
 let streamScenario = '',
   fixtureDisconnects = 0;
+let statsUnavailable = false;
 
 try {
   const candidates = [
@@ -144,11 +145,48 @@ try {
       }
       if (req.url.startsWith('/api/stats?')) {
         res.writeHead(200, { 'Content-Type': 'application/json' });
+        const kind = new URL(req.url, 'http://localhost').searchParams.get('kind');
         res.end(
           JSON.stringify({
-            available: true,
-            fetchedAt: 'browser QA fixture',
-            metrics: [{ label: 'Fixture metric', value: 7 }],
+            available: !statsUnavailable,
+            fetchedAt: '2026-12-20T12:00:00Z',
+            metrics:
+              kind === 'github'
+                ? [
+                    { label: 'Public repositories', value: 7 },
+                    { label: 'Followers', value: 2 },
+                  ]
+                : [
+                    { label: 'Total solved', value: 12 },
+                    { label: 'Easy', value: 7 },
+                    { label: 'Medium', value: 4 },
+                    { label: 'Hard', value: 1 },
+                  ],
+            languages:
+              kind === 'github'
+                ? [
+                    { name: 'Python', count: 3 },
+                    { name: 'JavaScript', count: 2 },
+                  ]
+                : [],
+            repositories:
+              kind === 'github'
+                ? [{ name: 'QA fixture repository', url: 'https://github.com/GowthamN-sp/Profile' }]
+                : [],
+            recentActivity:
+              kind === 'github'
+                ? [
+                    {
+                      label: 'QA fixture activity',
+                      repo: 'GowthamN-sp/Profile',
+                      url: 'https://github.com/GowthamN-sp/Profile',
+                    },
+                  ]
+                : [],
+            calendar: Array.from({ length: 84 }, (_, i) => ({
+              date: new Date(Date.UTC(2026, 9, 1 + i)).toISOString().slice(0, 10),
+              count: i % 5,
+            })),
           }),
         );
         return;
@@ -304,8 +342,13 @@ try {
       `(()=>{let i=document.querySelector('#chat-input');i.value=${JSON.stringify(value)};i.dispatchEvent(new Event('input',{bubbles:true}));})()`,
     );
   const submit = () => evaluate(`document.querySelector('#chat-form').requestSubmit()`);
-  const screenshot = async (name) => {
-    const shot = await send('Page.captureScreenshot', { format: 'png' });
+  const screenshot = async (name, selector) => {
+    const options = { format: 'png', captureBeyondViewport: Boolean(selector) };
+    if (selector)
+      options.clip = await evaluate(
+        `(()=>{const r=document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect();return {x:Math.max(0,r.x),y:Math.max(0,r.y+scrollY),width:r.width,height:r.height,scale:1};})()`,
+      );
+    const shot = await send('Page.captureScreenshot', options);
     await writeFile(join(output, name + '.png'), Buffer.from(shot.data, 'base64'));
   };
   await mkdir(output, { recursive: true });
@@ -320,11 +363,12 @@ try {
     mobile: false,
   });
   await send('Page.navigate', { url });
-  await until(`!!document.querySelector('.hero-copy')`);
+  await until(`!!document.querySelector('.card') && !!document.querySelector('#chat-launcher')`);
   check(
     'desktop home has no horizontal overflow',
     await evaluate('document.documentElement.scrollWidth<=innerWidth'),
   );
+  await pause(1250);
   await screenshot('desktop-home');
   await evaluate('window.qaLauncher=document.querySelector("#chat-launcher")');
   await click('#chat-launcher');
@@ -338,6 +382,7 @@ try {
     'chat panel is about 400px wide',
     await evaluate(`document.querySelector('#chat-panel').getBoundingClientRect().width===400`),
   );
+  await pause(400);
   await screenshot('desktop-chat');
   await type('What is your education?');
   await submit();
@@ -377,7 +422,7 @@ try {
   );
   await type('Draft survives navigation');
   await evaluate(`location.hash='#/education'`);
-  await until(`!!document.querySelector('.score-row')`);
+  await until(`location.hash==='#education'`);
   check(
     'navigation keeps a single stable launcher and messages',
     await evaluate(
@@ -474,6 +519,7 @@ try {
     'mobile tab focus remains in panel',
     await evaluate(`document.querySelector('#chat-panel').contains(document.activeElement)`),
   );
+  await pause(400);
   await screenshot('mobile-chat');
   await send('Emulation.setDeviceMetricsOverride', {
     width: 375,
@@ -521,667 +567,263 @@ try {
     ),
   );
   await click('[data-chat="close"]');
-  await send('Emulation.setDeviceMetricsOverride', {
-    width: 375,
-    height: 812,
-    deviceScaleFactor: 1,
-    mobile: true,
-  });
-  for (const route of [
-    '',
-    'education',
-    'career',
-    'projects',
-    'projects/devpilot',
-    'skills',
-    'playground',
-    'journal',
-    'ask',
-    'life',
-    'contact',
-    'resume',
-  ]) {
-    await evaluate(`location.hash=${JSON.stringify('#/' + route)}`);
-    await pause(100);
-    check(
-      `mobile route /${route} renders without overflow`,
-      await evaluate(
-        `!!document.querySelector('#main h1')&&document.documentElement.scrollWidth<=innerWidth`,
-      ),
-    );
-  }
-  await evaluate(`location.hash='#/'`);
-  await pause(100);
-  await screenshot('mobile-home');
-  await evaluate(`location.hash='#/skills'`);
-  await until(`!!document.querySelector('#skill-detail')`);
-  await click('[data-action="skill"][data-index="3"]');
-  check(
-    'skill explorer still selects project evidence',
-    await evaluate(
-      `document.querySelector('#skill-detail h3').textContent==='React'&&document.querySelector('[data-action="skill"][data-index="3"]').getAttribute('aria-pressed')==='true'`,
-    ),
-  );
-  await evaluate(`location.hash='#/projects/devpilot'`);
-  await until(`!!document.querySelector('#arch-detail')`);
-  await click('[data-action="arch"][data-index="2"]');
-  check(
-    'architecture explorer still updates responsibilities',
-    await evaluate(
-      `document.querySelector('#arch-detail').textContent.includes('Service records')`,
-    ),
-  );
-  await evaluate(`location.hash='#/playground'`);
-  await until(`!!document.querySelector('#binary-target')`);
-  await click('[data-action="binary-reset"]');
-  for (let i = 0; i < 10; i++) await click('[data-action="binary-next"]');
-  check(
-    'binary search demonstration still finds its target',
-    await evaluate(`document.querySelector('#binary-status').textContent.includes('Found 17')`),
-  );
-  await evaluate(
-    `document.querySelector('#terminal-input').value='whoami';document.querySelector('#terminal-form').requestSubmit()`,
-  );
-  check(
-    'safe terminal still returns profile data',
-    await evaluate(`document.querySelector('#terminal-output').textContent.includes('Gowtham')`),
-  );
-  await evaluate(`location.hash='#/ask'`);
-  await until(`!!document.querySelector('#jd')`);
-  await evaluate(`document.querySelector('#jd').value='Python React PostgreSQL'`);
-  await click('[data-action="match"]');
-  check(
-    'recruiter matching still reports documented keywords',
-    await evaluate(
-      `document.querySelector('#match-output').textContent.includes('3 documented skill keywords')`,
-    ),
-  );
-  await click('[data-action="mode"]');
-  check(
-    'recruiter mode keeps Life separate',
-    await evaluate(
-      `document.querySelector('#app').classList.contains('recruiter')&&!document.querySelector('.navlinks a[href="#/life"]')`,
-    ),
-  );
-  await click('[data-action="mode"]');
-  await click('[data-action="palette"]');
-  check(
-    'navigation palette remains functional',
-    await evaluate(
-      `document.querySelector('#palette').open&&document.activeElement.id==='palette-input'`,
-    ),
-  );
-  await click('#palette-results a[href="#/projects"]');
-  await until(`!!document.querySelector('.project-card')`);
-  check(
-    'palette links navigate and close dialog',
-    await evaluate(`location.hash==='#/projects'&&!document.querySelector('#palette').open`),
-  );
+  const profile = JSON.parse(await readFile(join(root, 'data', 'portfolio.json'), 'utf8'));
   await send('Emulation.setEmulatedMedia', {
     features: [{ name: 'prefers-reduced-motion', value: 'reduce' }],
   });
+  await evaluate("location.hash='#home';scrollTo({top:0,behavior:'instant'})");
+  await pause(200);
   check(
-    'reduced-motion disables route animation',
-    await evaluate(`getComputedStyle(document.querySelector('#main')).animationName==='none'`),
+    'reduced motion turns off ambient animation',
+    await evaluate(
+      "getComputedStyle(document.querySelector('.ambient-light')).animationName==='none'",
+    ),
   );
-  await send('Emulation.setDeviceMetricsOverride', {
-    width: 320,
-    height: 700,
-    deviceScaleFactor: 1,
-    mobile: true,
-  });
-  for (const route of ['', 'education', 'projects', 'resume']) {
-    await evaluate(`location.hash=${JSON.stringify('#/' + route)}`);
-    await pause(100);
-    check(
-      `narrow 320px route /${route} has no overflow`,
-      await evaluate(`document.documentElement.scrollWidth<=innerWidth`),
-    );
-  }
-
-  const routes = [
-    '',
-    'education',
-    'career',
-    'projects',
-    'projects/devpilot',
-    'projects/codelens',
-    'projects/savora',
-    'projects/chatu',
-    'projects/visioncontrol',
-    'skills',
-    'playground',
-    'journal',
-    'ask',
-    'life',
-    'contact',
-    'resume',
-    'not-a-route',
-    'education/unexpected',
-    'projects/not-a-project',
-  ];
-  const layoutMetrics = [];
-  for (const width of [320, 375, 390, 430, 768, 1024, 1440, 1920]) {
+  await click('.dots button:nth-child(2)');
+  check(
+    'carousel selection brings CodeLens to the front',
+    await evaluate(
+      "document.querySelector('.slide[data-layer=\"0\"]').textContent.includes('CodeLens')",
+    ),
+  );
+  for (const width of [320, 375, 390, 430, 768, 1024, 1280, 1440, 1920]) {
     await send('Emulation.setDeviceMetricsOverride', {
       width,
-      height: 900,
+      height: 860,
       deviceScaleFactor: 1,
-      mobile: width < 768,
+      mobile: width <= 430,
     });
-    for (const route of routes) {
-      await evaluate(`location.hash=${JSON.stringify('#/' + route)}`);
-      await pause(65);
+    await pause(120);
+    check(
+      width + 'px sections and navigation fit',
+      await evaluate(
+        "document.documentElement.scrollWidth<=innerWidth && [...document.querySelectorAll('main section')].every(s=>s.getBoundingClientRect().right<=innerWidth+1)",
+      ),
+    );
+    check(
+      width + 'px section headings and metrics do not clip',
+      await evaluate(
+        `[...document.querySelectorAll('main h1, main h2, main h3, .highlight strong')].every(el=>el.scrollWidth<=el.clientWidth+1)`,
+      ),
+    );
+    if (width === 390) {
+      await click('.menu');
       check(
-        `${width}px /${route} renders without horizontal overflow`,
-        await evaluate(
-          `!!document.querySelector('#main h1') && document.documentElement.scrollWidth<=innerWidth`,
-        ),
+        'mobile menu opens',
+        await evaluate("document.querySelector('.menu').getAttribute('aria-expanded')==='true'"),
       );
-      check(
-        `${width}px /${route} uses native document scrolling`,
-        await evaluate(
-          `getComputedStyle(document.documentElement).scrollSnapType==='none' && getComputedStyle(document.body).overflowY!=='hidden' && !document.body.classList.contains('chat-modal-open')`,
-        ),
-      );
-      check(
-        `${width}px /${route} has named interactive controls`,
-        await evaluate(
-          `[...document.querySelectorAll('main button, main a')].every(el=>!!(el.textContent.trim()||el.getAttribute('aria-label')||el.querySelector('img[alt]')))`,
-        ),
-      );
-      check(
-        `${width}px /${route} retains personal branding`,
-        await evaluate(
-          `document.querySelector('.brand').textContent==='GOWTHAM N.' && !document.querySelector('main').textContent.includes('BECOMING')`,
-        ),
-      );
-      if (['not-a-route', 'education/unexpected', 'projects/not-a-project'].includes(route))
+      await click('nav a[href="#projects"]');
+      await until("scrollY>100 && !document.querySelector('nav.open')");
+      await screenshot('mobile-projects');
+    }
+    if ([320, 390, 768, 1440].includes(width)) {
+      for (const [i, item] of profile.projects.entries()) {
+        const before = await evaluate('window.scrollY');
+        await click('.card:nth-child(' + (i + 1) + ') h3 button');
+        await until("document.querySelector('dialog').open");
         check(
-          `${width}px invalid route has a noindex 404`,
+          width + 'px ' + item.name + ' details',
           await evaluate(
-            `document.querySelector('.page-head .kicker').textContent.includes('404') && document.querySelector('meta[name="robots"]').content.includes('noindex')`,
+            "document.querySelector('#title').textContent===" +
+              JSON.stringify(item.name) +
+              "&& document.querySelector('dialog .actions a:last-child').href===" +
+              JSON.stringify(item.repo) +
+              "&&document.querySelector('dialog .white').hidden===" +
+              !item.demo +
+              "&&document.querySelector('dialog').scrollWidth<=document.querySelector('dialog').clientWidth+1",
           ),
         );
-      const scrollGeometry = await evaluate(
-        `({height:document.documentElement.scrollHeight,viewport:innerHeight})`,
-      );
-      if (scrollGeometry.height > scrollGeometry.viewport + 10) {
-        const scrollTarget = Math.min(121, scrollGeometry.height - scrollGeometry.viewport);
-        await evaluate(`scrollTo(0,${scrollTarget})`);
+        if (item.image) {
+          await click('.tabs button:last-child');
+          await until('document.querySelector(".gallery img")?.naturalWidth>0');
+          await click('.tabs button:first-child');
+        }
+        if (item.id === 'devpilot')
+          check(
+            width + 'px monitoring preview content fits its screen',
+            await evaluate(
+              `document.querySelector('.gallery .monitor').scrollHeight<=document.querySelector('.gallery .monitor').clientHeight+2`,
+            ),
+          );
+        if (width === 1440) await screenshot('project-' + item.id);
+        await click('dialog button');
+        await pause(65);
         check(
-          `${width}px /${route} scrolls between section boundaries`,
-          await evaluate(`Math.abs(scrollY-${scrollTarget})<2`),
-        );
-        await evaluate(`scrollTo(0,0)`);
-      }
-      if (
-        ['projects', 'projects/devpilot', 'projects/codelens', 'projects/savora'].includes(route)
-      ) {
-        await evaluate(`document.querySelectorAll('main img').forEach(img=>img.loading='eager')`);
-        await until(
-          `[...document.querySelectorAll('main img')].every(img=>img.complete && img.naturalWidth>0)`,
+          width + 'px ' + item.name + ' closes without a jump',
+          Math.abs((await evaluate('scrollY')) - before) < 2,
         );
       }
     }
-    await evaluate(`location.hash='#/'`);
-    await pause(100);
-    await send('Input.dispatchMouseEvent', {
-      type: 'mouseWheel',
-      x: Math.min(200, width - 20),
-      y: 450,
-      deltaX: 0,
-      deltaY: 317,
-    });
-    await pause(100);
-    check(`${width}px mouse wheel advances document`, await evaluate(`scrollY>0`));
-    const before = await evaluate('scrollY');
-    await click('[data-action="mode"]');
-    await pause(50);
-    check(
-      `${width}px recruiter toggle preserves scroll position`,
-      await evaluate(`Math.abs(scrollY-${before})<2`),
-    );
-    await click('[data-action="mode"]');
-    await evaluate(`location.hash='#/contact'`);
-    await pause(80);
-    check(
-      `${width}px email and telephone use native actions`,
-      await evaluate(
-        `document.querySelector('a[href^="mailto:"]')?.href.includes('@') && document.querySelector('a[href^="tel:"]')?.href.includes('+91')`,
-      ),
-    );
-    if ([320, 1440].includes(width)) await screenshot(`contact-${width}`);
-    await click('[data-action="palette"]');
-    check(
-      `${width}px palette fits viewport`,
-      await evaluate(
-        `document.querySelector('#palette').getBoundingClientRect().width<=innerWidth && document.body.classList.contains('dialog-open')`,
-      ),
-    );
-    check(
-      `${width}px palette entries omit empty metadata`,
-      await evaluate(
-        `[...document.querySelectorAll('#palette-results [role="option"]>span:first-child')].every(item=>!/[·|]\\s*$/.test(item.textContent) && !/undefined|null/.test(item.textContent))`,
-      ),
-    );
-    await evaluate(
-      `document.querySelector('#palette-input').value='RAG';document.querySelector('#palette-input').dispatchEvent(new Event('input'))`,
-    );
-    check(
-      `${width}px technology search finds CodeLens`,
-      await evaluate(`document.querySelector('#palette-results').textContent.includes('CodeLens')`),
-    );
-    if ([320, 1440].includes(width)) await screenshot(`palette-${width}`);
-    await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'ArrowDown', code: 'ArrowDown' });
-    await send('Input.dispatchKeyEvent', {
-      type: 'keyDown',
-      key: 'Escape',
-      code: 'Escape',
-      windowsVirtualKeyCode: 27,
-    });
-    await pause(60);
-    await until(
-      `!document.querySelector('#palette').open && !document.body.classList.contains('dialog-open') && document.activeElement.dataset.action==='palette'`,
-    );
-    check(
-      `${width}px palette Escape restores focus and scrolling`,
-      await evaluate(
-        `!document.querySelector('#palette').open && !document.body.classList.contains('dialog-open') && document.activeElement.dataset.action==='palette'`,
-      ),
-    );
-    layoutMetrics.push({
-      width,
-      documentWidth: await evaluate('document.documentElement.scrollWidth'),
-    });
   }
-  await evaluate(`location.hash='#/projects/devpilot'`);
-  await until(`!!document.querySelector('.image-preview')`);
-  await click('.image-preview');
-  await pause(60);
+  await click('.switch button:last-child');
   check(
-    'image preview opens as a native modal',
+    'list view preserves five cards',
+    await evaluate("document.querySelectorAll('.cards.list .card').length===5"),
+  );
+  await click('.switch button:first-child');
+  await click('.technology[data-skill="FastAPI"]');
+  check(
+    'technology selection shows experience and related projects',
     await evaluate(
-      `document.querySelector('#image-dialog').open && document.querySelector('#image-dialog img').naturalWidth>0`,
+      "document.querySelector('.technology[data-skill=\"FastAPI\"]').getAttribute('aria-pressed')==='true' && document.querySelector('.skill-context').textContent.includes('DevPilot')",
     ),
   );
-  await screenshot('image-preview');
+  await click('#experience summary');
+  check(
+    'experience details expand',
+    await evaluate("document.querySelector('#experience details').open"),
+  );
+  await evaluate("location.hash='#/projects/visioncontrol'");
+  await until(
+    "document.querySelector('dialog').open && document.querySelector('#title').textContent.includes('VisionControl')",
+  );
+  await click('dialog button');
+  await pause(80);
+  await evaluate(
+    "Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async value=>window.qaCopied=value}})",
+  );
+  await click('#copyEmail');
+  check(
+    'contact copies correct email',
+    (await evaluate('window.qaCopied')) === profile.identity.publicEmail,
+  );
+  check(
+    'contact and résumé use profile values',
+    (await evaluate("document.querySelector('.phone').getAttribute('href')")) ===
+      'tel:' + profile.identity.phoneUri &&
+      (await evaluate("document.querySelector('a[download]').getAttribute('href')")) ===
+        profile.identity.resumeUrl,
+  );
+  const download = await fetch(url + profile.identity.resumeUrl);
+  check('résumé is a PDF', download.ok && (await download.text()).startsWith('%PDF-'));
+  check(
+    'final section order follows the brief',
+    await evaluate(
+      `JSON.stringify([...document.querySelectorAll('main > .wrap > section')].map(x=>x.id))===JSON.stringify(['about','experience','projects','engineering','skills','activity','education','contact'])`,
+    ),
+  );
+  check(
+    'highlight project count comes from portfolio data',
+    await evaluate(
+      `document.querySelector('.highlight strong').textContent===String(${profile.projects.length})`,
+    ),
+  );
+  for (let i = 0; i < 6; i++) {
+    await click('.insight:nth-child(' + (i + 1) + ') summary');
+    check(
+      'engineering insight ' + (i + 1) + ' expands all documented fields',
+      await evaluate(
+        `document.querySelectorAll('.insight')[${i}].open && document.querySelectorAll('.insight')[${i}].querySelectorAll('h4').length===4`,
+      ),
+    );
+    await click('.insight:nth-child(' + (i + 1) + ') summary');
+  }
+  await send('Emulation.setDeviceMetricsOverride', {
+    width: 1440,
+    height: 1000,
+    deviceScaleFactor: 1,
+    mobile: false,
+  });
+  await click('.command-trigger');
+  check(
+    'command palette focuses its search field',
+    await evaluate(
+      `document.querySelector('#command-palette').open && document.activeElement.id==='palette-search'`,
+    ),
+  );
+  await send('Input.dispatchKeyEvent', {
+    type: 'keyDown',
+    key: 'ArrowUp',
+    code: 'ArrowUp',
+    windowsVirtualKeyCode: 38,
+  });
+  check(
+    'palette ArrowUp starts at the final result',
+    await evaluate(`document.activeElement===document.querySelector('.palette-option:last-child')`),
+  );
+  await evaluate(`document.querySelector('#palette-search').focus()`);
+  await evaluate(
+    `document.querySelector('#palette-search').value='VisionControl';document.querySelector('#palette-search').dispatchEvent(new Event('input'))`,
+  );
+  check(
+    'command palette filters projects',
+    await evaluate(`document.querySelectorAll('.palette-option').length===1`),
+  );
+  await send('Input.dispatchKeyEvent', {
+    type: 'keyDown',
+    key: 'Enter',
+    code: 'Enter',
+    windowsVirtualKeyCode: 13,
+  });
+  await until(`document.querySelector('#project').open`);
+  check(
+    'command palette opens selected project',
+    await evaluate(
+      `document.querySelector('#title').textContent==='VisionControl AI' && !document.querySelector('#command-palette').open`,
+    ),
+  );
   await send('Input.dispatchKeyEvent', {
     type: 'keyDown',
     key: 'Escape',
     code: 'Escape',
     windowsVirtualKeyCode: 27,
   });
-  await pause(60);
+  await until(`!document.querySelector('#project').open`);
   check(
-    'image preview restores scroll and focus',
-    await evaluate(
-      `!document.querySelector('#image-dialog').open && !document.body.classList.contains('dialog-open') && document.activeElement.classList.contains('image-preview')`,
-    ),
+    'Escape restores focus to the project action',
+    await evaluate(`document.activeElement===document.querySelectorAll('.card h3 button')[3]`),
   );
-  await evaluate(`location.hash='#/contact'`);
-  await pause(80);
-  await evaluate(
-    `Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async value=>{window.qaCopied=value;}}})`,
-  );
-  await click('[data-action="copy-contact"][data-field="publicEmail"]');
-  check(
-    'copy email provides feedback',
-    await evaluate(
-      `window.qaCopied.includes('@') && document.querySelector('#contact-feedback').textContent.includes('Copied')`,
-    ),
-  );
-  await click('[data-action="copy-contact"][data-field="phone"]');
-  check(
-    'copy phone uses canonical value',
-    await evaluate(`window.qaCopied.includes('9036903971')`),
-  );
-  const profile = JSON.parse(await readFile(join(root, 'data', 'portfolio.json'), 'utf8'));
-  const resumePath = profile.identity.resumeUrl || '/assets/documents/gowtham-n-resume.pdf';
-  check(
-    'contact downloads the configured résumé',
-    await evaluate(
-      `document.querySelector('a[download]').getAttribute('href')===${JSON.stringify(resumePath)}`,
-    ),
-  );
-  const download = await fetch(url + resumePath);
-  check('résumé download serves a PDF', download.ok && (await download.text()).startsWith('%PDF-'));
-  await send('Performance.enable');
-  const performance = await send('Performance.getMetrics');
-  await writeFile(
-    join(output, 'layout-metrics.json'),
-    JSON.stringify({ layoutMetrics, performance }, null, 2),
-  );
-
-  for (const route of routes) {
-    await send('Page.navigate', { url: url + '/#/' + route });
-    await until(`!!document.querySelector('#main h1')`);
-    check(`direct load /${route} renders`, await evaluate(`!!document.querySelector('#main h1')`));
-    await send('Page.reload', { ignoreCache: true });
-    await until(`!!document.querySelector('#main h1')`);
-    check(`refresh /${route} renders`, await evaluate(`!!document.querySelector('#main h1')`));
-  }
-  await evaluate(`location.hash='#/playground'`);
-  await until(`!!document.querySelector('#rag-query')`);
-  await click('[data-action="api-demo"]');
-  check(
-    'API playground identifies simulation',
-    await evaluate(
-      `document.querySelector('#api-output').textContent.includes('"simulation": true')`,
-    ),
-  );
-  await click('[data-action="rag-demo"]');
-  check(
-    'RAG demonstration retrieves project context',
-    await evaluate(`document.querySelector('#rag-output').textContent.includes('DevPilot')`),
-  );
-  for (let index = 0; index < 3; index++) await click('[data-action="incident-fail"]');
-  check(
-    'incident simulation opens after three failures',
-    await evaluate(
-      `document.querySelector('#incident-output').textContent.includes('Incident open')`,
-    ),
-  );
-  await click('[data-action="incident-ok"]');
-  check(
-    'incident simulation recovers',
-    await evaluate(`document.querySelector('#incident-output').textContent.includes('Healthy')`),
-  );
-  await send('Emulation.setDeviceMetricsOverride', {
-    width: 390,
-    height: 844,
-    deviceScaleFactor: 1,
-    mobile: true,
-  });
-  await click('[data-action="menu"]');
-  check(
-    'mobile menu exposes navigation',
-    await evaluate(
-      `document.querySelector('#navlinks').classList.contains('open') && document.querySelector('[data-action="menu"]').getAttribute('aria-expanded')==='true'`,
-    ),
-  );
-  await click('[data-action="palette"]');
-  check(
-    'palette closes competing mobile navigation',
-    await evaluate(`!document.querySelector('#navlinks').classList.contains('open')`),
-  );
-  await click('[data-action="close-palette"]');
-  await until(`!document.querySelector('#palette').open`);
-  await evaluate(`location.hash='#/'`);
-  await until(`!!document.querySelector('.hero-copy')`);
-  await send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 200, y: 650 }] });
-  for (const y of [600, 500, 400, 300])
-    await send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: 200, y }] });
-  await send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
-  await pause(200);
-  check('mobile touch gesture advances native scrolling', await evaluate(`scrollY>0`));
-  await send('Emulation.setDeviceMetricsOverride', {
-    width: 1440,
-    height: 900,
-    deviceScaleFactor: 1,
-    mobile: false,
-  });
-  await evaluate(`scrollTo(0,0); document.activeElement?.blur()`);
-  await send('Input.dispatchKeyEvent', {
-    type: 'keyDown',
-    key: 'PageDown',
-    code: 'PageDown',
-    windowsVirtualKeyCode: 34,
-  });
-  await send('Input.dispatchKeyEvent', {
-    type: 'keyUp',
-    key: 'PageDown',
-    code: 'PageDown',
-    windowsVirtualKeyCode: 34,
-  });
-  await pause(200);
-  check('PageDown advances native scrolling', await evaluate(`scrollY>0`));
-  await click('[data-action="palette"]');
-  await evaluate(
-    `document.querySelector('#palette-input').value='SSLC';document.querySelector('#palette-input').dispatchEvent(new Event('input'))`,
-  );
-  check(
-    'qualification search omits missing institution separator',
-    await evaluate(
-      `document.querySelector('#palette-results [role="option"]>span').textContent==='SSLC'`,
-    ),
-  );
-  await send('Input.dispatchKeyEvent', {
-    type: 'keyDown',
-    key: 'Enter',
-    code: 'Enter',
-    windowsVirtualKeyCode: 13,
-  });
-  await send('Input.dispatchKeyEvent', {
-    type: 'keyUp',
-    key: 'Enter',
-    code: 'Enter',
-    windowsVirtualKeyCode: 13,
-  });
-  await until(`location.hash==='#/education' && !document.querySelector('#palette').open`);
-  check('Enter selects keyboard search result', true);
-  for (const modifier of [2, 4]) {
-    await send('Input.dispatchKeyEvent', {
-      type: 'keyDown',
-      key: 'k',
-      code: 'KeyK',
-      windowsVirtualKeyCode: 75,
-      modifiers: modifier,
-    });
-    await send('Input.dispatchKeyEvent', {
-      type: 'keyUp',
-      key: 'k',
-      code: 'KeyK',
-      windowsVirtualKeyCode: 75,
-      modifiers: modifier,
-    });
-    await until(`document.querySelector('#palette').open`);
-    check(`${modifier === 2 ? 'Ctrl' : 'Cmd'}+K opens palette`, true);
-    await send('Input.dispatchKeyEvent', {
-      type: 'keyDown',
-      key: 'k',
-      code: 'KeyK',
-      windowsVirtualKeyCode: 75,
-      modifiers: modifier,
-    });
-    await send('Input.dispatchKeyEvent', {
-      type: 'keyUp',
-      key: 'k',
-      code: 'KeyK',
-      windowsVirtualKeyCode: 75,
-      modifiers: modifier,
-    });
-    await until(`!document.querySelector('#palette').open`);
-    check(`${modifier === 2 ? 'Ctrl' : 'Cmd'}+K toggles palette closed`, true);
-  }
-  await evaluate(`location.hash='#/projects/devpilot'`);
-  await until(`!!document.querySelector('.image-preview')`);
-  await click('.image-preview');
-  await until(`document.querySelector('#image-dialog').open`);
-  await send('Input.dispatchKeyEvent', {
-    type: 'keyDown',
-    key: 'k',
-    code: 'KeyK',
-    windowsVirtualKeyCode: 75,
-    modifiers: 2,
-  });
-  await send('Input.dispatchKeyEvent', {
-    type: 'keyUp',
-    key: 'k',
-    code: 'KeyK',
-    windowsVirtualKeyCode: 75,
-    modifiers: 2,
-  });
-  await until(
-    `document.querySelector('#palette').open && !document.querySelector('#image-dialog').open`,
-  );
-  check(
-    'quick navigation replaces image dialog without losing scroll lock',
-    await evaluate(`document.body.classList.contains('dialog-open')`),
-  );
-  await click('[data-action="close-palette"]');
-  await until(`!document.body.classList.contains('dialog-open')`);
-  check('closing switched dialog releases scrolling', true);
-  await evaluate(`location.hash='#/education'`);
-  await until(`!!document.querySelector('summary')`);
-  const detailCount = await evaluate(`document.querySelectorAll('summary').length`);
-  for (let index = 0; index < detailCount; index++) {
-    await evaluate(`document.querySelectorAll('summary')[${index}].click()`);
+  for (const [i, item] of profile.projects.entries()) {
+    await click('.card:nth-child(' + (i + 1) + ') .preview-toggle');
     check(
-      `academic details ${index + 1} expand`,
-      await evaluate(`document.querySelectorAll('details')[${index}].open`),
+      item.name + ' has a touch accessible simulated preview',
+      await evaluate(`document.querySelectorAll('.card')[${i}].classList.contains('previewing')`),
     );
-  }
-  for (const project of profile.projects) {
-    await evaluate(`location.hash=${JSON.stringify('#/projects/' + project.id)}`);
-    await until(`!!document.querySelector('#arch-detail')`);
-    for (let index = 0; index < project.architecture.length; index++) {
-      await click(`[data-action="arch"][data-index="${index}"]`);
-      check(
-        `${project.name} architecture component ${index + 1}`,
-        await evaluate(
-          `document.querySelector('#arch-detail').textContent===${JSON.stringify(project.architecture[index].detail)}`,
-        ),
-      );
-    }
-    await click('[data-action="trailer"]');
+    await click('.card:nth-child(' + (i + 1) + ') h3 button');
+    await click('.demo-action');
     check(
-      `${project.name} project story opens`,
-      await evaluate(`!!document.querySelector('[data-action="stop-trailer"]')`),
-    );
-    if (project.id === 'devpilot')
-      await until(`document.querySelector('#trailer .kicker').textContent.includes('02')`);
-    await click('[data-action="stop-trailer"]');
-    check(
-      `${project.name} project story closes`,
-      await evaluate(`document.querySelector('#trailer').innerHTML===''`),
-    );
-    if (project.image) {
-      await click('.image-preview');
-      await until(
-        `document.querySelector('#image-dialog img').complete && document.querySelector('#image-dialog img').naturalWidth>0`,
-      );
-      check(`${project.name} expanded screenshot loads`, true);
-      await click('[data-action="close-image"]');
-      await until(`!document.querySelector('#image-dialog').open`);
-    }
-  }
-  await evaluate(`location.hash='#/skills'`);
-  await until(`!!document.querySelector('#skill-detail')`);
-  for (let index = 0; index < profile.skills.length; index++) {
-    await click(`[data-action="skill"][data-index="${index}"]`);
-    check(
-      `${profile.skills[index].name} evidence renders`,
+      item.name + ' simulated interaction updates its local state',
       await evaluate(
-        `document.querySelector('#skill-detail h3').textContent===${JSON.stringify(profile.skills[index].name)}`,
+        `document.querySelector('.gallery').classList.contains('demo-active') && !!document.querySelector('.demo-status').textContent`,
       ),
     );
+    await click('#project .inside > .row button');
+    await click('.card:nth-child(' + (i + 1) + ') .preview-toggle');
   }
-  for (const provider of ['github', 'leetcode']) {
-    await click(`[data-action="${provider}"]`);
-    await until(`document.querySelector('#${provider}').textContent.includes('Fixture metric')`);
-    check(`${provider} UI renders API data`, true);
-  }
-  await evaluate(`location.hash='#/projects'`);
-  await until(`!!document.querySelector('#project-list')`);
-  if (profile.integrations.devpilotEnabled) {
-    await until(`!!document.querySelector('[data-action="monitor"]')`);
-    await click('[data-action="monitor"]');
-    await until(`document.querySelector('#monitor').textContent.includes('not configured')`);
-    check('unconfigured monitoring UI shows an honest fallback', true);
-  } else {
-    check(
-      'disabled live monitoring stays out of the public page',
-      await evaluate(`!document.querySelector('[data-action="monitor"]')`),
-    );
-  }
-  await evaluate(`location.hash='#/ask'`);
-  await until(`!!document.querySelector('#jd')`);
-  await evaluate(`document.querySelector('#jd').value='Python FastAPI React'`);
-  await click('[data-action="ai-match"]');
-  await until(`document.querySelector('#match-output').textContent.includes('AI-generated')`);
+  await evaluate(`document.querySelector('#activity').scrollIntoView({behavior:'instant'})`);
+  await until(`document.querySelectorAll('.activity-metrics').length===2`);
   check(
-    'optional recruiter AI review renders escaped API answer',
+    'verified activity renders calendar cells and descriptions',
     await evaluate(
-      `!document.querySelector('#match-output img') && document.querySelector('#match-output').textContent.includes('<img')`,
+      `document.querySelectorAll('.heat-cell').length===168 && !!document.querySelector('.heatmap[aria-label]')`,
     ),
   );
-  await evaluate(`location.hash='#/resume'`);
-  await until(`!!document.querySelector('[data-action="print"]')`);
-  await evaluate(`window.print=()=>{window.qaPrinted=true;}`);
-  await click('[data-action="print"]');
-  check('print action calls browser print', await evaluate(`window.qaPrinted===true`));
   check(
-    'resume page links to the configured original PDF',
-    await evaluate(`!!document.querySelector('main a[href="${resumePath}"]')`),
-  );
-  await click('#chat-launcher');
-  await evaluate(
-    `window.SpeechRecognition=class {start(){setTimeout(()=>{this.onresult({results:[[{transcript:'Recognized test'}]]});this.onend?.();},0)} abort(){this.onend?.()} stop(){this.onend?.()}};`,
-  );
-  await click('[data-chat="voice"]');
-  await until(`document.querySelector('#chat-input').value.includes('Recognized test')`);
-  check(
-    'voice input keeps transcript editable before sending',
-    await evaluate(`document.querySelector('#chat-notice').textContent.includes('Review')`),
-  );
-  await evaluate(
-    `window.SpeechRecognition=class {start(){throw Error('Microphone denied')} abort(){} stop(){}}`,
-  );
-  await click('[data-chat="voice"]');
-  check(
-    'voice denial offers usable feedback',
+    'GitHub event scope is explicit and no streak is invented',
     await evaluate(
-      `document.querySelector('#chat-notice').textContent.includes('could not be started')`,
+      `document.querySelector('.activity-source-note').textContent.includes('not the annual contributions calendar') && document.querySelector('.data-note').textContent.includes('not supplied')`,
     ),
   );
-  await type('education');
-  await submit();
-  await until(`!!document.querySelector('.message.assistant')`);
-  await evaluate(
-    `Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{cancel(){window.qaSpeechCanceled=true;},speak(utterance){window.qaSpoken=utterance.text;}}});Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async value=>{window.qaCopied=value;}}});`,
-  );
-  await click('[data-chat="speak"]');
+  statsUnavailable = true;
+  await evaluate(`location.reload()`);
+  await until(`!!document.querySelector('.card')`);
+  await evaluate(`document.querySelector('#activity').scrollIntoView({behavior:'instant'})`);
+  await until(`document.querySelectorAll('.activity-fallback').length===2`);
   check(
-    'read aloud passes answer to speech synthesis',
-    await evaluate(`window.qaSpoken.includes('Browser QA answer') && window.qaSpeechCanceled`),
-  );
-  await click('[data-chat="copy"]');
-  await until(`document.querySelector('#chat-notice').textContent.includes('copied')`);
-  check(
-    'chat answer copy provides feedback',
-    await evaluate(`window.qaCopied.includes('Browser QA answer')`),
-  );
-  await click('[data-chat="minimize"]');
-  check(
-    'minimize closes widget and cancels playback',
-    await evaluate(`document.querySelector('#chat-panel').hidden && window.qaSpeechCanceled`),
-  );
-  await evaluate(`location.hash='#/projects'`);
-  await until(`!!document.querySelector('#project-list')`);
-  await click('[data-action="project-filter"][data-category^="Computer Vision"]');
-  check(
-    'Computer Vision filter selects only VisionControl',
+    'unavailable statistics show profile links without fabricated counts',
     await evaluate(
-      `document.querySelectorAll('#project-list .project-card').length===1 && document.querySelector('#project-list').textContent.includes('VisionControl AI') && !document.querySelector('#project-list a[href^="https://devpilot-demo"]')`,
+      `!document.querySelector('.activity-metrics') && document.querySelectorAll('.activity-fallback a[href^="https:"]').length===2`,
     ),
   );
-  await click('[data-action="project-filter"][data-category="All"]');
-  check(
-    'project filter restores all five projects',
-    await evaluate(`document.querySelectorAll('#project-list .project-card').length===5`),
-  );
-  await click('[data-action="palette"]');
-  await evaluate(
-    `document.querySelector('#palette-input').value='OpenCV';document.querySelector('#palette-input').dispatchEvent(new Event('input'))`,
-  );
-  check(
-    'VisionControl appears in technology navigation search',
-    await evaluate(
-      `document.querySelector('#palette-results').textContent.includes('VisionControl AI')`,
-    ),
-  );
-  await click('[data-action="close-palette"]');
-  await until(`!document.querySelector('#palette').open`);
+  await screenshot('activity-unavailable', '#activity');
+  statsUnavailable = false;
+  await click('[data-provider="github"] .activity-retry');
+  await click('[data-provider="leetcode"] .activity-retry');
+  await until(`document.querySelectorAll('.activity-metrics').length===2`);
+  await screenshot('activity-available', '#activity');
+  await evaluate("location.hash='#home'");
+  await send('Emulation.setEmulatedMedia', { features: [] });
+  await pause(250);
   await click('#chat-launcher');
   await click('[data-chat="clear"]');
   await click('[data-chat="confirm-clear"]');
@@ -1230,14 +872,14 @@ try {
   const sent = requestCount;
   await submit();
   check('streaming prevents duplicate submissions', requestCount === sent);
-  await screenshot('desktop-streaming');
-  await until(`document.querySelector('[data-streaming]').textContent.includes('Guarded')`);
+  await until(`document.querySelector('[data-streaming]')?.textContent.includes('Guarded')`);
   check(
     'stream updates keep one assistant bubble',
     await evaluate(
       `qaStreamBubble===document.querySelector('[data-streaming]') && document.querySelectorAll('.message.assistant').length===1`,
     ),
   );
+  await screenshot('desktop-streaming');
   await until(`document.querySelector('#chat-stop').hidden`);
   check(
     'completion restores composer and response actions',
@@ -1335,7 +977,7 @@ try {
   );
   check('canceled browser requests reach fixture disconnect cleanup', fixtureDisconnects >= 2);
   await click('[data-chat="close"]');
-  for (const width of [320, 375, 390, 430, 768, 1024, 1440]) {
+  for (const width of [320, 375, 390, 430, 768, 1024, 1280, 1440, 1920]) {
     await send('Emulation.setDeviceMetricsOverride', {
       width,
       height: 844,
@@ -1368,6 +1010,37 @@ try {
   );
   await screenshot('mobile-chat-landscape');
   await click('[data-chat="close"]');
+  await send('Emulation.setEmulatedMedia', {
+    features: [{ name: 'prefers-reduced-motion', value: 'reduce' }],
+  });
+  for (const width of [1440, 390]) {
+    await send('Emulation.setDeviceMetricsOverride', {
+      width,
+      height: 1000,
+      deviceScaleFactor: 1,
+      mobile: width < 600,
+    });
+    for (const id of [
+      'about',
+      'experience',
+      'projects',
+      'engineering',
+      'skills',
+      'activity',
+      'education',
+      'contact',
+    ]) {
+      await evaluate(`document.getElementById('${id}').scrollIntoView({behavior:'instant'})`);
+      await pause(80);
+      await screenshot((width === 1440 ? 'desktop' : 'mobile') + '-' + id, '#' + id);
+    }
+  }
+  const ax = await send('Accessibility.getFullAXTree');
+  const unnamed = ax.nodes.filter(
+    (node) =>
+      !node.ignored && ['button', 'link'].includes(node.role?.value) && !node.name?.value?.trim(),
+  );
+  check('all exposed buttons and links have accessible names', unnamed.length === 0);
   await writeFile(
     join(output, 'browser-diagnostics.json'),
     JSON.stringify(
