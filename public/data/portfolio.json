@@ -18,7 +18,7 @@
     },
     "phone": "+91 9036903971",
     "phoneUri": "+919036903971",
-    "summary": "I build APIs, real-time applications, and AI-powered tools that help teams solve practical problems."
+    "summary": "I build Python APIs and AI-powered customer operations tools. At Brightpath, I helped reduce LLM calls by 50–60% in our reply-rating workflow."
   },
   "education": [
     {
@@ -166,7 +166,7 @@
       "name": "PostgreSQL",
       "group": "Data",
       "description": "Relational data models and persistence.",
-      "projects": ["devpilot", "chatu"]
+      "projects": ["devpilot", "chatu", "savora", "codelens"]
     },
     {
       "name": "Redis",
@@ -219,8 +219,8 @@
     {
       "name": "MySQL",
       "group": "Data",
-      "description": "Relational storage for food ordering workflows.",
-      "projects": ["savora"]
+      "description": "Relational database experience from earlier Savora development.",
+      "projects": []
     },
     {
       "name": "Groq API",
@@ -489,7 +489,7 @@
       "description": "Savora combines a React menu and a Django ordering service. Customers can search by voice, manage their cart, and review past orders.",
       "problem": "Food ordering involves multiple navigation and checkout steps.",
       "solution": "Combine a familiar ordering experience with voice commands and search.",
-      "stack": ["Django", "React", "Python", "MySQL", "Razorpay", "Groq API"],
+      "stack": ["Django", "React", "Python", "PostgreSQL", "Razorpay", "Groq API"],
       "repo": "https://github.com/GowthamN-sp/Food-Booking-with-Voice-Assistant",
       "demo": "https://savora-food-nine.vercel.app/",
       "status": "Live Demo Available",
@@ -510,7 +510,7 @@
           "detail": "Ordering and authentication"
         },
         {
-          "name": "MySQL",
+          "name": "PostgreSQL",
           "detail": "Persist users, menus, carts and order workflows"
         },
         {
