@@ -484,6 +484,35 @@ h1 {
   font-size: 0.65rem;
   line-height: 1.7;
 }
+.homepage-achievement {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  padding: 16px 20px;
+  margin: -16px 0 24px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #ffffff03;
+}
+.homepage-achievement > div {
+  flex: 1 1 220px;
+}
+.homepage-achievement strong {
+  color: #d9d4e4;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+.homepage-achievement p {
+  margin: 5px 0 0;
+  color: var(--soft);
+  font-size: 0.76rem;
+  line-height: 1.65;
+}
+.homepage-achievement .text-link {
+  white-space: nowrap;
+}
 .contributions {
   position: relative;
   padding-left: 24px;
