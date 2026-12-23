@@ -30,6 +30,8 @@ export function bindProfile(data) {
   select('[download]').href = safeUrl(identity.resumeUrl);
   for (const link of document.querySelectorAll('a[href^="mailto:"]'))
     link.href = 'mailto:' + identity.publicEmail;
+  select('[data-email-compose]').href =
+    'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(identity.publicEmail);
   select('.address').textContent = identity.publicEmail;
   select('.phone').href = 'tel:' + identity.phoneUri;
   select('.phone').textContent = identity.phone;
