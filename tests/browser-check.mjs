@@ -688,6 +688,12 @@ try {
     (await evaluate('window.qaCopied')) === profile.identity.publicEmail,
   );
   check(
+    'email opens Gmail compose in a new tab with a native mail fallback',
+    await evaluate(
+      `(() => { const email = document.querySelector('[data-email-compose]'); const compose = new URL(email.href); return compose.origin === 'https://mail.google.com' && compose.searchParams.get('view') === 'cm' && compose.searchParams.get('fs') === '1' && compose.searchParams.get('to') === ${JSON.stringify(profile.identity.publicEmail)} && email.target === '_blank' && email.relList.contains('noopener') && email.relList.contains('noreferrer') && document.querySelector('.address').getAttribute('href') === ${JSON.stringify('mailto:' + profile.identity.publicEmail)}; })()`,
+    ),
+  );
+  check(
     'contact and résumé use profile values',
     (await evaluate("document.querySelector('.phone').getAttribute('href')")) ===
       'tel:' + profile.identity.phoneUri &&
