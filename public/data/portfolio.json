@@ -77,9 +77,11 @@
       "role": "AI Full Stack Developer",
       "period": "Jun 2026 – Present",
       "website": "https://bpai.in/",
+      "homepageContribution": "Designed the BPAI.in homepage and widget UI, including responsive layouts, logo and animations.",
       "description": "Building React frontend features and Python RESTful API workflows for an AI-powered customer operations platform.",
       "contributions": [
         "Helped reduce LLM calls by 50–60% in Brightpath’s workflow for rating support replies.",
+        "Designed the BPAI.in homepage and widget UI, including responsive layouts, logo and animations.",
         "Built React frontend features and Python RESTful API workflows connecting user-facing functionality with backend services.",
         "Developed Chatwoot CRM contact synchronization through third-party APIs, working with PostgreSQL and Docker.",
         "Implemented email conversation threading to associate inbound and outbound messages with the correct customer discussions."
@@ -453,10 +455,10 @@
       "challenge": "Making retrieval and response generation reliable when dependencies fail.",
       "image": {
         "src": "/assets/projects/codelens/overview.webp",
-        "alt": "CodeLens AI knowledge chat with document scope and grounded question suggestions",
-        "caption": "CodeLens AI knowledge chat with document scope and grounded question suggestions.",
-        "width": 1600,
-        "height": 773,
+        "alt": "Current CodeLens AI workspace with document scope, suggestions and source evidence panel",
+        "caption": "CodeLens AI’s redesigned workspace with the knowledge library, grounded question suggestions and source evidence panel.",
+        "width": 1363,
+        "height": 936,
         "sources": [
           {
             "src": "/assets/projects/codelens/overview-640.webp",
@@ -521,10 +523,10 @@
       "challenge": "Coordinating frontend, backend and payment flow across deployment environments.",
       "image": {
         "src": "/assets/projects/savora/overview.webp",
-        "alt": "Savora food ordering homepage with Echo voice assistant",
-        "caption": "Savora food ordering homepage with Echo voice assistant.",
-        "width": 1600,
-        "height": 774,
+        "alt": "Current Savora homepage with hands-free Echo controls, food imagery and menu navigation",
+        "caption": "Savora’s current homepage featuring the hands-free Echo assistant and redesigned food ordering experience.",
+        "width": 1348,
+        "height": 660,
         "sources": [
           {
             "src": "/assets/projects/savora/overview-640.webp",
