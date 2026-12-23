@@ -23,6 +23,7 @@ export function renderSections(data) {
     `<div class="job-heading"><span class="company-mark" aria-hidden="true">b<span>p</span></span><span class="job-current">CURRENT POSITION <i></i></span></div>
     <div class="row"><h3>${e(job.role)}</h3><span>${e(job.period)}</span></div><p class="sub">${e(job.company)}<br><span>${e(job.location)}</span></p>
     <div class="metric"><strong id="count" data-range="${job.metric.from},${job.metric.to}" data-suffix="%">${e(job.metric.value)}</strong><span>${e(job.metric.label)}<small>${e(job.metric.note)}</small></span></div>
+    ${job.homepageContribution ? `<div class="homepage-achievement"><div><strong>Homepage design</strong><p>${e(job.homepageContribution)}</p></div>${link(job.website, 'Visit BPAI.in ↗', 'text-link')}</div>` : ''}
     <div class="contributions">${job.details.map((c, i) => `<details class="contribution reveal"><summary><span class="contribution-icon">${icon(c.icon)}</span><span><span class="contribution-number">0${i + 1}</span><b>${e(c.title)}</b></span><span class="expand-sign" aria-hidden="true">+</span></summary><p>${e(c.text)}</p><div class="detail-body"><p>${e(c.detail)}</p></div></details>`).join('')}</div>${tags(job.stack)}`;
 
   // Page order is intentional; native scrolling and stable anchor IDs are preserved.
