@@ -9,8 +9,9 @@ const heading = (number, label, title, description, id = '') =>
 export function renderSections(data) {
   const about = data.about;
   document.querySelector('#about').innerHTML = `
-    <div class="editorial reveal"><div>${heading('01', 'THE DEVELOPER', about.heading, '', 'about-heading')}<div class="principles">${about.principles.map((p) => `<span>${e(p)}</span>`).join('')}</div></div>
-    <div class="about-copy"><p class="about-intro">${e(about.intro)}</p>${about.paragraphs.map((p) => `<p>${e(p)}</p>`).join('')}</div></div>
+    <div class="editorial reveal${data.identity.portrait ? ' editorial-with-portrait' : ''}"><div class="about-heading">${heading('01', 'THE DEVELOPER', about.heading, '', 'about-heading')}<div class="principles">${about.principles.map((p) => `<span>${e(p)}</span>`).join('')}</div></div>
+    <div class="about-copy"><p class="about-intro">${e(about.intro)}</p>${about.paragraphs.map((p) => `<p>${e(p)}</p>`).join('')}</div>
+    ${data.identity.portrait ? `<figure class="about-portrait"><img src="${e(safeUrl(data.identity.portrait))}" alt="Portrait of ${e(data.identity.name)}" width="880" height="1100" loading="lazy" decoding="async"></figure>` : ''}</div>
     <div class="highlights" aria-label="Professional highlights">${data.highlights
       .map((h, i) => {
         const count = h.source === 'projects' ? data.projects.length : h.number;
