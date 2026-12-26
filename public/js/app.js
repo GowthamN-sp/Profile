@@ -142,7 +142,7 @@ projects.forEach((p, i) => {
   article.style.setProperty('--c', p.color);
   article.style.setProperty('--tint', p.color + '21');
   article.innerHTML = `<div class="visual" aria-hidden="true">${cover(p, i)}<div class="simulation"></div></div>
- <div class="blurb"><div class="project-card-top"><span class="project-status">${escapeHtml(p.status)}</span><span class="project-number">0${i + 1}</span></div><h3><button aria-haspopup="dialog" aria-label="View ${escapeHtml(p.name)} details">${escapeHtml(p.name)}<b aria-hidden="true">+</b></button></h3><p>${escapeHtml(p.short)}</p>
+ <div class="blurb"><div class="project-card-top"><span class="project-status">${escapeHtml(p.status)}</span><span class="project-number">0${i + 1}</span></div><h3><button aria-haspopup="dialog" aria-label="View ${escapeHtml(p.name)} details">${escapeHtml(p.name)}<b aria-hidden="true">+</b></button></h3><p>${escapeHtml(p.short)}</p>${p.evidence ? `<p class="card-evidence">${escapeHtml(p.evidence.summary)}</p>` : ''}
  <div class="lower"><div class="meta">${p.stack.slice(0, 3).map(escapeHtml).join(' &nbsp;·&nbsp; ')}</div>
  <div class="quick">${p.demo ? '<a target="_blank" rel="noopener" href="' + escapeHtml(p.demo) + '">' + icon('play') + 'Live demo</a>' : ''}<a target="_blank" rel="noopener" href="${escapeHtml(p.repo)}">${icon('github')}GitHub</a></div></div><div class="card-cta"><span aria-hidden="true">View details ↗</span><button class="preview-toggle" aria-pressed="false" aria-label="Toggle ${escapeHtml(p.name)} simulated preview">Preview <span aria-hidden="true">▷</span></button></div></div>`;
   article.querySelector('button').onclick = () => openProject(i, article);
