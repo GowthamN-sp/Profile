@@ -676,6 +676,20 @@ try {
               "&&document.querySelector('dialog').scrollWidth<=document.querySelector('dialog').clientWidth+1",
           ),
         );
+        if (item.evidence) {
+          check(
+            width +
+              'px ' +
+              item.name +
+              ' immutable test evidence link stays distinct from source link',
+            await evaluate(
+              "document.querySelector('dialog .project-verification a').href===" +
+                JSON.stringify(item.evidence.url) +
+                "&&document.querySelector('dialog .actions a:last-child').href===" +
+                JSON.stringify(item.repo),
+            ),
+          );
+        }
         if (item.image) {
           await click('.tabs button:last-child');
           await until('document.querySelector(".gallery img")?.naturalWidth>0');
