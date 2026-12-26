@@ -119,7 +119,7 @@ test('VisionControl uses verified data, fallback art, ordering and related skill
   const item = data.projects.find((project) => project.id === 'visioncontrol');
   assert.deepEqual(
     data.projects.map((project) => project.id),
-    ['devpilot', 'codelens', 'savora', 'visioncontrol', 'chatu'],
+    ['devpilot', 'codelens', 'savora', 'visioncontrol', 'tinycache'],
   );
   assert.equal(item.demo, '');
   assert.equal(item.image, undefined);
