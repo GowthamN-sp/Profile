@@ -370,6 +370,49 @@ try {
   );
   await pause(1250);
   await screenshot('desktop-home');
+  await evaluate("document.getElementById('experience').scrollIntoView({behavior:'instant'})");
+  await pause(400);
+  check(
+    'three Brightpath achievements are readable with all accordions closed',
+    await evaluate(
+      `[...document.querySelectorAll('.contribution')].every(el=>!el.open) && [...document.querySelectorAll('.contribution-summary-text')].length===3 && [...document.querySelectorAll('.contribution-summary-text')].every(el=>el.getBoundingClientRect().height>0) && /FastAPI/.test(document.querySelector('.contribution:nth-child(2) summary').textContent) && /Chatwoot/.test(document.querySelector('.contribution:nth-child(3) summary').textContent) && /email conversation threading/i.test(document.querySelector('.contribution:nth-child(4) summary').textContent)`,
+    ),
+  );
+  await click('.contribution:nth-child(2) summary');
+  check(
+    'backend accordion still expands for additional detail',
+    await evaluate(
+      "document.querySelector('.contribution:nth-child(2)').open && document.querySelector('.contribution:nth-child(2) .detail-body').getBoundingClientRect().height>0",
+    ),
+  );
+  await click('.contribution:nth-child(2) summary');
+  check(
+    'Brightpath LLM mechanism is visible without requiring an accordion',
+    await evaluate(
+      "document.querySelector('.metric').textContent.includes('conversation-context evaluation') && document.querySelector('.metric').textContent.includes('relevant context')",
+    ),
+  );
+  await evaluate("document.getElementById('projects').scrollIntoView({behavior:'instant'})");
+  await pause(500);
+  check(
+    'project card links are visible without hover and keep technology metadata visible',
+    await evaluate(
+      `[...document.querySelectorAll('.cards .card')].every(card=>{const quick=card.querySelector('.quick'),meta=card.querySelector('.meta'); return quick.querySelectorAll('a').length>=1 && getComputedStyle(quick).opacity==='1' && getComputedStyle(quick).pointerEvents!=='none' && getComputedStyle(meta).opacity==='1' && [...quick.querySelectorAll('a')].every(a=>a.getBoundingClientRect().height>0 && a.tabIndex===0);})`,
+    ),
+  );
+  check(
+    'only projects with public demos expose live demo links',
+    await evaluate(
+      `[...document.querySelectorAll('.cards .card')].map(el=>[...el.querySelectorAll('.quick a')].map(a=>a.textContent.trim())).every((links,i)=>links.includes('GitHub') && (links.includes('Live demo') === (i<3)))`,
+    ),
+  );
+  check(
+    'test evidence is visible on exactly the three reviewed project cards',
+    await evaluate(
+      "document.querySelectorAll('.card-evidence').length===3 && [...document.querySelectorAll('.card-evidence')].every(el=>el.textContent.includes('test'))",
+    ),
+  );
+  await evaluate('window.scrollTo(0,0)');
   await evaluate('window.qaLauncher=document.querySelector("#chat-launcher")');
   await click('#chat-launcher');
   check(

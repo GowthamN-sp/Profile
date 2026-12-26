@@ -7,6 +7,7 @@ import { profile, ask, requestIp } from '../server/service.mjs';
 import { joinMetadata } from '../public/js/utils/metadata.js';
 import { contact, project, projectCard } from '../public/js/views.js';
 import { localAnswer } from '../public/js/core.js';
+import { projectDetails } from '../public/js/features/sections.js';
 
 test('public project statuses are concise and QA audit notes stay out of project presentation', async () => {
   const data = await profile();
@@ -151,4 +152,28 @@ test('TinyCache has grounded local-only case study and repository link', async (
   assert.doesNotMatch(project(data, item.id), />Live demo</);
   assert.ok(data.skills.find((skill) => skill.name === 'Python').projects.includes(item.id));
   assert.ok(!data.projects.some((entry) => entry.id === 'chatu'));
+});
+
+test('recruiter highlights and project test evidence remain grounded in the profile', async () => {
+  const data = await profile();
+  const job = data.career[0];
+  assert.deepEqual(
+    job.details.filter((item) => item.showText).map((item) => item.title),
+    ['Backend engineering', 'Third-party integrations', 'Communication workflows'],
+  );
+  assert.match(job.metric.note, /conversation-context evaluation/);
+  assert.match(job.metric.note, /relevant context/);
+  assert.match(job.contributions[0], /50–60%/);
+  const evidence = data.projects.filter((item) => item.evidence);
+  assert.deepEqual(
+    evidence.map((item) => item.id),
+    ['devpilot', 'codelens', 'tinycache'],
+  );
+  for (const item of evidence) {
+    const html = projectDetails(item);
+    assert.ok(html.includes('Test evidence'));
+    assert.ok(html.includes(item.evidence.url));
+    assert.ok(html.includes(item.evidence.detail));
+  }
+  assert.equal(data.projects.find((item) => item.id === 'tinycache').demo, '');
 });

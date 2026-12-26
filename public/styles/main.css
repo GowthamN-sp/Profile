@@ -1193,14 +1193,11 @@ h1 {
     transform 0.4s var(--ease);
 }
 .quick {
-  gap: 20px;
-  opacity: 0;
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  transform: translateY(12px);
+  gap: 12px;
+  flex-wrap: wrap;
+  position: relative;
   z-index: 4;
-  pointer-events: none;
+  margin-top: 10px;
 }
 .quick a {
   gap: 6px;
@@ -1212,15 +1209,6 @@ h1 {
 .quick svg {
   width: 15px;
   height: 15px;
-}
-.card:is(:hover, :focus-within) .quick {
-  opacity: 1;
-  pointer-events: auto;
-  transform: none;
-}
-.card:is(:hover, :focus-within) .meta {
-  opacity: 0;
-  transform: translateY(-7px);
 }
 .cards.list {
   grid-template-columns: 1fr;
