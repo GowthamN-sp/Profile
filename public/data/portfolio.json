@@ -144,13 +144,13 @@
       "name": "Python",
       "group": "Backend",
       "description": "Backend services, scripting and application logic.",
-      "projects": ["devpilot", "codelens", "savora", "visioncontrol"]
+      "projects": ["devpilot", "codelens", "savora", "visioncontrol", "tinycache"]
     },
     {
       "name": "FastAPI",
       "group": "Backend",
       "description": "REST APIs and asynchronous service design.",
-      "projects": ["devpilot", "codelens", "chatu"]
+      "projects": ["devpilot", "codelens"]
     },
     {
       "name": "Django",
@@ -162,13 +162,13 @@
       "name": "React",
       "group": "Frontend",
       "description": "Interactive web interfaces and application state.",
-      "projects": ["devpilot", "codelens", "savora", "chatu"]
+      "projects": ["devpilot", "codelens", "savora"]
     },
     {
       "name": "PostgreSQL",
       "group": "Data",
       "description": "Relational data models and persistence.",
-      "projects": ["devpilot", "chatu", "savora", "codelens"]
+      "projects": ["devpilot", "savora", "codelens"]
     },
     {
       "name": "Redis",
@@ -180,7 +180,7 @@
       "name": "Docker",
       "group": "Infrastructure",
       "description": "Containerized local development and service isolation.",
-      "projects": ["devpilot"]
+      "projects": ["devpilot", "tinycache"]
     },
     {
       "name": "Generative AI",
@@ -198,7 +198,7 @@
       "name": "WebSockets",
       "group": "Backend",
       "description": "Real-time messaging architecture.",
-      "projects": ["chatu"]
+      "projects": []
     },
     {
       "name": "ChromaDB",
@@ -276,7 +276,7 @@
       "name": "JavaScript",
       "group": "Frontend",
       "description": "Interactive browser interfaces and native modules.",
-      "projects": []
+      "projects": ["tinycache"]
     },
     {
       "name": "TypeScript",
@@ -288,13 +288,13 @@
       "name": "HTML",
       "group": "Frontend",
       "description": "Semantic document structure and accessible interfaces.",
-      "projects": []
+      "projects": ["tinycache"]
     },
     {
       "name": "CSS",
       "group": "Frontend",
       "description": "Responsive layouts, design systems and restrained motion.",
-      "projects": []
+      "projects": ["tinycache"]
     },
     {
       "name": "Vite",
@@ -669,43 +669,67 @@
       }
     },
     {
-      "id": "chatu",
-      "name": "ChatU",
-      "category": "Real-time systems",
-      "tagline": "Real-time messaging application",
-      "description": "ChatU is a real-time chat project exploring private conversations, presence, and message status.",
-      "problem": "Messaging applications need reliable and responsive communication.",
-      "solution": "A React interface backed by FastAPI and WebSocket communication.",
-      "stack": ["React", "FastAPI", "WebSockets", "PostgreSQL"],
-      "repo": "https://github.com/GowthamN-sp/ChatU",
+      "id": "tinycache",
+      "name": "TinyCache",
+      "category": "Developer infrastructure",
+      "tagline": "Python in-memory key-value store",
+      "description": "TinyCache is a Redis-inspired, standard-library Python cache with an asynchronous TCP server, a Python client, a command-line console and a local dashboard for monitoring live keys.",
+      "problem": "Applications need fast temporary state, predictable expiration and safe concurrent updates without relying on a database for every operation.",
+      "solution": "A shared in-memory store uses per-key TTLs, least recently used eviction and atomic commands; TCP clients and a browser dashboard observe the same cache state.",
+      "stack": ["Python", "asyncio", "TCP", "JavaScript", "Docker", "unittest"],
+      "repo": "https://github.com/GowthamN-sp/TinyCache",
       "demo": "",
-      "status": "In Development",
+      "status": "Local Application",
+      "highlighted": false,
       "features": [
-        "Real-time messaging design",
-        "Presence and typing design",
-        "Conversation management"
+        "Per-key TTL and automatic expiration",
+        "LRU eviction with bounded key capacity",
+        "Atomic INCR and DECR commands",
+        "Async TCP server, Python client and CLI",
+        "Local dashboard with key explorer, command console and hit/miss metrics",
+        "Optional JSON snapshots and Docker Compose setup"
       ],
       "architecture": [
         {
-          "name": "React UI",
-          "detail": "Chat interface"
+          "name": "TCP clients",
+          "detail": "CLI and Python SDK send newline-delimited JSON commands over TCP."
         },
         {
-          "name": "FastAPI",
-          "detail": "REST and WebSocket endpoints"
+          "name": "Asyncio server",
+          "detail": "Handles multiple connections and executes each command atomically on its event loop."
         },
         {
-          "name": "PostgreSQL",
-          "detail": "Persistent conversation data"
+          "name": "Command handler",
+          "detail": "Validates commands and dispatches key operations."
+        },
+        {
+          "name": "In-memory store",
+          "detail": "Ordered dictionary, TTL deadlines and usage-based eviction."
+        },
+        {
+          "name": "HTTP dashboard",
+          "detail": "Shows shared key state, expiration countdowns, activity and cache metrics."
+        },
+        {
+          "name": "JSON snapshots",
+          "detail": "Optional persistence restores live values and expiration deadlines."
         }
       ],
-      "challenge": "Handling real-time connections and message state.",
-      "highlighted": false,
+      "challenge": "Preserving atomic counter updates and accurate TTL/LRU behavior across clients without letting dashboard polling distort usage order or hit-rate metrics.",
+      "limitations": [
+        "Designed for trusted local use; no authentication or TLS.",
+        "Uses its own TCP protocol; not compatible with redis-cli.",
+        "Snapshots can lose writes since the last save; large scans and snapshot writes can delay other clients."
+      ],
+      "sources": [
+        "https://github.com/GowthamN-sp/TinyCache/blob/main/README.md",
+        "https://github.com/GowthamN-sp/TinyCache/blob/main/ARCHITECTURE.md"
+      ],
       "showcase": {
-        "short": "Send messages with typing indicators and read receipts.",
-        "category": "Real-time messaging",
-        "decision": "FastAPI handles the WebSocket connection for live events. PostgreSQL stores conversation history so the interface can reload older messages.",
-        "icon": "M21 11a9 8 0 0 1-9 8l-3-.4L4 21l1-5a9 8 0 1 1 16-5M8 10h8M8 14h4",
+        "short": "Inspect expiring keys, LRU eviction and cache metrics in a local dashboard.",
+        "category": "Cache & backend systems",
+        "decision": "Commands execute atomically on one event loop. An ordered dictionary tracks recency, while expiration is checked before evicting live keys; dashboard reads do not change usage order.",
+        "icon": "M4 6l8-3 8 3-8 3-8-3M4 10l8 3 8-3M4 14l8 3 8-3M4 18l8 3 8-3",
         "color": "#f58dce"
       }
     }
@@ -902,14 +926,14 @@
       "outcome": "The backend verifies signatures before updating payment status; payments remain in test mode."
     },
     {
-      "id": "message-delivery",
-      "title": "Real-time message delivery",
-      "topic": "REAL-TIME SYSTEMS",
-      "project": "chatu",
-      "problem": "Conversations need immediate delivery and persistent history.",
-      "approach": "Use WebSockets for live events and a database for conversation history.",
-      "implementation": "The documented design connects React to FastAPI WebSockets with PostgreSQL-backed conversation persistence.",
-      "outcome": "ChatU explores live delivery, typing indicators and read receipts. The project remains in development."
+      "id": "cache-consistency",
+      "title": "Atomic updates and cache eviction",
+      "topic": "BACKEND SYSTEMS",
+      "project": "tinycache",
+      "problem": "Concurrent clients and expired keys can lead to incorrect counters or eviction decisions.",
+      "approach": "Execute commands atomically and track key expiration and recency separately from dashboard inspection.",
+      "implementation": "Asyncio serves concurrent clients; the ordered dictionary tracks usage for LRU eviction, checks TTL and supports snapshots. The local dashboard observes shared state without altering usage order.",
+      "outcome": "Multiple clients can update counters while key expiry, eviction and cache activity remain observable."
     },
     {
       "id": "gesture-reliability",
