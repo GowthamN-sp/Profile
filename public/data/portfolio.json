@@ -18,7 +18,7 @@
     },
     "phone": "+91 9036903971",
     "phoneUri": "+919036903971",
-    "summary": "I build Python APIs and AI-powered customer operations tools. At Brightpath, I helped reduce LLM calls by 50–60% in our reply-rating workflow."
+    "summary": "I build Python APIs and AI-powered customer operations tools. At Brightpath, I shifted reply rating to conversation-context evaluation, helping reduce LLM calls by 50–60%."
   },
   "education": [
     {
@@ -80,7 +80,7 @@
       "homepageContribution": "Designed the BPAI.in homepage and widget UI, including responsive layouts, logo and animations.",
       "description": "Building React frontend features and Python RESTful API workflows for an AI-powered customer operations platform.",
       "contributions": [
-        "Helped reduce LLM calls by 50–60% in Brightpath’s workflow for rating support replies.",
+        "Shifted Brightpath’s reply-rating workflow from message-based to conversation-context evaluation, sending only relevant context to the LLM and helping reduce model calls by 50–60%.",
         "Designed the BPAI.in homepage and widget UI, including responsive layouts, logo and animations.",
         "Built React frontend features and Python RESTful API workflows connecting user-facing functionality with backend services.",
         "Developed Chatwoot CRM contact synchronization through third-party APIs, working with PostgreSQL and Docker.",
@@ -103,32 +103,35 @@
         "from": 50,
         "to": 60,
         "label": "Fewer LLM calls in Brightpath’s reply-rating workflow.",
-        "note": "Contributed to optimizing how customer support replies are rated."
+        "note": "Changed message-based reply rating to conversation-context evaluation and sent only relevant context to the LLM."
       },
       "details": [
         {
           "title": "AI optimization",
           "icon": "sparkle",
-          "text": "Helped reduce LLM calls by 50–60% in Brightpath’s workflow for rating support replies.",
-          "detail": "Contributed to reducing unnecessary model calls in the reply-rating workflow. The 50–60% figure refers specifically to that workflow."
+          "text": "Shifted reply rating from individual messages to conversation-context evaluation.",
+          "detail": "Sent only the context necessary to evaluate support replies, helping reduce LLM calls by 50–60% in this specific workflow."
         },
         {
           "title": "Backend engineering",
           "icon": "layers",
           "text": "Built FastAPI endpoints and Python REST API workflows supporting customer operations.",
-          "detail": "Connected customer-facing functionality to Python backend services and data workflows."
+          "detail": "Connected customer-facing functionality to Python backend services and data workflows.",
+          "showText": true
         },
         {
           "title": "Third-party integrations",
           "icon": "layers",
           "text": "Developed Chatwoot CRM contact synchronization and integrated external APIs.",
-          "detail": "Worked with third-party contact data, PostgreSQL and Docker as part of the customer operations platform."
+          "detail": "Worked with third-party contact data, PostgreSQL and Docker as part of the customer operations platform.",
+          "showText": true
         },
         {
           "title": "Communication workflows",
           "icon": "book",
           "text": "Implemented email conversation threading to preserve customer discussion context.",
-          "detail": "Associated inbound and outbound messages with the correct customer conversations."
+          "detail": "Associated inbound and outbound messages with the correct customer conversations.",
+          "showText": true
         },
         {
           "title": "Frontend development",
@@ -409,6 +412,12 @@
         "decision": "A failed email must not erase an incident. The database records pending notifications with the incident, then a separate worker handles delivery.",
         "icon": "M2 13h4l4-10 4 18 3-11 2 3h3",
         "color": "#9584ff"
+      },
+      "evidence": {
+        "summary": "74 backend tests passed",
+        "detail": "On 26 Dec 2026, all 74 backend tests passed on the deployed branch, including service monitoring, incident processing, notification reliability and request-security checks.",
+        "url": "https://github.com/GowthamN-sp/DevPilot/tree/7ee64f373c4c5f443342cff215f0a2ccc8346970/backend/tests",
+        "label": "View backend test suite"
       }
     },
     {
@@ -481,6 +490,12 @@
         "decision": "I separated retrieval from generation so I could check which passages matched a question before evaluating the response.",
         "icon": "M7 6l-5 6 5 6M17 6l5 6-5 6M14 3l-4 18",
         "color": "#64bdff"
+      },
+      "evidence": {
+        "summary": "85 backend + 11 frontend tests passed",
+        "detail": "Documented on 20 Dec 2026 and independently rerun on 26 Dec 2026: 85 backend and 11 frontend tests passed, alongside lint and production build checks.",
+        "url": "https://github.com/GowthamN-sp/CodeLens-AI/blob/705025bfd4452d727b5209926af8105f409dce6c/DEPLOYMENT_READINESS.md#current-verification--2026-12-20",
+        "label": "View documented verification"
       }
     },
     {
@@ -731,6 +746,12 @@
         "decision": "Commands execute atomically on one event loop. An ordered dictionary tracks recency, while expiration is checked before evicting live keys; dashboard reads do not change usage order.",
         "icon": "M4 6l8-3 8 3-8 3-8-3M4 10l8 3 8-3M4 14l8 3 8-3M4 18l8 3 8-3",
         "color": "#f58dce"
+      },
+      "evidence": {
+        "summary": "20 tests passed",
+        "detail": "On 26 Dec 2026, 20 standard-library unit and integration tests passed, covering TTL expiry, LRU eviction, concurrent increments, snapshot recovery, shared dashboard/TCP state and input validation.",
+        "url": "https://github.com/GowthamN-sp/TinyCache/tree/8c6bd7ca31e53cbfe9b56f9ae8f58ae001495ea9/tests",
+        "label": "View test suite"
       }
     }
   ],
@@ -890,10 +911,10 @@
       "title": "Reducing unnecessary LLM calls",
       "topic": "AI OPTIMIZATION",
       "project": "brightpath",
-      "problem": "Repeated model calls add cost to the support reply-rating workflow.",
-      "approach": "Focus optimization on the workflow that evaluates customer support replies.",
-      "implementation": "Contributed to the reply-rating workflow at Brightpath. Internal implementation details are not published.",
-      "outcome": "Helped reduce LLM calls by 50–60% in this workflow."
+      "problem": "Message-based evaluation created repeated LLM calls in the support reply-rating workflow.",
+      "approach": "Evaluate replies using relevant conversation context instead of rating individual messages in isolation.",
+      "implementation": "Changed the rating workflow to send only the conversation context necessary for evaluation to the LLM.",
+      "outcome": "Helped reduce LLM calls by 50–60% in Brightpath’s reply-rating workflow."
     },
     {
       "id": "incident-notifications",
