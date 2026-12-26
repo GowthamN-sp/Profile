@@ -2,7 +2,7 @@ import { escapeHtml } from '../core.js';
 
 export function createPreviews(projects) {
   function previewIndex(p) {
-    return ['devpilot', 'codelens', 'savora', 'visioncontrol', 'chatu'].indexOf(p.id);
+    return ['devpilot', 'codelens', 'savora', 'visioncontrol', 'tinycache'].indexOf(p.id);
   }
 
   const icon = (id) => '<svg aria-hidden="true"><use href="#' + id + '"/></svg>';
@@ -13,7 +13,7 @@ export function createPreviews(projects) {
     'A sample answer is grounded in an indexed document.',
     'One margherita pizza added to the cart by voice.',
     'Index fingertip draws a stroke on the virtual canvas.',
-    'Two users exchange messages and confirm delivery.',
+    'A sample cache key expires and a read changes from hit to miss.',
   ];
   function dashboard(key) {
     const curve =
@@ -56,7 +56,7 @@ export function createPreviews(projects) {
           '',
         )}<path d="M74 66 98 63 119 69 136 81"/><path class="pinch-line" d="M26 48L69 4" stroke-dasharray="3 4"/></g><path d="M197 20v120" stroke="#ffffff26"/><path class="trace" pathLength="1" stroke-width="4" d="M228 112C290 -15 322 18 282 80S338 145 363 48"/><circle class="tracked-cursor" cx="0" cy="0" r="5" fill="currentColor"/></svg><div>21 landmarks · index tracked <span>Air Canvas</span></div></div>`;
     }
-    return '<div class="messages"><div class="sampletitle">Design team <span class="ok">● Online</span></div><span class="msg">Is the new build ready?</span><span class="msg query">Just pushed it! &nbsp;✓✓</span><span class="typing">● ● ●</span><span class="msg received">Looks great on mobile.</span></div>';
+    return '<div class="messages"><div class="sampletitle">Cache explorer <span class="ok">● Local</span></div><span class="msg">SETEX presence:42 30 online</span><span class="msg query">TTL: 30s · 1 live key</span><span class="msg received">GET presence:42 → online · HIT</span><span class="msg cache-activity">Expiry timer running</span></div>';
   }
   function windowUI(i, scope, renderScreen = true) {
     const p = projects[i];

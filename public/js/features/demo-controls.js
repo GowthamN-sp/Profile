@@ -5,7 +5,7 @@ export function bindDemoControls(id, gallery, host) {
     codelens: ['Ask sample question', 'Replay indexing'],
     savora: ['Add a sample item', 'Confirm sample order'],
     visioncontrol: ['Show pinch gesture', 'Return to drawing'],
-    chatu: ['Send sample message', 'Reset conversation'],
+    tinycache: ['Expire sample key', 'Reset sample cache'],
   };
   host.replaceChildren();
   const button = document.createElement('button');
@@ -59,14 +59,19 @@ export function bindDemoControls(id, gallery, host) {
       status.textContent = active
         ? 'Simulated pinch click · camera remains off'
         : 'Drawing mode · camera remains off';
-    } else if (id === 'chatu') {
+    } else if (id === 'tinycache') {
+      gallery.querySelector('.query').textContent = active
+        ? 'TTL: expired · 0 live keys'
+        : 'TTL: 30s · 1 live key';
       gallery.querySelector('.received').textContent = active
-        ? 'Your sample message arrived. ✓✓'
-        : 'Looks great on mobile.';
-      gallery.querySelector('.received').classList.toggle('delivered', active);
+        ? 'GET presence:42 → nil · MISS'
+        : 'GET presence:42 → online · HIT';
+      gallery.querySelector('.cache-activity').textContent = active
+        ? 'Expired key removed'
+        : 'Expiry timer running';
       status.textContent = active
-        ? 'Sample message delivered · read receipt received'
-        : 'Sample conversation reset';
+        ? 'Sample key expired · cache miss'
+        : 'Sample key restored · cache hit';
     }
   };
   host.append(button, status);

@@ -15,7 +15,7 @@ test('public project statuses are concise and QA audit notes stay out of project
     'Live Demo Available',
     'Live Demo Available',
     'Desktop Application',
-    'In Development',
+    'Local Application',
   ];
   assert.deepEqual(
     data.projects.map((item) => item.status),
@@ -138,4 +138,17 @@ test('provider rate limits, timeout signals and malformed responses fall back ho
     if (oldModel === undefined) delete process.env.GROQ_MODEL;
     else process.env.GROQ_MODEL = oldModel;
   }
+});
+
+test('TinyCache has grounded local-only case study and repository link', async () => {
+  const data = await profile();
+  const item = data.projects.find((entry) => entry.id === 'tinycache');
+  assert.ok(item);
+  assert.equal(item.demo, '');
+  assert.equal(item.repo, 'https://github.com/GowthamN-sp/TinyCache');
+  assert.ok(item.limitations.some((limit) => /no authentication or TLS/i.test(limit)));
+  assert.match(project(data, item.id), /LRU/);
+  assert.doesNotMatch(project(data, item.id), />Live demo</);
+  assert.ok(data.skills.find((skill) => skill.name === 'Python').projects.includes(item.id));
+  assert.ok(!data.projects.some((entry) => entry.id === 'chatu'));
 });
