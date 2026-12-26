@@ -1,6 +1,6 @@
 # Gowtham N. | Portfolio
 
-A portfolio for a Python Backend & AI Full Stack Developer in Bengaluru. It covers education, professional experience, and engineering case studies for DevPilot, CodeLens-AI, Savora, VisionControl AI, and ChatU.
+A portfolio for a Python Backend & AI Full Stack Developer in Bengaluru. It covers education, professional experience, and engineering case studies for DevPilot, CodeLens-AI, Savora, VisionControl AI, and TinyCache.
 
 ## What you can explore
 
