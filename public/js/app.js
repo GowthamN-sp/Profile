@@ -194,7 +194,7 @@ function openProject(i, source) {
   $('dialog .white').hidden = !p.demo;
   if (p.demo) $('dialog .white').href = p.demo;
   else $('dialog .white').href = '#projects';
-  $('dialog a:last-child').href = p.repo;
+  $('dialog .actions a:last-child').href = p.repo;
   const gallery = $('.gallery');
   const views = [['Animation', windowUI(i, 'modal')]];
   if (p.image?.src)
