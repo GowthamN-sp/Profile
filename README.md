@@ -1,18 +1,34 @@
 # Gowtham N. | Portfolio
 
-A portfolio for a Python Backend & AI Full Stack Developer in Bengaluru. It covers education, professional experience, and engineering case studies for DevPilot, CodeLens-AI, Savora, VisionControl AI, and TinyCache.
+**Python Backend & AI Full Stack Developer** · Bengaluru, India
 
-## What you can explore
+A portfolio showcasing my experience, education and engineering work, from Python APIs to AI-powered products. Explore project case studies, technical decisions and the tools behind them.
 
-- The homepage rotates through three featured previews. Hover or focus to pause, or use the carousel controls.
-- Five project cards open detailed views with problems, solutions, features, architecture, screenshots and source links. Miniature application previews are clearly labeled simulations; touch users can toggle them with the Preview button.
-- About, professional highlights, a contribution timeline, engineering insights, interactive technologies, developer activity, education and contact share one continuous scrolling page.
-- Use **Ctrl+K / Cmd+K** to search sections and projects. Escape closes the palette and project dialogs; focus and page position are restored.
-- Ambient lighting, particles, counters, hover reflections and scroll reveals respect reduced motion. Off-screen previews and hidden-tab animations pause.
-- Public GitHub and LeetCode activity loads as its section approaches the viewport. If a source is unavailable, the panel links to the profile and offers a retry.
-- Ask Me uses the existing streaming API. Without provider credentials, the assistant answers from the portfolio data.
+[Live portfolio](https://gowtham-n-portfolio.vercel.app/) · [Selected work](https://gowtham-n-portfolio.vercel.app/#projects) · [Contact](https://gowtham-n-portfolio.vercel.app/#contact) · [GitHub](https://github.com/GowthamN-sp)
 
-The source uses native JavaScript modules and CSS, with small Node.js API handlers. The existing esbuild dependency bundles and minifies the production JavaScript and stylesheets.
+## Selected work
+
+| Project | Focus |
+| --- | --- |
+| DevPilot | API performance, incident and release monitoring. |
+| CodeLens-AI | Document questions and answers with source passages. |
+| Savora | Voice-powered food search and checkout. |
+| VisionControl AI | Hand-gesture cursor control and virtual drawing. |
+| TinyCache | A local cache explorer for expiry, LRU eviction and metrics. |
+
+Explore the case studies for architecture, features and source links. Available demos are linked on the site; interactive card previews are simulations, not live production data.
+
+## Portfolio features
+
+- Browse experience, engineering notes, skills, education, developer activity and contact details.
+- Search sections and projects with **Ctrl+K / Cmd+K**; Escape closes the palette and project dialogs.
+- Responsive navigation and motion respect reduced-motion preferences; off-screen and hidden-tab animations pause.
+- GitHub and LeetCode activity loads near the viewport, with profile links and retry options if a source is unavailable.
+- Ask Me uses the streaming API and falls back to portfolio data when provider credentials are not configured.
+
+## Built with
+
+The site uses native JavaScript modules, HTML and CSS, with Node.js API handlers. esbuild bundles the production assets; Vercel hosts the site and functions. npm scripts run unit and browser checks.
 
 ## Run locally
 
