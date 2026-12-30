@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { access } from 'node:fs/promises';
+import { access, readFile } from 'node:fs/promises';
 import { isPublicAddress, publicEndpointJson } from '../server/public-endpoint.mjs';
 import { resumePdf } from '../server/resume.mjs';
 import { profile, ask, requestIp } from '../server/service.mjs';
@@ -176,4 +176,20 @@ test('recruiter highlights and project test evidence remain grounded in the prof
     assert.ok(html.includes(item.evidence.detail));
   }
   assert.equal(data.projects.find((item) => item.id === 'tinycache').demo, '');
+});
+
+test('canonical and legacy résumé downloads contain the same linked PDF', async () => {
+  const data = await profile();
+  const primary = await readFile(new URL('../public' + data.identity.resumeUrl, import.meta.url));
+  const alias = await readFile(
+    new URL('../public/assets/documents/gowtham-n-resume.pdf', import.meta.url),
+  );
+  assert.deepEqual(alias, primary);
+  for (const item of data.projects.filter(({ id }) =>
+    ['devpilot', 'codelens', 'savora'].includes(id),
+  )) {
+    assert.ok(primary.includes(item.repo));
+    assert.ok(primary.includes(item.demo));
+  }
+  assert.ok(primary.includes('https://gowtham-n-portfolio.vercel.app/'));
 });

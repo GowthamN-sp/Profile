@@ -1,8 +1,6 @@
 import { gzipSync } from 'node:zlib';
-import { resumePdf } from './resume.mjs';
-import { profile } from './service.mjs';
 import http from 'node:http';
-import { readFile, stat, mkdir, writeFile } from 'node:fs/promises';
+import { readFile, stat, copyFile } from 'node:fs/promises';
 import { resolve, extname, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { handle, json } from './service.mjs';
@@ -11,10 +9,10 @@ try {
 } catch (e) {
   if (e.code !== 'ENOENT') throw e;
 }
-await mkdir(new URL('../public/assets/documents/', import.meta.url), { recursive: true });
-await writeFile(
+// Serve the same reviewed résumé at the canonical and legacy download URLs.
+await copyFile(
+  new URL('../public/assets/documents/Gowtham-N.pdf', import.meta.url),
   new URL('../public/assets/documents/gowtham-n-resume.pdf', import.meta.url),
-  resumePdf(await profile()),
 );
 const servingBuild = process.env.SERVE_BUILD === '1';
 const root = fileURLToPath(new URL(servingBuild ? '../dist/' : '../public/', import.meta.url));

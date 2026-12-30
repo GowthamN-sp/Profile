@@ -1,110 +1,171 @@
 %PDF-1.4
+%“Œ‹ž ReportLab Generated PDF document (opensource)
 1 0 obj
-<< /Type /Catalog /Pages 2 0 R >>
+<<
+/F1 2 0 R /F2 3 0 R
+>>
 endobj
 2 0 obj
-<< /Type /Pages /Count 2 /Kids [6 0 R 8 0 R] >>
+<<
+/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+>>
 endobj
 3 0 obj
-<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+<<
+/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+>>
 endobj
 4 0 obj
-<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+<<
+/A <<
+/S /URI /Type /Action /URI (mailto:gowthamnvngowda@gmail.com)
+>> /Border [ 0 0 0 ] /Rect [ 307.8168 762.0898 435.4908 772.8898 ] /Subtype /Link /Type /Annot
+>>
 endobj
 5 0 obj
-<< /Length 3370 >>
-stream
-BT /F2 25 Tf 0.12 0.13 0.12 rg 50 790 Td (Gowtham N.) Tj ET
-BT /F1 12 Tf 0.12 0.13 0.12 rg 50 756 Td (Python Backend & AI Full Stack Developer) Tj ET
-BT /F1 10 Tf 0.12 0.13 0.12 rg 50 735 Td (Bengaluru, Karnataka, India) Tj ET
-BT /F1 10 Tf 0.12 0.13 0.12 rg 50 716 Td (gowthamnvngowda@gmail.com | +91 9036903971) Tj ET
-BT /F1 10 Tf 0.12 0.13 0.12 rg 50 697 Td (Python Backend and Full Stack Developer with professional experience since June 2026) Tj ET
-BT /F1 10 Tf 0.12 0.13 0.12 rg 50 683 Td (building RESTful APIs with FastAPI and Django, React interfaces and PostgreSQL-backed) Tj ET
-BT /F1 10 Tf 0.12 0.13 0.12 rg 50 669 Td (customer operations workflows. I build integrations and AI applications using) Tj ET
-BT /F1 10 Tf 0.12 0.13 0.12 rg 50 655 Td (retrieval-augmented generation, vector embeddings and semantic search.) Tj ET
-BT /F2 14 Tf 0.12 0.13 0.12 rg 50 626 Td (Education & training) Tj ET
-BT /F2 11 Tf 0.12 0.13 0.12 rg 50 603 Td (Computer Science & Engineering) Tj ET
-BT /F1 10 Tf 0.12 0.13 0.12 rg 50 583 Td (SDM Institute of Technology, Ujire | 2022 - 2026 | 8.67 CGPA / 10) Tj ET
-BT /F2 11 Tf 0.12 0.13 0.12 rg 50 564 Td (PCMB) Tj ET
-BT /F1 10 Tf 0.12 0.13 0.12 rg 50 544 Td (Pre-University | Before engineering | 85% Aggregate) Tj ET
-BT /F2 11 Tf 0.12 0.13 0.12 rg 50 525 Td (SSLC) Tj ET
-BT /F1 10 Tf 0.12 0.13 0.12 rg 50 505 Td (Secondary education | School years | 82% Aggregate) Tj ET
-BT /F2 11 Tf 0.12 0.13 0.12 rg 50 486 Td (Python Full Stack Development) Tj ET
-BT /F1 10 Tf 0.12 0.13 0.12 rg 50 466 Td (QSpiders | Rajajinagar, Bengaluru | Feb - May 2026 | Python Full stack) Tj ET
-BT /F2 14 Tf 0.12 0.13 0.12 rg 50 437 Td (Professional experience) Tj ET
-BT /F2 11 Tf 0.12 0.13 0.12 rg 50 414 Td (AI Full Stack Developer | Brightpath Technology & Services Pvt. Ltd.) Tj ET
-BT /F1 10 Tf 0.12 0.13 0.12 rg 50 394 Td (Jun 2026 - Present) Tj ET
-BT /F1 10 Tf 0.12 0.13 0.12 rg 50 375 Td (- Helped reduce LLM calls by 50-60% in Brightpaths workflow for rating support replies.) Tj ET
-BT /F1 10 Tf 0.12 0.13 0.12 rg 50 356 Td (- Built React frontend features and Python RESTful API workflows connecting user-facing) Tj ET
-BT /F1 10 Tf 0.12 0.13 0.12 rg 50 342 Td (functionality with backend services.) Tj ET
-BT /F1 10 Tf 0.12 0.13 0.12 rg 50 323 Td (- Developed Chatwoot CRM contact synchronization through third-party APIs, working with) Tj ET
-BT /F1 10 Tf 0.12 0.13 0.12 rg 50 309 Td (PostgreSQL and Docker.) Tj ET
-BT /F1 10 Tf 0.12 0.13 0.12 rg 50 290 Td (- Implemented email conversation threading to associate inbound and outbound messages with) Tj ET
-BT /F1 10 Tf 0.12 0.13 0.12 rg 50 276 Td (the correct customer discussions.) Tj ET
-BT /F2 14 Tf 0.12 0.13 0.12 rg 50 247 Td (Technical skills) Tj ET
-BT /F1 10 Tf 0.12 0.13 0.12 rg 50 224 Td (Python | FastAPI | Django | React | PostgreSQL | Redis | Docker | Generative AI | RAG |) Tj ET
-BT /F1 10 Tf 0.12 0.13 0.12 rg 50 210 Td (WebSockets | ChromaDB | Sentence Transformers | Ollama | MySQL | Groq API | Computer) Tj ET
-BT /F1 10 Tf 0.12 0.13 0.12 rg 50 196 Td (Vision | OpenCV | MediaPipe | PySide6 | NumPy | PyAutoGUI | REST APIs | JavaScript |) Tj ET
-BT /F1 10 Tf 0.12 0.13 0.12 rg 50 182 Td (TypeScript | HTML | CSS | Vite | Git | GitHub | GitHub Actions | Vercel | Postman | VS) Tj ET
-BT /F1 10 Tf 0.12 0.13 0.12 rg 50 168 Td (Code) Tj ET
-BT /F1 9 Tf 0.4 0.4 0.4 rg 50 28 Td (Page 1) Tj ET
-endstream
+<<
+/A <<
+/S /URI /Type /Action /URI (https://www.linkedin.com/in/gowtham--n/)
+>> /Border [ 0 0 0 ] /Rect [ 164.0013 750.0898 273.5313 760.8898 ] /Subtype /Link /Type /Annot
+>>
 endobj
 6 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/GowthamN-sp)
+>> /Border [ 0 0 0 ] /Rect [ 280.8753 750.0898 384.9063 760.8898 ] /Subtype /Link /Type /Annot
+>>
 endobj
 7 0 obj
-<< /Length 2875 >>
-stream
-BT /F2 14 Tf 0.12 0.13 0.12 rg 50 780 Td (Selected projects) Tj ET
-BT /F2 11 Tf 0.12 0.13 0.12 rg 50 757 Td (DevPilot) Tj ET
-BT /F1 10 Tf 0.12 0.13 0.12 rg 50 737 Td (DevPilot checks services at regular intervals and tracks response times, failures, and) Tj ET
-BT /F1 10 Tf 0.12 0.13 0.12 rg 50 723 Td (recovery. Developers can review incidents alongside release history.) Tj ET
-BT /F1 10 Tf 0.12 0.13 0.12 rg 50 704 Td (FastAPI | React | PostgreSQL | Docker | Python) Tj ET
-BT /F1 9 Tf 0.12 0.13 0.12 rg 50 685 Td (https://github.com/GowthamN-sp/DevPilot) Tj ET
-BT /F2 11 Tf 0.12 0.13 0.12 rg 50 667 Td (CodeLens-AI) Tj ET
-BT /F1 10 Tf 0.12 0.13 0.12 rg 50 647 Td (CodeLens-AI searches PDFs and text files, retrieves related passages, and streams answers) Tj ET
-BT /F1 10 Tf 0.12 0.13 0.12 rg 50 633 Td (with supporting evidence.) Tj ET
-BT /F1 10 Tf 0.12 0.13 0.12 rg 50 614 Td (Python | FastAPI | React | ChromaDB | Sentence Transformers | Ollama | RAG) Tj ET
-BT /F1 9 Tf 0.12 0.13 0.12 rg 50 595 Td (https://github.com/GowthamN-sp/CodeLens-AI) Tj ET
-BT /F2 11 Tf 0.12 0.13 0.12 rg 50 577 Td (Savora) Tj ET
-BT /F1 10 Tf 0.12 0.13 0.12 rg 50 557 Td (Savora combines a React menu and a Django ordering service. Customers can search by voice,) Tj ET
-BT /F1 10 Tf 0.12 0.13 0.12 rg 50 543 Td (manage their cart, and review past orders.) Tj ET
-BT /F1 10 Tf 0.12 0.13 0.12 rg 50 524 Td (Django | React | Python | MySQL | Razorpay | Groq API) Tj ET
-BT /F1 9 Tf 0.12 0.13 0.12 rg 50 505 Td (https://github.com/GowthamN-sp/Food-Booking-with-Voice-Assistant) Tj ET
-BT /F2 11 Tf 0.12 0.13 0.12 rg 50 487 Td (VisionControl AI) Tj ET
-BT /F1 10 Tf 0.12 0.13 0.12 rg 50 467 Td (VisionControl AI uses local webcam tracking to control a cursor, scroll pages, and draw on) Tj ET
-BT /F1 10 Tf 0.12 0.13 0.12 rg 50 453 Td (a virtual canvas.) Tj ET
-BT /F1 10 Tf 0.12 0.13 0.12 rg 50 434 Td (Python | OpenCV | MediaPipe | PySide6 | NumPy | PyAutoGUI | Pillow | pytest) Tj ET
-BT /F1 9 Tf 0.12 0.13 0.12 rg 50 415 Td (https://github.com/GowthamN-sp/VisionControl) Tj ET
-BT /F2 11 Tf 0.12 0.13 0.12 rg 50 397 Td (ChatU) Tj ET
-BT /F1 10 Tf 0.12 0.13 0.12 rg 50 377 Td (ChatU is a real-time chat project exploring private conversations, presence, and message) Tj ET
-BT /F1 10 Tf 0.12 0.13 0.12 rg 50 363 Td (status.) Tj ET
-BT /F1 10 Tf 0.12 0.13 0.12 rg 50 344 Td (React | FastAPI | WebSockets | PostgreSQL) Tj ET
-BT /F1 9 Tf 0.12 0.13 0.12 rg 50 325 Td (https://github.com/GowthamN-sp/ChatU) Tj ET
-BT /F2 14 Tf 0.12 0.13 0.12 rg 50 297 Td (Professional profiles) Tj ET
-BT /F1 9 Tf 0.12 0.13 0.12 rg 50 274 Td (GitHub: https://github.com/GowthamN-sp) Tj ET
-BT /F1 9 Tf 0.12 0.13 0.12 rg 50 256 Td (LinkedIn: https://www.linkedin.com/in/gowtham--n/) Tj ET
-BT /F1 9 Tf 0.12 0.13 0.12 rg 50 238 Td (LeetCode: https://leetcode.com/u/gowtham_n_10/) Tj ET
-BT /F1 9 Tf 0.4 0.4 0.4 rg 50 28 Td (Page 2) Tj ET
-endstream
+<<
+/A <<
+/S /URI /Type /Action /URI (https://leetcode.com/u/gowtham_n_10/)
+>> /Border [ 0 0 0 ] /Rect [ 392.2503 750.0898 431.2743 760.8898 ] /Subtype /Link /Type /Annot
+>>
 endobj
 8 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+<<
+/A <<
+/S /URI /Type /Action /URI (https://gowtham-n-portfolio.vercel.app/)
+>> /Border [ 0 0 0 ] /Rect [ 254.8743 738.0898 378.4173 748.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+9 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://bpai.in/)
+>> /Border [ 0 0 0 ] /Rect [ 476.7543 512.0698 509.3066 524.1898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+10 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/GowthamN-sp/DevPilot/tree/feature/cloud-readiness)
+>> /Border [ 0 0 0 ] /Rect [ 73.012 395.0898 288.085 405.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+11 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://devpilot-demo-tau.vercel.app/)
+>> /Border [ 0 0 0 ] /Rect [ 324.436 395.0898 440.482 405.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+12 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/GowthamN-sp/Food-Booking-with-Voice-Assistant)
+>> /Border [ 0 0 0 ] /Rect [ 73.012 326.0898 319.585 336.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+13 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://savora-food-nine.vercel.app/)
+>> /Border [ 0 0 0 ] /Rect [ 355.936 326.0898 467.482 336.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+14 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/GowthamN-sp/CodeLens-AI)
+>> /Border [ 0 0 0 ] /Rect [ 73.012 257.0898 232.069 267.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+15 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://code-lens-ai-murex.vercel.app/)
+>> /Border [ 0 0 0 ] /Rect [ 268.42 257.0898 389.452 267.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+16 0 obj
+<<
+/Annots [ 4 0 R 5 0 R 6 0 R 7 0 R 8 0 R 9 0 R 10 0 R 11 0 R 12 0 R 13 0 R 
+  14 0 R 15 0 R ] /Contents 20 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 19 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+17 0 obj
+<<
+/PageMode /UseNone /Pages 19 0 R /Type /Catalog
+>>
+endobj
+18 0 obj
+<<
+/Author (Gowtham N) /CreationDate (D:20261230193743+05'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20261230193743+05'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (\(unspecified\)) /Title (Gowtham N - Resume) /Trapped /False
+>>
+endobj
+19 0 obj
+<<
+/Count 1 /Kids [ 16 0 R ] /Type /Pages
+>>
+endobj
+20 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 3274
+>>
+stream
+GauHN>BcOi(4P_UQnP?^4\#c:!S`rNN(Im2V/!Tf*[<<@<g4B9%?%%MOWT(e`D*^mf[fK<2GmSX26Yp8k+jIUpnMFch'LIjN/l4`;Djp!PA8/Cc,MT1^&%&[>-'OpZL"0!gH?KOi.e>cVIjsBf'p/HW'-@(q($9W<dS>c-2,k[m>66K<U>TsEj)Ot\3KTKkks_,g&(aP?,!#c(Rk;lV!S<siY2<-$Y"7.:_;<]6rAVX:f8+H=I-%%VH1cYrTEPGeKpdY#9S_fVfXut4<.^6%k%!;BDq(rIm(ZHdguE#o.,2J+'oF)rRpE+OSY_EqQ1bWKf@P*i@!fl6IJP#[T1d'fuDhol+O69oT\?^5gop1X(kG=Cni\SRTWj>2)DtJWg7@$phb*fS1\;mS.&?Dd0U3D:6<J0LIS!#4&G?04ZoY+-N<Zh'c/V/)bj$soB;;iS7VI,ifiR'GJ81s5^&pa`i!%824DL/+h0;6W1"k[$@GpB7FQCiX-_^t=^X9X&`9TG\m`ZC`S=XlG;WOh.[r:Y<Rr]gD`)HYG,'>P/JIp<=6B=P0ZL@>*Z(-*UbK8jMc3rf\^))V?+03I^?MJYXF><D0k5SBH#2NN/YsC,Vd'&:1I/p^$k.dS[VVmC]>6't[_)5h#&dB03f<`]'_p)1IDT"lV,d>Ar4ld."gYI<D+q/[7\^8hqa^1tWo9)S_5!dkajo'`3ZVL3p;]#'\[^j!r[]@03ncDbS6$a0XAQFP(E&AD!6eNMj"lgN!,K<)6Fq6nY:T=e@h1,H<\1+<"<=Q'kaj)W+,*HTll3,)/9DaU^A.LI%2il15IsMd!+A*i1FM,_2^cN-N:8"TPhNoG$(o7SqIqKlVg7nO`F&(dkV44c8+VEVHd^&nq3q5CZ[(nV*/pAW:1A^ei%'R93k4>WBm,k2?0,,99N1a'`QUt\Yo`XR4MDri$%es6r'$"C4D(X%/W"oGFEtGkmr<_!iR(?^dk;2MX[<ca\@b2,&S-k_jJ4nA3ZMUMQ=Lp?Tb088O)*o0A7FF$L>j=Wa(E=/9SWa^]G+/jm?&uiehOfk35=n=^6)X5D-1q!s%8s/L4f5eUOe6,O/)5ig3Tj'aa/)GdfF%Tj9NA_T48]pFlk6#S"7-I_B[4@Y=",'%Xi:;S>dJ)/)DbHC<>T=V)udds*NFV=RKuLU'g1f@*Pl;ZF`O>IDr,M[HE4uGG3A*1Hads*Q9OAh5Z[5ah7fAFR!i.c:Jp+?DV(c<q?RYnd*W+=N$$`duu[5]:`TgAg,^-?s--c'Nq\_gBRV&r'?JB,C1riW'C,bk"5TcP9k>\(\.qd[%V0PrMBO<EB.*Wf^b&J![cifo/QTI6WZS3/=fPuf:f^4Y[c;s:faTu#e?".YnJHLN$XCG<eHc3XUb9?f?WAHLslom"W"eD?,16.l*NgMIEl#-1JCq7TPUq_$5.T^!5Itk/9179kLkpjkoKFQ7"teEC[kX^[J2>*E9W%X$><I7J\r5UiW$^_8&NNdYk<*<Xb"];/B?+3g$41NW3WF94NB.&ZEBR,H0'CMP:$]rhq],V<qj[qZS]I8*,%d=<L&$5Pt%2sG7d;11ge-t;\hUm/kbF)J]fn4SrCXefQk:KAWs9,Q6637i.uS-a-Za*?Pu#=3S8YS=/<,pWV"2)5t]k]^/ZbC"tAG/FLk].W]k/\?SHNL"N?eJ;Ne0c[qdVg,Y11o9iZ@@=qnm*RmHim>+L1!nY6"'n'\'O29IlbaN&mhRSmNuKnE2T_Zm\b%Su'0I!nTLOs12*;V)UGg[A%L$s=+;`o2tU`+^n;p`4AuI^0GhPb>6GEI'lO\m&Yn9n^6M!gYRF*-_*SYkq,m3f&B_jXOY2;,7<^%)DqjT/"s4pKb@uN%%mP0NhKj7j`OoTftN!,hJG;@ch4><Wm.Te)^<24pqk7T,S6IRCjQ]NJTk1Tjj-S["++B''(ZDld>IhN76%McI3Ak.nD>7ET!pnPbTE&V4sJGL]0%VqKlqSeZ%dd<JB[V4<2S"VhFX1!M<OEZ([Q2Qhm=@F<nf4+!;"J.)%t1K=(u#]gbHr%-3C;#c8a6k?6"$[,Id&$FeQ^ZtZ3-N*>j<=4)+q<`DdmYC,29fN?fY^)-AVgQ5;-W\oO*aG-hIf'Jboc\GN+^<Zp.B+@?Ts30!QG[n?1%nIeE76lI3\Vo3$q1E-qa-PgP!37/AiW70=7>X*?6f[';1g?q:@)&TB'GrDRQkKJ2h$%l7k/i8bni]jCGmlg]8so\RgdK2T1C\$>\Dr/.B:ohQOlHOE^shFK@dT@\H<5S+28JUe6\8eW^UYK@:.>keJAR*M[*6>t-ug&OlXY^2$,q/U1Z4#.!oQV^VM,P.`,B(_'YE-V3*1(Jm.hZeO)h;8,Km$#UL9f&TIWSV<0S&QSS2bTcLpQjfUek*!\N[c;&](?l9%J>P68\b8ArG#FRB3dEu%1c?,[l.&E7DJ7SsDD][nU%:2iNV8/JZG?_])SpF!2]lJ\FRCsWbF]fJ'%`;da-+A=)PTG**W,`s`XDTY.8BYmW4)Z_/)9J>4[LJai"T(nt0pc_%o%ZrXgdY-CI4(,iYn*H.P/--q,)OpOj5ltQc7pH6-6">EZEhbXp9L^-nP[l=#jL_B8Y/Vt;gh-FC%@AF'#p.oTKSp7R9asrDINJfoK1Qg@,+GDTi]IHB^dg8FT`oND9&_/T<ce[6<[@]Kllug3PL4$[XU9^S_+i1]%h&MK*'\%D6>60M,ae5MBc,,-P^2tP%&6=#_OOI<dKnuUOB.Ks!ZLQMX/EPkO(Z2\dq$GaD6j;gQAs-%h<;sMpE*--dVr+SG&B7X?/1bJZ,#n+-(OpNh^$g"^GEuQ(>qW!.Uiu]3>Z7#psNHDTn'D&R8spBbA>O-<6#6ncn+]#N^dL""Lh,Id9bmlUGUg9\uN@*o,[DXBE:P;B"s,+^c4Yrs0eBBQ*\QVG`M&&\Td6t&s<&tk1mW+eRj,s@X)/'2o-.T./>F^m-:4,W#*JCif2;@j,HEi,E_?0O_G<>3N(&jb<.4t+e`0C`oUM9*+>N5])oLH""J?5E,La-\_HM@Cos_cI5,0c28efY5+0=2%4so:[@=".]ej3JCE8PoP2O7,RmDN^]"1<(1Rn#,Q_V`)fMW/DkTSgaa?u@"d;kMHp<hC7hf?E5j6h*ncR50Q?D'eUZ>r&sd=#j3f:eZeIOnh"I%K00W_XgoZlIH!!SgWIroYjJDhD5Y"c6t6bl"9B`@J^lkD:)U+P$Co=l3$('rkjS(1-qM!n!=>]:t'L)&BgNkX)KP&("&:HN~>endstream
 endobj
 xref
-0 9
+0 21
 0000000000 65535 f 
-0000000009 00000 n 
-0000000058 00000 n 
-0000000121 00000 n 
-0000000191 00000 n 
-0000000266 00000 n 
-0000003688 00000 n 
-0000003824 00000 n 
-0000006751 00000 n 
+0000000061 00000 n 
+0000000102 00000 n 
+0000000209 00000 n 
+0000000321 00000 n 
+0000000505 00000 n 
+0000000696 00000 n 
+0000000878 00000 n 
+0000001066 00000 n 
+0000001257 00000 n 
+0000001425 00000 n 
+0000001643 00000 n 
+0000001831 00000 n 
+0000002045 00000 n 
+0000002232 00000 n 
+0000002424 00000 n 
+0000002612 00000 n 
+0000002911 00000 n 
+0000002981 00000 n 
+0000003263 00000 n 
+0000003324 00000 n 
 trailer
-<< /Size 9 /Root 1 0 R >>
+<<
+/ID 
+[<4c1d58ede75808b2bd01c7d26a6049b1><4c1d58ede75808b2bd01c7d26a6049b1>]
+% ReportLab generated PDF document -- digest (opensource)
+
+/Info 18 0 R
+/Root 17 0 R
+/Size 21
+>>
 startxref
-6887
+6690
 %%EOF

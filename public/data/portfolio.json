@@ -230,8 +230,8 @@
     {
       "name": "Groq API",
       "group": "AI",
-      "description": "Voice-command intent interpretation with a rule-based fallback.",
-      "projects": ["savora"]
+      "description": "Hosted RAG answer generation and Savora voice-command interpretation.",
+      "projects": ["savora", "codelens"]
     },
     {
       "name": "Computer Vision",
@@ -352,7 +352,7 @@
       "problem": "Application failures are difficult to diagnose without a centralized view of service health.",
       "solution": "Periodic health checks, incident records, response metrics and notification workflows.",
       "stack": ["FastAPI", "React", "PostgreSQL", "Docker", "Python"],
-      "repo": "https://github.com/GowthamN-sp/DevPilot",
+      "repo": "https://github.com/GowthamN-sp/DevPilot/tree/feature/cloud-readiness",
       "demo": "https://devpilot-demo-tau.vercel.app/",
       "status": "Live Demo Available",
       "features": [
@@ -424,11 +424,22 @@
       "id": "codelens",
       "name": "CodeLens-AI",
       "category": "Artificial intelligence",
-      "tagline": "Local-first engineering knowledge assistant",
+      "tagline": "Engineering knowledge assistant with local and hosted RAG",
       "description": "CodeLens-AI searches PDFs and text files, retrieves related passages, and streams answers with supporting evidence.",
       "problem": "Finding relevant information in documents and code can be time consuming.",
       "solution": "Retrieve relevant context and use it to ground generated answers.",
-      "stack": ["Python", "FastAPI", "React", "ChromaDB", "Sentence Transformers", "Ollama", "RAG"],
+      "stack": [
+        "Python",
+        "FastAPI",
+        "React",
+        "RAG",
+        "Groq API",
+        "FastEmbed",
+        "PostgreSQL/pgvector",
+        "Ollama",
+        "ChromaDB",
+        "Sentence Transformers"
+      ],
       "repo": "https://github.com/GowthamN-sp/CodeLens-AI",
       "demo": "https://code-lens-ai-murex.vercel.app/",
       "status": "Live Demo Available",
@@ -436,7 +447,7 @@
         "PDF/TXT ingestion and text chunking",
         "Vector embeddings and semantic search",
         "Streamed LLM responses with source evidence",
-        "Document upload, deletion and re-indexing",
+        "Document upload, deletion and re-indexing in local mode; hosted demo is read-only",
         "RAG evaluation of retrieved-source matches and response latency"
       ],
       "architecture": [
@@ -453,12 +464,12 @@
           "detail": "Select relevant context"
         },
         {
-          "name": "Ollama",
-          "detail": "Run the local language model and stream grounded responses"
+          "name": "Ollama / Groq",
+          "detail": "Local Ollama or hosted Groq generates streamed grounded responses"
         },
         {
-          "name": "ChromaDB",
-          "detail": "Vector database storing document embeddings for semantic retrieval"
+          "name": "ChromaDB / pgvector",
+          "detail": "ChromaDB locally or Neon PostgreSQL/pgvector for hosted semantic retrieval"
         }
       ],
       "challenge": "Making retrieval and response generation reliable when dependencies fail.",
@@ -933,7 +944,7 @@
       "project": "codelens",
       "problem": "Generated answers need relevant document evidence.",
       "approach": "Evaluate retrieval separately from answer generation.",
-      "implementation": "Sentence Transformers embeddings and ChromaDB support semantic search. The RAG evaluation checks source matches and response latency.",
+      "implementation": "Sentence Transformers and ChromaDB support local semantic search; FastEmbed and PostgreSQL/pgvector power the hosted demo. RAG evaluation checks source matches and response latency.",
       "outcome": "Retrieved passages can be examined before evaluating a grounded response."
     },
     {
