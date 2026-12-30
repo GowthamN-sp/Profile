@@ -32,13 +32,14 @@ function takeAiQuota() {
   return true;
 }
 const fail = (message) => ({ available: false, message });
-const fetchJson = async (url, opts = {}, ms = 9000) => {
+const fetchText = async (url, opts = {}, ms = 9000) => {
   const res = await fetch(url, { ...opts, redirect: 'error', signal: AbortSignal.timeout(ms) });
   if (!res.ok) throw Error('Upstream unavailable');
   const body = await res.text();
   if (body.length > 1000000) throw Error('Response too large');
-  return JSON.parse(body);
+  return body;
 };
+const fetchJson = async (url, opts, ms) => JSON.parse(await fetchText(url, opts, ms));
 const inFlight = new Map();
 async function cached(key, fn) {
   const current = cache.get(key);
@@ -202,7 +203,7 @@ export async function stats(kind) {
   if (kind === 'github') {
     const username = d.integrations.githubUsername;
     if (!/^[A-Za-z0-9-]{1,39}$/.test(username)) return fail('GitHub username not configured.');
-    return cached('github:' + username, () => githubActivity(username, fetchJson));
+    return cached('github:' + username, () => githubActivity(username, fetchJson, fetchText));
   }
   if (kind === 'leetcode') {
     const username = d.integrations.leetcodeUsername;

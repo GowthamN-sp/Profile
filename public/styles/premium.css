@@ -1285,11 +1285,25 @@ details[open] .insight-content {
   grid-auto-flow: column;
   gap: 4px;
 }
+/* Keep GitHub's week columns compact, even when the event fallback is sparse. */
+.heatmap--github {
+  width: min(100%, 256px);
+  grid-template-columns: repeat(13, minmax(0, 1fr));
+  grid-template-rows: repeat(7, auto);
+}
 .heat-cell {
   aspect-ratio: 1;
   border-radius: 2px;
   background: color-mix(in srgb, #a18bdd calc(var(--level) * 100%), #23222c);
   animation: cell-in 600ms var(--cell-delay) both;
+}
+.heatmap--github .heat-cell--unavailable {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px #3c3749;
+  animation: none;
+}
+.heatmap-history-note {
+  margin-top: 6px;
 }
 @keyframes cell-in {
   from {

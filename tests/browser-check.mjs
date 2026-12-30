@@ -26,6 +26,7 @@ let lastRequest,
 let streamScenario = '',
   fixtureDisconnects = 0;
 let statsUnavailable = false;
+let githubSparse = true;
 
 try {
   const candidates = [
@@ -183,10 +184,23 @@ try {
                     },
                   ]
                 : [],
-            calendar: Array.from({ length: 84 }, (_, i) => ({
-              date: new Date(Date.UTC(2026, 9, 1 + i)).toISOString().slice(0, 10),
-              count: i % 5,
-            })),
+            calendarKind:
+              kind === 'github'
+                ? githubSparse
+                  ? 'public-events'
+                  : 'public-contributions'
+                : undefined,
+            calendar: Array.from(
+              { length: kind === 'github' && githubSparse ? 25 : 84 },
+              (_, i) => ({
+                date: new Date(
+                  Date.UTC(2026, 11, 30 - (kind === 'github' && githubSparse ? 24 : 83) + i),
+                )
+                  .toISOString()
+                  .slice(0, 10),
+                count: i % 5,
+              }),
+            ),
           }),
         );
         return;
@@ -864,9 +878,40 @@ try {
   check(
     'GitHub event scope is explicit and no streak is invented',
     await evaluate(
-      `document.querySelector('.activity-source-note').textContent.includes('not the annual contributions calendar') && document.querySelector('.data-note').textContent.includes('not supplied')`,
+      `document.querySelector('[data-provider="github"] .activity-source-note').textContent.includes('not the annual contributions calendar') && document.querySelector('[data-provider="leetcode"] .data-note').textContent.includes('not supplied')`,
     ),
   );
+  check(
+    'short GitHub event window is labeled with 59 unknown days, not zero counts',
+    await evaluate(
+      `document.querySelectorAll('.heatmap--github .heat-cell--unavailable').length===59 && document.querySelector('.heatmap--github [title^="2026-12-05:"]').classList.contains('heat-cell--unavailable') && document.querySelector('.heatmap--github [title^="2026-12-06:"]').title==='2026-12-06: 0 public GitHub events' && document.querySelector('[data-provider="github"] .chart-caption').textContent.includes('2026-12-06 — 2026-12-30')`,
+    ),
+  );
+  for (const [width, height, mobile] of [
+    [1024, 850, false],
+    [375, 812, true],
+  ]) {
+    await send('Emulation.setDeviceMetricsOverride', {
+      width,
+      height,
+      deviceScaleFactor: 1,
+      mobile,
+    });
+    await evaluate(`document.querySelector('#activity').scrollIntoView({behavior:'instant'})`);
+    check(
+      `short GitHub calendar is compact and square at ${width}px`,
+      await evaluate(
+        `(()=>{const g=document.querySelector('.heatmap--github'), l=document.querySelector('[data-provider="leetcode"] .heatmap'), cell=g.querySelector('[title^="2026-12-06:"]').getBoundingClientRect(), mon=g.querySelector('[title^="2026-12-07:"]').getBoundingClientRect(), sun=g.querySelector('[title^="2026-12-13:"]').getBoundingClientRect(), lc=l.querySelector('.heat-cell').getBoundingClientRect();return cell.width<=17 && Math.abs(cell.width-cell.height)<1 && Math.abs(cell.width-lc.width)<2 && g.getBoundingClientRect().height<=140 && Math.abs(cell.x-mon.x)<1 && mon.y>cell.y && sun.x>cell.x && Math.abs(sun.y-cell.y)<1 && document.documentElement.scrollWidth<=innerWidth;})()`,
+      ),
+    );
+    await screenshot('activity-sparse-' + width, '#activity');
+  }
+  await send('Emulation.setDeviceMetricsOverride', {
+    width: 1440,
+    height: 1000,
+    deviceScaleFactor: 1,
+    mobile: false,
+  });
   statsUnavailable = true;
   await evaluate(`location.reload()`);
   await until(`!!document.querySelector('.card')`);
@@ -880,9 +925,41 @@ try {
   );
   await screenshot('activity-unavailable', '#activity');
   statsUnavailable = false;
+  githubSparse = false;
   await click('[data-provider="github"] .activity-retry');
   await click('[data-provider="leetcode"] .activity-retry');
   await until(`document.querySelectorAll('.activity-metrics').length===2`);
+  check(
+    'full GitHub contribution calendar renders verified counts without unknown placeholders',
+    await evaluate(
+      `document.querySelector('.heatmap--github').getAttribute('aria-label')==='GitHub contributions' && document.querySelectorAll('.heatmap--github .heat-cell').length===84 && !document.querySelector('.heatmap--github .heat-cell--unavailable') && document.querySelector('[data-provider="github"] .chart-caption').textContent.includes('2026-10-08 — 2026-12-30')`,
+    ),
+  );
+  for (const [width, height, mobile] of [
+    [1024, 850, false],
+    [375, 812, true],
+  ]) {
+    await send('Emulation.setDeviceMetricsOverride', {
+      width,
+      height,
+      deviceScaleFactor: 1,
+      mobile,
+    });
+    await evaluate(`document.querySelector('#activity').scrollIntoView({behavior:'instant'})`);
+    check(
+      `full GitHub calendar fits at ${width}px`,
+      await evaluate(
+        `(()=>{const g=document.querySelector('.heatmap--github'), c=g.querySelector('.heat-cell').getBoundingClientRect();return c.width<=17 && Math.abs(c.width-c.height)<1 && g.getBoundingClientRect().height<=140 && document.documentElement.scrollWidth<=innerWidth;})()`,
+      ),
+    );
+    await screenshot('activity-contributions-' + width, '#activity');
+  }
+  await send('Emulation.setDeviceMetricsOverride', {
+    width: 1440,
+    height: 1000,
+    deviceScaleFactor: 1,
+    mobile: false,
+  });
   await screenshot('activity-available', '#activity');
   await evaluate("location.hash='#home'");
   await send('Emulation.setEmulatedMedia', { features: [] });
