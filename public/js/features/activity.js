@@ -10,10 +10,41 @@ function metrics(items) {
     .join('')}</dl>`;
 }
 
-export function heatmap(days, label) {
+// A 12-week window may intersect 13 calendar weeks. Use Sunday-first positions
+// like GitHub, and preserve the distinction between missing and zero-count days.
+export function githubCalendarCells(days) {
+  const dayMs = 86400000;
+  const end = Date.parse(days.at(-1)?.date);
+  if (!Number.isFinite(end)) return [];
+  const first = end - 83 * dayMs;
+  const offset = new Date(first).getUTCDay();
+  const counts = new Map(days.map(({ date, count }) => [date, count]));
+  return Array.from({ length: 84 }, (_, i) => {
+    const date = new Date(first + i * dayMs).toISOString().slice(0, 10);
+    return {
+      date,
+      count: counts.get(date) ?? null,
+      row: ((i + offset) % 7) + 1,
+      column: Math.floor((i + offset) / 7) + 1,
+    };
+  });
+}
+
+export function heatmap(days, label, github = false) {
   if (!Array.isArray(days) || !days.length) return '';
   const max = Math.max(1, ...days.map((d) => d.count));
-  return `<div class="heatmap-wrap"><div class="heatmap" role="img" aria-label="${e(label)}">${days.map((day, i) => `<span class="heat-cell" style="--level:${day.count ? Math.max(0.25, day.count / max).toFixed(2) : 0};--cell-delay:${(i % 40) * 10}ms" title="${e(day.date)}: ${e(day.count)} ${e(label)}"></span>`).join('')}</div><p class="chart-caption">${e(days[0].date)} — ${e(days.at(-1).date)}<span>Less <i></i><i></i><i></i> More</span></p></div>`;
+  const cells = github ? githubCalendarCells(days) : days;
+  if (!cells.length) return '';
+  const missing = cells.some((day) => day.count === null);
+  const chart = cells
+    .map((day, i) => {
+      const position = github ? `grid-row:${day.row};grid-column:${day.column};` : '';
+      if (day.count === null)
+        return `<span class="heat-cell heat-cell--unavailable" style="${position}" title="${e(day.date)}: Activity history not returned"></span>`;
+      return `<span class="heat-cell" style="${position}--level:${day.count ? Math.max(0.25, day.count / max).toFixed(2) : 0};--cell-delay:${(i % 40) * 10}ms" title="${e(day.date)}: ${e(day.count)} ${e(label)}"></span>`;
+    })
+    .join('');
+  return `<div class="heatmap-wrap"><div class="heatmap${github ? ' heatmap--github' : ''}" role="img" aria-label="${e(label)}${missing ? '; outlined days have no returned history' : ''}">${chart}</div><p class="chart-caption">${e(days[0].date)} — ${e(days.at(-1).date)}<span>Less <i></i><i></i><i></i> More</span></p>${missing ? '<p class="data-note heatmap-history-note">Outlined days: no activity history returned.</p>' : ''}</div>`;
 }
 
 function renderResult(kind, data, profile) {
@@ -30,7 +61,13 @@ function renderResult(kind, data, profile) {
       detail += `<div class="language-bar" role="img" aria-label="Repository languages: ${e(data.languages.map((x) => x.name + ' ' + x.count + ' repositories').join(', '))}">${data.languages.map((x, i) => `<span style="--share:${x.count};--language-color:var(--language-${i % 5})" title="${e(x.name)} · ${e(x.count)} repositories"></span>`).join('')}</div><div class="language-legend">${data.languages.map((x, i) => `<span style="--language-color:var(--language-${i % 5})"><i></i>${e(x.name)} <b>${e(x.count)}</b></span>`).join('')}</div>`;
     if (data.languageScope)
       detail += `<p class="data-note">${e(data.languageScope)}. Languages are counted per repository.</p>`;
-    detail += heatmap(data.calendar, 'public GitHub events');
+    detail += heatmap(
+      data.calendar,
+      data.calendarKind === 'public-contributions'
+        ? 'GitHub contributions'
+        : 'public GitHub events',
+      true,
+    );
     if (data.recentActivity?.length)
       detail += `<div class="recent-activity"><h4>Recent public activity</h4>${data.recentActivity
         .slice(0, 3)
