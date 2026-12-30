@@ -24,15 +24,59 @@ export function dailyCalendar(entries, now = Date.now()) {
   return days;
 }
 
-export async function githubActivity(username, fetchJson) {
+// GitHub's unauthenticated events endpoint is not a contribution calendar.
+// Read the public profile calendar's date cells and accessible count labels;
+// reject incomplete/stale markup rather than treating missing history as zero.
+export function githubProfileCalendar(html, now = Date.now()) {
+  if (typeof html !== 'string' || html.length > 1000000) return [];
+  const byId = new Map();
+  for (const [tag] of html.matchAll(/<td\b[^>]*>/gi)) {
+    if (!/\bContributionCalendar-day\b/.test(tag)) continue;
+    const date = /\bdata-date="(\d{4}-\d{2}-\d{2})"/.exec(tag)?.[1];
+    const id = /\bid="(contribution-day-component-[\d-]+)"/.exec(tag)?.[1];
+    if (date && id && Number.isFinite(Date.parse(date))) byId.set(id, date);
+  }
+  const byDate = new Map();
+  for (const [, tag, label] of html.matchAll(/(<tool-tip\b[^>]*>)([^<]*)<\/tool-tip>/gi)) {
+    const date = byId.get(/\bfor="([^"]+)"/.exec(tag)?.[1]);
+    const count = /^(No|[\d,]+) contributions? on\b/i.exec(label.trim())?.[1];
+    if (!date || count === undefined) continue;
+    const value = count === 'No' ? 0 : Number(count.replaceAll(',', ''));
+    if (!nonnegative(value) || byDate.has(date)) return [];
+    byDate.set(date, value);
+  }
+  const today = Math.floor(now / DAY) * DAY;
+  const end = Math.max(...[...byDate.keys()].map(Date.parse).filter((time) => time <= today));
+  if (end < today - DAY) return [];
+  const days = [];
+  for (let time = end - 83 * DAY; time <= end; time += DAY) {
+    const date = new Date(time).toISOString().slice(0, 10);
+    if (!byDate.has(date)) return [];
+    days.push({ date, count: byDate.get(date) });
+  }
+  return days;
+}
+
+export async function githubActivity(username, fetchJson, fetchText) {
   const base = 'https://api.github.com/users/' + encodeURIComponent(username);
   const options = {
     headers: { 'User-Agent': 'Gowtham-Portfolio', Accept: 'application/vnd.github+json' },
   };
-  const [user, repositories, events] = await Promise.allSettled([
+  const [user, repositories, events, contributions] = await Promise.allSettled([
     fetchJson(base, options, 8000),
     fetchJson(base + '/repos?per_page=100&sort=updated&type=owner', options, 8000),
     fetchJson(base + '/events/public?per_page=100', options, 8000),
+    fetchText?.(
+      'https://github.com/users/' + encodeURIComponent(username) + '/contributions',
+      {
+        headers: {
+          'User-Agent': 'Gowtham-Portfolio',
+          Accept: 'text/html',
+          'Accept-Language': 'en',
+        },
+      },
+      8000,
+    ),
   ]);
   if (user.status !== 'fulfilled' || !nonnegative(user.value.public_repos))
     throw Error('No public profile data');
@@ -63,6 +107,8 @@ export async function githubActivity(username, fetchJson) {
     ForkEvent: 'Forked',
     WatchEvent: 'Starred',
   };
+  const contributionDays =
+    contributions.status === 'fulfilled' ? githubProfileCalendar(contributions.value) : [];
   return {
     available: true,
     fetchedAt: new Date().toISOString(),
@@ -85,8 +131,10 @@ export async function githubActivity(username, fetchJson) {
       url: 'https://github.com/' + event.repo.name.split('/').map(encodeURIComponent).join('/'),
       date: event.created_at,
     })),
-    calendar: dailyCalendar(activity.map((x) => [x.created_at, 1])),
-    calendarKind: 'public-events',
+    calendar: contributionDays.length
+      ? contributionDays
+      : dailyCalendar(activity.map((x) => [x.created_at, 1])),
+    calendarKind: contributionDays.length ? 'public-contributions' : 'public-events',
     languageScope: 'Up to 100 recently updated, non-fork public repositories',
   };
 }
