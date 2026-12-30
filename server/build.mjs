@@ -1,18 +1,17 @@
 import { build as bundle, transform } from 'esbuild';
 import { relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { resumePdf } from './resume.mjs';
 import { escapeHtml } from '../public/js/core.js';
-import { cp, rm, readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
+import { cp, rm, readFile, writeFile, copyFile, readdir } from 'node:fs/promises';
 const d = JSON.parse(
   await readFile(new URL('../public/data/portfolio.json', import.meta.url), 'utf8'),
 );
 if (!d.identity?.name || !Array.isArray(d.education) || !Array.isArray(d.projects))
   throw Error('Invalid portfolio content');
-await mkdir(new URL('../public/assets/documents/', import.meta.url), { recursive: true });
-await writeFile(
+// Serve the same reviewed résumé at the canonical and legacy download URLs.
+await copyFile(
+  new URL('../public/assets/documents/Gowtham-N.pdf', import.meta.url),
   new URL('../public/assets/documents/gowtham-n-resume.pdf', import.meta.url),
-  resumePdf(d),
 );
 await rm(new URL('../dist', import.meta.url), { recursive: true, force: true });
 // Old page templates remain available to regression tests, outside the deployment.

@@ -14,23 +14,23 @@ I build React frontend features and Python REST API workflows for an AI-powered 
 
 ## Selected Projects
 
-| Project | Focus |
-| --- | --- |
-| DevPilot | API performance, incident and release monitoring. |
-| [CodeLens AI](https://github.com/GowthamN-sp/CodeLens-AI) | Document Q&A with source citations. |
-| Savora | Voice-powered food search and checkout. |
-| [VisionControl AI](https://github.com/GowthamN-sp/VisionControl) | Hand-gesture cursor control and virtual drawing. |
-| [TinyCache](https://github.com/GowthamN-sp/TinyCache) | Python key-value store with expiry, LRU eviction and a live dashboard. |
+| Project                                                          | Focus                                                                  |
+| ---------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| DevPilot                                                         | API performance, incident and release monitoring.                      |
+| [CodeLens AI](https://github.com/GowthamN-sp/CodeLens-AI)        | Document Q&A with source citations.                                    |
+| Savora                                                           | Voice-powered food search and checkout.                                |
+| [VisionControl AI](https://github.com/GowthamN-sp/VisionControl) | Hand-gesture cursor control and virtual drawing.                       |
+| [TinyCache](https://github.com/GowthamN-sp/TinyCache)            | Python key-value store with expiry, LRU eviction and a live dashboard. |
 
 Explore the portfolio for project case studies, source links and available demos.
 
 ## Technical Skills
 
-| Area | Technologies |
-| --- | --- |
-| Backend | Python, FastAPI, REST APIs |
-| Frontend | React, JavaScript, HTML, CSS |
-| Data & tools | PostgreSQL, Redis, Docker |
+| Area            | Technologies                                     |
+| --------------- | ------------------------------------------------ |
+| Backend         | Python, FastAPI, REST APIs                       |
+| Frontend        | React, JavaScript, HTML, CSS                     |
+| Data & tools    | PostgreSQL, Redis, Docker                        |
 | AI applications | Retrieval-Augmented Generation, LLM integrations |
 
 ## Education
