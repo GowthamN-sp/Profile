@@ -970,7 +970,7 @@
   "activity": {
     "heading": "Developer activity.",
     "description": "Building in public. Practicing with purpose.",
-    "githubNote": "Public GitHub events and repository languages. Event history is limited by GitHub; it is not the annual contributions calendar.",
+    "githubNote": "Public GitHub profile contributions (latest 84 days) and repository languages. If the profile calendar is unavailable, limited public event history is shown instead; it is not the annual contributions calendar.",
     "leetcodeNote": "Solved-problem counts and submission activity from the public profile. A current streak is shown only when the source supplies it."
   },
   "contact": {
